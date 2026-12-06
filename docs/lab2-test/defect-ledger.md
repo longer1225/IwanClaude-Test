@@ -1,7 +1,7 @@
-# 缺陷台账（BUG-1—BUG-5）
+# 缺陷台账（BUG-1—BUG-7）
 
-> 团队：team2　被测版本：Git 提交 `b3c4363`　修复版本：tag `lab2-fixes-verified`
-> 维护：龙嘉璟（开发与修复负责人）　最近更新：2026-11-26
+> 团队：team2　被测版本：Git 提交 `b3c4363`（H0）/ `dc568b2`（T0）　修复版本：tag `lab2-fixes-verified` + 分支 `fix/lab2`
+> 维护：龙嘉璟（开发与修复负责人）　最近更新：2026-12-06
 > 关联：[需求基线](requirements-baseline.md) 第 6 节 · [测试计划](../../测评技术/实验/实验2/测试计划_team2.docx) 第 2.4、9 章
 
 ---
@@ -25,6 +25,8 @@
 | BUG-3 | GUI 连到外部 daemon 无任何提示 | 一般 | FP-03、FP-13 | 龙嘉璟 | 龙嘉璟 | `f5c98d3` | [`IWA-7`](https://linear.app/iwanclaude-test/issue/IWA-7) | 3 集成（`test_core_info_ipc.py`）+ 4 单测（`test_core_info_repo_root.py`） | 已修复 · 自测通过 · 待关单复核（GUI 截图待补） |
 | BUG-4 | 三档预设退化：三档等价 / 混厂商模型名 404 / 预设窗口是死字段 | 严重 | FP-06 | 龙嘉璟 | 龙嘉璟 | `deca731` | [`IWA-8`](https://linear.app/iwanclaude-test/issue/IWA-8) | 11（`test_model_preset_window.py`） | 已修复 · 自测通过 · 待关单复核 |
 | BUG-5 | 客户端异常断连时 daemon 喷整段 traceback | 轻微 | FP-09、FP-14、可靠性 | 龙嘉璟 | 龙嘉璟 | `cec2966` | [`IWA-9`](https://linear.app/iwanclaude-test/issue/IWA-9) | 5（`test_socket_server_disconnect.py`） | 已修复 · 自测通过 · 待关单复核 |
+| BUG-6 | 端口配置接受越界值（0/65536 不拒） | 一般 | FP-02 | 测试组（`Dust和光`，首轮执行） | 龙嘉璟 | `d92bf50` | [`IWA-14`](https://linear.app/iwanclaude-test/issue/IWA-14) | 10（`test_config_port_range.py`） | 已修复 · 自测通过 · **待复测** |
+| BUG-7 | 任务取消后结束状态显示 `failed`（应为 `cancelled`） | 一般 | FP-07 | 测试组（`Dust和光`，首轮执行） | 龙嘉璟 | `d92bf50` | [`IWA-15`](https://linear.app/iwanclaude-test/issue/IWA-15) | 4（`test_run_cancel_status.py`）+ 修正 1 条旧用例 | 已修复 · 自测通过 · **待复测** |
 
 > 5 条均由**龙嘉璟**复现、修复并自测通过；关单动作按《测试计划》9.3 由测试负责人复核后执行（三联回归记录齐全即可置 `Done`）。
 
@@ -192,3 +194,36 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 | BUG-5 | 强杀客户端后看日志 | `test_socket_server_disconnect.py` | `uv run iwan ping` |
 
 回归结果请附日志记入缺陷单评论区（《测试计划》9.3），连续两次稳定通过后由测试负责人置 `Done`。
+
+---
+
+## 8　第二轮（首轮执行新增）：BUG-6 / BUG-7
+
+> 与 BUG-1—5 的区别：这两条不是预置演练项，是 team2 在 **T0（`dc568b2`）首轮执行**中真实报出的缺陷，
+> 建单人 `Dust和光`（测试组），修复与自测仍由开发方（龙嘉璟）完成；修复提交在分支 `fix/lab2`（`d92bf50`），
+> **未合并进 T0**，按《测试方案》§5.2 交 A/B/C 独立三联回归后再置 `Done`。
+
+### 8.1 BUG-6｜端口配置接受越界值（IWA-14）
+
+- **现象**：`[core] port = 65536` 或 `IWAN_PORT=65536` 被接受，配置检查返回 0；`0` 也被接受；
+- **根因**：`core/config.py` 对端口只校验**类型**不校验**区间**——TOML 走 `isinstance(val, int)`，环境变量走 `int()` 后直接赋值；
+- **修复**：新增 `_validate_port()`（1—65535），两条来源都调用；`port = true` 同时被拒（`bool` 是 `int` 子类，原检查可绕过）；
+- **验证**：`tests/unit/test_config_port_range.py` 10 条（上下界 1/65535 接受，0/负数/65536/非数字/bool 拒绝）；
+- **口径说明**：测试方案 TC-FP02-03 把 `0` 的语义留给基线；本项目 daemon 要求确定端口，故 `0` 判越界。若基线另有规定按回归结论改判。
+
+### 8.2 BUG-7｜取消后终态是 failed（IWA-15）
+
+- **现象**：发起长任务后取消，`run.finished.status` 为 `failed`，应为 `cancelled`；连续两次一致；
+- **根因**：`core/runner.py` 与 `core/loop.py` 的 `except asyncio.CancelledError` 分支都调用 `context.mark_failed("cancelled")`，而 `mark_failed` 固定写 `status="failed"`；事件文档也只允许 `success | failed`；
+- **修复**：`ExecutionContext` 新增 `mark_cancelled()`，取消路径改调它；`run.finished` 发 `status="cancelled"`、`reason="cancelled"`；同步修正事件/命令/上下文里过时的状态文档；
+- **验证**：`tests/unit/test_run_cancel_status.py` 4 条（状态机、runner 真实取消、`events.jsonl` 落盘）+ `test_loop.py` 旧用例修正（原用例注释写“标记为 cancelled”，断言却是 `failed`）；
+- **客户端影响**：TUI/GUI 若只按 `success|failed` 两态渲染，需识别 `cancelled`（交 B/C 复核）。
+
+### 8.3 本轮自测汇总
+
+| 项 | 结果 |
+|---|---|
+| 全量单测 | **1249 passed / 5 skipped**（本轮新增 14 条） |
+| 集成测试 | 53 passed / 1 skipped |
+| 静态 | `ruff` All checks passed；`mypy src` no issues（186 files） |
+| 修复提交 | `d92bf50`（分支 `fix/lab2`，未合入 T0） |
