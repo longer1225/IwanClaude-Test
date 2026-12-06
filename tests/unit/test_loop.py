@@ -190,14 +190,15 @@ async def test_tool_failure_result_is_error_in_context() -> None:
 
 
 # 功能：验证收到 CancelledError 时 loop 将 context 标记为 cancelled 后继续上抛 CancelledError
-# 设计：用 pytest.raises 捕获 CancelledError，同时检查 context.status，确认优雅退出行为：先记录状态，再传播取消信号
-async def test_cancelled_error_marks_failed_and_reraises() -> None:
+# 设计：用 pytest.raises 捕获 CancelledError，同时检查 context.status，确认优雅退出行为：先记录取消状态，
+#       再传播取消信号。注意状态是 cancelled 而不是 failed——取消是用户主动终止，不是异常失败（IWA-15）
+async def test_cancelled_error_marks_cancelled_and_reraises() -> None:
     provider = _MockProvider([], exc=asyncio.CancelledError())
     loop, _ = _make_loop(provider)
     ctx = _ctx()
     with pytest.raises(asyncio.CancelledError):
         await loop.run(ctx)
-    assert ctx.status == "failed"
+    assert ctx.status == "cancelled"
     assert ctx.reason == "cancelled"
 
 

@@ -1339,10 +1339,10 @@ class AgentRunner:
                         reset_active_shadow(shadow_token)
             
             except asyncio.CancelledError:
-                # 用户取消操作
+                # 用户取消操作：这是主动终止，不是失败，run.finished 的 status 取 cancelled
                 cancelled = True
                 if not context.is_done():
-                    context.mark_failed("cancelled")
+                    context.mark_cancelled("cancelled")
             
             except Exception:
                 # 其他异常（如 LLM API 错误）

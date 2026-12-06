@@ -52,8 +52,8 @@ class ExecutionContext:
         claude_md_context: CLAUDE.md 文件内容
         messages: 消息历史（遵循 Anthropic API 格式）
         step: 当前步骤数
-        status: 执行状态（running, success, failed）
-        reason: 失败原因（仅在 status=failed 时有值）
+        status: 执行状态（running, success, failed, cancelled）
+        reason: 结束原因（status 为 failed 或 cancelled 时有值）
         result: 执行结果摘要
         system_prompt_override: 自定义 system prompt（skill 或 subagent 使用）
     """
@@ -67,7 +67,7 @@ class ExecutionContext:
     claude_md_context: str = ""
     messages: list[dict[str, Any]] = field(default_factory=list)
     step: int = 0
-    status: str = "running"  # "running" | "success" | "failed"
+    status: str = "running"  # "running" | "success" | "failed" | "cancelled"
     reason: str | None = None
     result: str = ""
     # skill 或 subagent 角色可覆盖默认 system prompt
@@ -229,7 +229,7 @@ class ExecutionContext:
         判断执行是否已完成
         
         返回：
-            bool: True 表示执行已完成（success 或 failed），False 表示仍在运行
+            bool: True 表示执行已完成（success / failed / cancelled），False 表示仍在运行
         """
         return self.status != "running"
 
@@ -247,4 +247,18 @@ class ExecutionContext:
             reason: 失败原因描述
         """
         self.status = "failed"
+        self.reason = reason
+
+    # 将 run 标记为已取消（用户主动取消，不是失败）
+    def mark_cancelled(self, reason: str = "cancelled") -> None:
+        """
+        将执行状态标记为已取消
+
+        与 mark_failed 的区别：取消是用户预期内的主动终止，不是异常失败。
+        run.finished 事件的 status 取 "cancelled"，客户端据此显示“已取消”而非“失败”。
+
+        参数：
+            reason: 取消原因描述，默认 "cancelled"
+        """
+        self.status = "cancelled"
         self.reason = reason

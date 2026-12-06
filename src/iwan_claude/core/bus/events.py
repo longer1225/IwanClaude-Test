@@ -82,7 +82,7 @@ class RunFinishedEvent(BaseModel):
     【字段说明】
     - type: Literal["run.finished"] - 事件类型
     - run_id: str - 运行 ID
-    - status: str - 运行状态（"success" | "failed"）
+    - status: str - 运行状态（"success" | "failed" | "cancelled"）
     - reason: str | None - 结束原因（"exceeded_max_steps" | "cancelled" | "llm_error" | ...）
     - steps: int - 执行步骤数
     - ts: str - 时间戳（ISO 8601）
@@ -704,7 +704,7 @@ class SubagentFinishedEvent(BaseModel):
     - type: Literal["subagent.finished"] - 事件类型
     - run_id: str - 子 Agent 运行 ID
     - parent_run_id: str - 父运行 ID
-    - status: str - 运行状态（"success" | "failed"）
+    - status: str - 运行状态（"success" | "failed" | "cancelled"）
     - ts: str - 时间戳（ISO 8601）
 
     【设计目的】
