@@ -227,3 +227,16 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 | 集成测试 | 53 passed / 1 skipped |
 | 静态 | `ruff` All checks passed；`mypy src` no issues（186 files） |
 | 修复提交 | `d92bf50`（服务端）+ `c91aaa5`（TUI/GUI 客户端），均在分支 `fix/lab2`，未合入 T0 |
+
+### 8.4 环境隔离的口径（本轮决定：不由开发方单独建用户）
+
+方案 2.1 要求"专用 Windows 测试用户或可回滚虚拟机"。本轮的实际执行方式为：
+
+- **开发方（龙嘉璟）**：本机 + 全部数据变量改道（TRACE/MEMORY/SESSIONS/PLUGINS/POLICY/TRUST/SECRETS/LOG/PID 均指到 `runs/evidence/`）+ 独立端口 7441；
+  已用于 IWA-14/15 的三联回归预跑，证据见 `evidence/IWA-14-15-回归证据.md`；
+- **H0 的两项动态复现**（BUG-2 双实例互杀、BUG-5 RST 断连）改由**非修复者**在其干净环境执行，
+  一页说明见 `scripts/H0-dynamic-repro-for-teammate.md`；
+  这样既满足"家目录不含真实开发数据与凭据"，也满足 5.2 的"非修复者验收"。
+
+> 报告中应如实写："动态复现环境为组内成员的独立 Windows 环境，家目录未含真实数据与凭据（附核验截图）"，
+> 不写成"新建了专用测试用户"；未完成的动态项按 **Blocked（环境受限）** 记，不冒充通过。
