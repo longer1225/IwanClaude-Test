@@ -997,7 +997,7 @@ class RunCancelCommand(BaseModel):
     【设计目的】
     Claude Code 里对应"Esc 中断当前 turn"。daemon 端按 run_id 找到运行任务并
     取消：工具执行/LLM 流式输出被打断，已产生的消息仍会写入会话历史，
-    RunFinishedEvent 以 status=failed / reason=cancelled 收尾。
+    RunFinishedEvent 以 status=cancelled / reason=cancelled 收尾。
     取消是幂等的：run 已结束或不存在时 accepted=False，不报错。
 
     【响应】

@@ -208,8 +208,8 @@ class AgentLoop:
                         ),
                     )
             except asyncio.CancelledError:
-                # 用户取消操作：标记失败并重新抛出异常
-                context.mark_failed("cancelled")
+                # 用户取消操作：标记为 cancelled（不是 failed）并重新抛出异常
+                context.mark_cancelled("cancelled")
                 raise
             except Exception:
                 # LLM 调用失败：记录日志并标记失败

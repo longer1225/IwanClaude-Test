@@ -71,6 +71,29 @@ _DEFAULT_AUTO_MODE = "off"                     # 默认自动模式（off / read
 _DEFAULT_EFFORT_LEVEL = "medium"               # 默认努力等级（minimal / low / medium / high / max）
 _DEFAULT_MODEL_PRESET = "balanced"             # 默认模型预设（fast / balanced / powerful）
 
+# TCP 端口的合法区间：1-65535。daemon 端口必须确定，故不接受 0（随机端口）
+_MIN_PORT = 1
+_MAX_PORT = 65535
+
+
+# 校验端口号是否落在合法区间内，越界直接报配置错误（不静默截断）
+def _validate_port(value: int, field: str) -> None:
+    """
+    校验端口区间
+
+    参数：
+        value: 端口号
+        field: 字段名（用于错误信息，如 "core.port" / "IWAN_PORT"）
+
+    异常：
+        SystemExit: 端口不在 1-65535 区间时抛出，消息里带字段名与实际值
+    """
+    if not _MIN_PORT <= value <= _MAX_PORT:
+        raise SystemExit(
+            f"Config error: {field} must be between {_MIN_PORT} and {_MAX_PORT}, got: {value}"
+        )
+
+
 
 # ===== 配置数据类 =====
 # 使用 @dataclass 装饰器创建配置类，每个类对应配置文件中的一个 section
@@ -698,8 +721,9 @@ def _apply_toml(config: IwanConfig, data: dict[str, Any]) -> None:
             config.host = val
         if "port" in core:
             val = core["port"]
-            if not isinstance(val, int):
+            if not isinstance(val, int) or isinstance(val, bool):
                 raise SystemExit("Config error: core.port must be an integer")
+            _validate_port(val, "core.port")
             config.port = val
         if "token" in core:
             val = core["token"]
@@ -1280,9 +1304,11 @@ def _apply_env(config: IwanConfig) -> None:
     port_str = os.environ.get("IWAN_PORT")
     if port_str is not None:
         try:
-            config.port = int(port_str)
+            port = int(port_str)
         except ValueError:
             raise SystemExit(f"Config error: IWAN_PORT must be an integer, got: {port_str!r}")
+        _validate_port(port, "IWAN_PORT")
+        config.port = port
 
     token = os.environ.get("IWAN_TOKEN")
     if token is not None:
