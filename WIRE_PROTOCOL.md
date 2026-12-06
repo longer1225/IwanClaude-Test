@@ -2200,7 +2200,7 @@ All commands are sent as JSON-RPC 2.0 requests. The `type` field inside `params`
 
 ```json
 {
-  "description": "运行取消命令 - 客户端请求中断一个正在执行的 run\n\n【字段说明】\n- type: Literal[\"run.cancel\"] - 命令类型\n- run_id: str - 要取消的运行 ID\n\n【设计目的】\nClaude Code 里对应\"Esc 中断当前 turn\"。daemon 端按 run_id 找到运行任务并\n取消：工具执行/LLM 流式输出被打断，已产生的消息仍会写入会话历史，\nRunFinishedEvent 以 status=failed / reason=cancelled 收尾。\n取消是幂等的：run 已结束或不存在时 accepted=False，不报错。\n\n【响应】\nRunCancelResult - accepted 表示是否命中了一个活跃 run",
+  "description": "运行取消命令 - 客户端请求中断一个正在执行的 run\n\n【字段说明】\n- type: Literal[\"run.cancel\"] - 命令类型\n- run_id: str - 要取消的运行 ID\n\n【设计目的】\nClaude Code 里对应\"Esc 中断当前 turn\"。daemon 端按 run_id 找到运行任务并\n取消：工具执行/LLM 流式输出被打断，已产生的消息仍会写入会话历史，\nRunFinishedEvent 以 status=cancelled / reason=cancelled 收尾。\n取消是幂等的：run 已结束或不存在时 accepted=False，不报错。\n\n【响应】\nRunCancelResult - accepted 表示是否命中了一个活跃 run",
   "properties": {
     "type": {
       "const": "run.cancel",
@@ -6998,7 +6998,7 @@ Events sent over the IPC socket (daemon → client).
 
 ```json
 {
-  "description": "运行结束事件 - Agent 运行结束时发送\n\n【字段说明】\n- type: Literal[\"run.finished\"] - 事件类型\n- run_id: str - 运行 ID\n- status: str - 运行状态（\"success\" | \"failed\"）\n- reason: str | None - 结束原因（\"exceeded_max_steps\" | \"cancelled\" | \"llm_error\" | ...）\n- steps: int - 执行步骤数\n- ts: str - 时间戳（ISO 8601）\n\n【设计目的】\n通知客户端 Agent 运行已结束，提供运行状态和结束原因。",
+  "description": "运行结束事件 - Agent 运行结束时发送\n\n【字段说明】\n- type: Literal[\"run.finished\"] - 事件类型\n- run_id: str - 运行 ID\n- status: str - 运行状态（\"success\" | \"failed\" | \"cancelled\"）\n- reason: str | None - 结束原因（\"exceeded_max_steps\" | \"cancelled\" | \"llm_error\" | ...）\n- steps: int - 执行步骤数\n- ts: str - 时间戳（ISO 8601）\n\n【设计目的】\n通知客户端 Agent 运行已结束，提供运行状态和结束原因。",
   "properties": {
     "type": {
       "const": "run.finished",
@@ -8556,7 +8556,7 @@ Events sent over the IPC socket (daemon → client).
 
 ```json
 {
-  "description": "子 Agent 结束事件 - 子 Agent 运行结束时发送\n\n【字段说明】\n- type: Literal[\"subagent.finished\"] - 事件类型\n- run_id: str - 子 Agent 运行 ID\n- parent_run_id: str - 父运行 ID\n- status: str - 运行状态（\"success\" | \"failed\"）\n- ts: str - 时间戳（ISO 8601）\n\n【设计目的】\n通知客户端子 Agent 已运行结束，\n提供运行状态。",
+  "description": "子 Agent 结束事件 - 子 Agent 运行结束时发送\n\n【字段说明】\n- type: Literal[\"subagent.finished\"] - 事件类型\n- run_id: str - 子 Agent 运行 ID\n- parent_run_id: str - 父运行 ID\n- status: str - 运行状态（\"success\" | \"failed\" | \"cancelled\"）\n- ts: str - 时间戳（ISO 8601）\n\n【设计目的】\n通知客户端子 Agent 已运行结束，\n提供运行状态。",
   "properties": {
     "type": {
       "const": "subagent.finished",
