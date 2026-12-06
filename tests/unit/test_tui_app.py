@@ -106,6 +106,25 @@ def test_run_finished_success_shows_completed() -> None:
     assert "green" in rendered
 
 
+# 功能：验证 run.finished cancelled 显示为黄色方块“cancelled”，而不是红色的 ✗ failed
+# 设计：取消是用户主动终止；断言文案含 cancelled、不含 failed，且颜色是 yellow 而非 red（IWA-15 的客户端侧）
+def test_run_finished_cancelled_shows_yellow_cancelled() -> None:
+    app = IwanTuiApp("127.0.0.1", 9999)
+    appended: list[Widget] = []
+    app._append = lambda w: appended.append(w)  # type: ignore[method-assign]
+
+    app._handle_event({
+        "type": "run.finished", "run_id": "r", "status": "cancelled",
+        "steps": 2, "reason": "cancelled", "ts": "t"
+    })
+
+    rendered = appended[0].content
+    assert "cancelled" in rendered
+    assert "failed" not in rendered
+    assert "yellow" in rendered
+    assert "red" not in rendered
+
+
 # 功能：验证 run.finished failed 追加包含 "failed" 和 red 的 widget
 # 设计：与 success 对称，检查颜色标记差异
 def test_run_finished_failed_shows_red() -> None:

@@ -3470,6 +3470,12 @@ class IwanTuiApp(App[None]):
                     f"[bold green]✓ completed[/bold green]  [dim]{steps} steps[/dim]",
                     classes="run-ok",
                 ))
+            elif status == "cancelled":
+                # 用户主动取消：既不是成功也不是失败，用黄色方块区分，避免显示成红色的 ✗ failed
+                self._append(Static(
+                    f"[bold yellow]■ cancelled[/bold yellow]  [dim]{steps} steps[/dim]",
+                    classes="run-err",
+                ))
             else:
                 # 对 exceeded_max_steps 给出更友好的提示
                 if reason == "exceeded_max_steps":

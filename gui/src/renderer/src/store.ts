@@ -635,10 +635,13 @@ export function handleBusEvent(ev: BusEvent): void {
       if (sid) {
         st.markRunning(sid, false)
         const ok = ev.status === 'completed' || ev.status === 'success' || ev.status === 'ok'
+        // 用户主动取消不是失败：单独用方块标记，避免出现红色的 ✗ cancelled
+        const cancelled = ev.status === 'cancelled' || ev.status === 'canceled'
+        const mark = ok ? '✓ 完成' : cancelled ? '■ 已取消' : `✗ ${ev.status}`
         st.pushMsg(sid, {
           id: nextId(),
           role: 'notice',
-          text: `${ok ? '✓ 完成' : `✗ ${ev.status}`}${ev.reason ? `（${ev.reason}）` : ''} · ${ev.steps} steps`
+          text: `${mark}${ev.reason ? `（${ev.reason}）` : ''} · ${ev.steps} steps`
         })
       }
       return
