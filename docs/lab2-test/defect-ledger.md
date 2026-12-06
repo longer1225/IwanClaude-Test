@@ -217,7 +217,7 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 - **根因**：`core/runner.py` 与 `core/loop.py` 的 `except asyncio.CancelledError` 分支都调用 `context.mark_failed("cancelled")`，而 `mark_failed` 固定写 `status="failed"`；事件文档也只允许 `success | failed`；
 - **修复**：`ExecutionContext` 新增 `mark_cancelled()`，取消路径改调它；`run.finished` 发 `status="cancelled"`、`reason="cancelled"`；同步修正事件/命令/上下文里过时的状态文档；
 - **验证**：`tests/unit/test_run_cancel_status.py` 4 条（状态机、runner 真实取消、`events.jsonl` 落盘）+ `test_loop.py` 旧用例修正（原用例注释写“标记为 cancelled”，断言却是 `failed`）；
-- **客户端影响**：TUI/GUI 若只按 `success|failed` 两态渲染，需识别 `cancelled`（交 B/C 复核）。
+- **客户端影响与配套修复**：TUI/GUI 原本按“非 success 即失败”渲染，取消后会显示红叉。配套提交 `c91aaa5`（同分支）已在 TUI 增加 `cancelled` 黄色分支、GUI 映射为「■ 已取消」，并新增 `test_run_finished_cancelled_shows_yellow_cancelled`（TUI 32 passed；GUI typecheck/build 通过）。
 
 ### 8.3 本轮自测汇总
 
@@ -226,4 +226,4 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 | 全量单测 | **1249 passed / 5 skipped**（本轮新增 14 条） |
 | 集成测试 | 53 passed / 1 skipped |
 | 静态 | `ruff` All checks passed；`mypy src` no issues（186 files） |
-| 修复提交 | `d92bf50`（分支 `fix/lab2`，未合入 T0） |
+| 修复提交 | `d92bf50`（服务端）+ `c91aaa5`（TUI/GUI 客户端），均在分支 `fix/lab2`，未合入 T0 |
