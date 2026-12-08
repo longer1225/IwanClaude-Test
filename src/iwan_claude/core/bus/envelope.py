@@ -32,7 +32,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class JsonRpcRequest(BaseModel):
@@ -70,11 +70,23 @@ class JsonRpcRequest(BaseModel):
     # JSON-RPC 版本（固定为 "2.0"）
     jsonrpc: Literal["2.0"] = "2.0"
     # 请求 ID（唯一标识，用于匹配响应）
-    id: str
+    # 【为什么允许 int】JSON-RPC 2.0 规定 id 可为 String / Number / NULL；只收 str 会把
+    # 规范里的示例（id:1/2/3）判成非法请求（IWA-17）。bool 是 int 子类，显式排除。
+    id: str | int = Field(union_mode="left_to_right")
     # 方法名（如 "agent.run"）
     method: str
     # 请求参数（默认为空字典）
     params: dict[str, Any] = Field(default_factory=dict)
+
+    # 校验 id 类型：允许 str 与非 bool 的 int，其余（None/float/bool）一律拒绝
+    # 必须用 mode="before"：默认的 after 模式下 True 会先被强转成 int 1，布尔值就漏过去了
+    @field_validator("id", mode="before")
+    @classmethod
+    def _check_id_type(cls, v: object) -> object:
+        if isinstance(v, bool) or v is None or isinstance(v, float):
+            raise ValueError("id must be a string or an integer")
+        return v
+
 
 
 class EventPushEnvelope(BaseModel):
@@ -133,8 +145,8 @@ class JsonRpcSuccess(BaseModel):
     """
     # JSON-RPC 版本（固定为 "2.0"）
     jsonrpc: Literal["2.0"] = "2.0"
-    # 请求 ID（与请求中的 id 对应）
-    id: str
+    # 请求 ID（与请求中的 id 对应；按规范原样回显，可为字符串或整数）
+    id: str | int
     # 响应结果
     result: Any
 
@@ -208,8 +220,8 @@ class JsonRpcError(BaseModel):
     """
     # JSON-RPC 版本（固定为 "2.0"）
     jsonrpc: Literal["2.0"] = "2.0"
-    # 请求 ID（与请求中的 id 对应，解析错误时为 None）
-    id: str | None = None
+    # 请求 ID（与请求中的 id 对应，解析错误时为 None；可为字符串或整数）
+    id: str | int | None = None
     # 错误对象
     error: JsonRpcErrorObject
 
@@ -259,7 +271,7 @@ class HandlerError(Exception):
         self.data = data
 
 
-def make_error(id: str | None, code: int, message: str, data: Any = None) -> JsonRpcError:
+def make_error(id: str | int | None, code: int, message: str, data: Any = None) -> JsonRpcError:
     """
     构造一个 JSON-RPC 错误响应对象
 

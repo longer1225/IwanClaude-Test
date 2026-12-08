@@ -1339,10 +1339,20 @@ class CoreApp:
             SessionCreateResult: 包含 session_id 和 status
         """
         assert self._sessions is not None
-        
+
         # 验证请求参数
         cmd = SessionCreateCommand.model_validate(params)
-        
+
+        # 会话绑定的工作目录必须真实存在（IWA-16）：否则会创建出指向不存在目录的
+        # active 会话，错误延后到首次工具调用/沙箱校验才暴露，定位成本高。
+        # 空 cwd 表示"用 daemon 进程 CWD 兜底"，仍然合法，不在这里拦。
+        if cmd.cwd:
+            cwd_path = Path(cmd.cwd).expanduser()
+            if not cwd_path.exists():
+                raise HandlerError(INVALID_PARAMS, f"session.create: cwd does not exist: {cmd.cwd}")
+            if not cwd_path.is_dir():
+                raise HandlerError(INVALID_PARAMS, f"session.create: cwd is not a directory: {cmd.cwd}")
+
         # 创建会话
         session = await self._sessions.create(
             mode=cmd.mode,
@@ -1508,10 +1518,12 @@ class CoreApp:
             logger.error("permission.respond: PermissionManager not initialized")
             return PermissionRespondResult()
         
-        # 响应权限请求：唤醒等待的协程
-        self._permission_manager.respond(cmd.tool_use_id, cmd.decision)
+        # 响应权限请求：唤醒等待的协程；没命中任何挂起请求时 ok=False（IWA-18）
+        accepted = self._permission_manager.respond(cmd.tool_use_id, cmd.decision)
+        if not accepted:
+            logger.warning("permission.respond: no pending request for tool_use_id=%s", cmd.tool_use_id)
 
-        return PermissionRespondResult()
+        return PermissionRespondResult(ok=accepted)
 
     # 处理 trust.respond：登记/撤销某目录的信任决定（不阻塞执行，改的是"以后的规则"）
     async def _trust_respond_handler(self, params: dict[str, Any]) -> TrustRespondResult:

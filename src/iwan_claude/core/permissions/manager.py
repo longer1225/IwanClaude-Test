@@ -636,7 +636,7 @@ class PermissionManager:
         allowed = self._apply_response(raw, session_id, tool_name, fingerprint)
         return allowed, raw
 
-    def respond(self, tool_use_id: str, decision: str) -> None:
+    def respond(self, tool_use_id: str, decision: str) -> bool:
         """
         处理客户端返回的审批决策，resolve 对应 Future
 
@@ -659,6 +659,10 @@ class PermissionManager:
         ```python
         manager.respond("call_01", "always_allow")
         ```
+
+        返回：
+            bool: True 表示命中了一个仍挂起的审批；False 表示该 tool_use_id 不存在
+                  （已超时清理 / id 拼错 / 重复 respond），调用方应据此告知客户端
         """
         # 从待审批请求映射中获取请求
         req = self._pending.pop(tool_use_id, None)
@@ -672,7 +676,7 @@ class PermissionManager:
                 "(可能是审批超时已自动清理，或 id 不匹配，或重复点击)",
                 tool_use_id,
             )
-            return
+            return False
         # Future 未完成 → 设置结果
         if not req.future.done():
             req.future.set_result(decision)
@@ -686,6 +690,8 @@ class PermissionManager:
                 "permission.respond: future already done tool_use_id=%s decision=%s",
                 tool_use_id, decision,
             )
+            return False
+        return True
 
     def _apply_response(
         self, decision: str, session_id: str, tool_name: str, fingerprint: str

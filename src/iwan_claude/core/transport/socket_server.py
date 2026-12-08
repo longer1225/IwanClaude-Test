@@ -34,6 +34,7 @@ from pydantic import BaseModel, ValidationError
 from iwan_claude.core.bus.envelope import (
     AUTH_REQUIRED,
     INTERNAL_ERROR,
+    INVALID_PARAMS,
     INVALID_REQUEST,
     METHOD_NOT_FOUND,
     PARSE_ERROR,
@@ -447,9 +448,10 @@ class SocketServer:
             await self._send_quietly(writer, make_error(req.id, e.code, str(e), e.data))
             return
         except ValidationError as e:
+            # 请求对象本身合法、只是参数不合规 → 按 JSON-RPC 2.0 应回 -32602（IWA-19）
             await self._send_quietly(
                 writer,
-                make_error(req.id, INVALID_REQUEST, "Invalid params", str(e)),
+                make_error(req.id, INVALID_PARAMS, "Invalid params", str(e)),
             )
             return
         except Exception as e:
