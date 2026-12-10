@@ -414,7 +414,8 @@ class PermissionRespondCommand(BaseModel):
     【字段说明】
     - type: Literal["permission.respond"] - 命令类型
     - tool_use_id: str - 工具调用 ID
-    - decision: str - 决策类型（"allow_once" | "always_allow" | "deny_once" | "always_deny"）
+    - decision: Literal["allow_once", "always_allow", "deny_once", "always_deny"] - 决策类型
+      （收窄成枚举：客户端把值拼错时由参数校验返回 -32602，而不是静默按“未知=拒绝”处理）
 
     【设计目的】
     响应服务器的权限请求，决定是否允许工具调用。
@@ -430,7 +431,7 @@ class PermissionRespondCommand(BaseModel):
     """
     type: Literal["permission.respond"] = "permission.respond"
     tool_use_id: str
-    decision: str
+    decision: Literal["allow_once", "always_allow", "deny_once", "always_deny"]
 
 
 class PermissionRespondResult(BaseModel):

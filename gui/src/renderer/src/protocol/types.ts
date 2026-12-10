@@ -51,7 +51,7 @@ export interface WorkspaceDeleteParams {
 
 export interface PermissionRespondParams {
   tool_use_id: string
-  decision: string
+  decision: "allow_once" | "always_allow" | "deny_once" | "always_deny"
 }
 
 export interface TrustRespondParams {

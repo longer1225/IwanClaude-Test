@@ -863,7 +863,7 @@ All commands are sent as JSON-RPC 2.0 requests. The `type` field inside `params`
 
 ```json
 {
-  "description": "权限响应命令 - 客户端响应权限请求\n\n【字段说明】\n- type: Literal[\"permission.respond\"] - 命令类型\n- tool_use_id: str - 工具调用 ID\n- decision: str - 决策类型（\"allow_once\" | \"always_allow\" | \"deny_once\" | \"always_deny\"）\n\n【设计目的】\n响应服务器的权限请求，决定是否允许工具调用。\n\n【决策类型】\n- allow_once: 允许一次\n- always_allow: 始终允许（更新缓存）\n- deny_once: 拒绝一次\n- always_deny: 始终拒绝（更新缓存）\n\n【响应】\nPermissionRespondResult - 包含是否成功",
+  "description": "权限响应命令 - 客户端响应权限请求\n\n【字段说明】\n- type: Literal[\"permission.respond\"] - 命令类型\n- tool_use_id: str - 工具调用 ID\n- decision: Literal[\"allow_once\", \"always_allow\", \"deny_once\", \"always_deny\"] - 决策类型\n  （收窄成枚举：客户端把值拼错时由参数校验返回 -32602，而不是静默按“未知=拒绝”处理）\n\n【设计目的】\n响应服务器的权限请求，决定是否允许工具调用。\n\n【决策类型】\n- allow_once: 允许一次\n- always_allow: 始终允许（更新缓存）\n- deny_once: 拒绝一次\n- always_deny: 始终拒绝（更新缓存）\n\n【响应】\nPermissionRespondResult - 包含是否成功",
   "properties": {
     "type": {
       "const": "permission.respond",
@@ -876,6 +876,12 @@ All commands are sent as JSON-RPC 2.0 requests. The `type` field inside `params`
       "type": "string"
     },
     "decision": {
+      "enum": [
+        "allow_once",
+        "always_allow",
+        "deny_once",
+        "always_deny"
+      ],
       "title": "Decision",
       "type": "string"
     }
