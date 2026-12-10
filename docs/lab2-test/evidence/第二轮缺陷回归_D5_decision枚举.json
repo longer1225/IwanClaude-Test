@@ -1,0 +1,31 @@
+[
+  {
+    "decision": "allow",
+    "code": -32602,
+    "result": null
+  },
+  {
+    "decision": "deny",
+    "code": -32602,
+    "result": null
+  },
+  {
+    "decision": "maybe",
+    "code": -32602,
+    "result": null
+  },
+  {
+    "decision": "allow_once",
+    "code": null,
+    "result": {
+      "ok": false
+    }
+  },
+  {
+    "decision": "always_allow",
+    "code": null,
+    "result": {
+      "ok": false
+    }
+  }
+]
