@@ -1,0 +1,18 @@
+﻿记录日期（北京时间） 2026-12-12
+负责成员 龚让（B）
+本轮工作方式 本机只读静态对照与实际 Ruff 执行
+软件版本 dc568b2713ec0dc70ff00c908575e964edacf46f
+源码压缩包 SHA-256 b6e5ef4f2f519047998fb8af4c0ee89168298cf081d623feb7be95171b3ac38c
+执行系统 Windows-11-10.0.26100-SP0
+取证脚本 Python 3.12.14（用于读取文件与启动 Ruff）
+检查工具 ruff 0.15.20（小组锁定版本）
+PyPI 安装包 SHA-256 a525c81c70fb0380344dd1d8745d8cc1c890b7fc94a58d5a07bd8eb9557b8415（与 PyPI 版本元数据一致）
+项目扫描配置 SHA-256 b399ed0af6724a223e8e3dc0380bb5599d1eb5f35d6aec47499c1c9016084f08
+扫描采用固定版本原有的 pyproject.toml，原始配置见 https://github.com/longer1225/IwanClaude-Test/blob/dc568b2713ec0dc70ff00c908575e964edacf46f/pyproject.toml
+扫描命令 ruff check src tests --no-cache --output-format json --output-file B-ruff.json
+扫描文件数核对 ruff check --no-cache --show-files src tests
+计入扫描的文件 309
+退出码 0
+告警 0
+标准输出 空
+标准错误 空
