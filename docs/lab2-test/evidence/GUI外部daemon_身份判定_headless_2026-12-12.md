@@ -3,45 +3,55 @@
 > 日期：2026-12-12　被测版本：main `659d1f1`　执行人：龙嘉璟（D）
 > 对应缺陷：`IWA-7` / BUG-3「GUI 连到外部 daemon 无任何提示」
 
-## 1　本机 GUI 无法启动（实测结论，已更正）
+## 1　GUI 启动方法（2026-12-12 实测可用，含截图）
 
-### 1.1 我此前从未真正启动过窗口
+### 1.1 真正的拦路石：Chromium 沙箱，不是“环境不支持”
 
-可核查的事实：本次会话里我只执行过 `npm run typecheck` 与 `npm run build`——两者都是**编译**，
-不需要 Chromium 运行时，因此“构建成功”不等于“窗口能起来”。
-仓库里 `launch-gui.vbs` 是给人双击的入口；`runs/gui-launch.log` 里只有 2026-11-23 14:06 那一次记录，
-且日志停在“GUI launch command issued / run-gui.mjs dev”，**没有窗口成功的证据**。
+排查过程（每次只改一个变量）：
 
-> 结论：不存在“以前能启动、现在不能”的能力退化；是此前没有真正启动过。
-
-### 1.2 两种模式分别怎么失败（关键证据）
-
-环境里注入了 `ELECTRON_RUN_AS_NODE=1`（VS Code/终端类环境常见），它会让 electron.exe 退化成纯 Node：
-
-| 条件 | 命令 | 结果 |
+| 尝试 | 结果 | 结论 |
 |---|---|---|
-| 保留 `ELECTRON_RUN_AS_NODE=1` | `electron.exe --version` | 输出 `v20.18.3`（Node 模式）**能跑** |
-| 同上，加载 GUI 主进程 | `npx electron-vite dev` | 崩溃：`TypeError: Cannot read properties of undefined (reading 'requestSingleInstanceLock')` —— `require('electron')` 只剩路径字符串，`electron.app` 是 undefined |
-| 清空该变量（Chromium 模式） | `electron.exe --version` | **exit -2147483645（0x80000003 STATUS_BREAKPOINT）**，无输出 |
-| 通过 Explorer 启动 `launch-gui.vbs` | — | 无 electron 进程，日志未更新 |
+| `electron.exe --version`（环境自带 `ELECTRON_RUN_AS_NODE=1`） | 输出 `v20.18.3` | 退化成 Node 模式，不是 GUI |
+| 清空该变量后 `--version` | **exit -2147483645（0x80000003 STATUS_BREAKPOINT）** | Chromium 沙箱初始化失败 |
+| 加 `--no-sandbox`（或 `ELECTRON_DISABLE_SANDBOX=1`） | 输出 `v33.4.11`，exit 0 | **沙箱是根因** |
+| 起真实窗口（最小 BrowserWindow 探针 + `--user-data-dir`） | 打印 `WINDOW_OK` | 沙箱关闭 + 可写 userData 即可起窗 |
+| `npm run dev`（此时仍失败） | `process_singleton_win.cc ... Error code: 5` | 旧 `%APPDATA%\iwan-desktop` 的单实例锁创建被拒（11-23 遗留） |
 
-所以：
-- `npm run dev` 退出码 1 的**直接原因**是 Node 模式（`electron.app` undefined），不是缺窗口；
-- 清掉变量想走 Chromium 模式时，进程在初始化阶段就 **STATUS_BREAKPOINT** 崩溃——说明**我这一侧的进程上下文**（非交互式会话/受限 token）拦住了 Chromium 启动。
+### 1.2 可复现的启动配方
 
-### 1.3 为什么你自己双击可能能起来
+```powershell
+# 1) 环境变量：让 Electron 走 Chromium 模式且关闭沙箱
+set ELECTRON_RUN_AS_NODE=
+set ELECTRON_DISABLE_SANDBOX=1
 
-`launch-gui.vbs` 从资源管理器双击时，进程由 Explorer 启动、不带 `ELECTRON_RUN_AS_NODE`，
-也不在我的受限上下文里——这正是它能起窗口、而我不能的原因。因此：
+# 2) 建议指定可写的 userData，绕开 %APPDATA% 里遗留的单实例锁
+electron.exe --user-data-dir=<可写目录> out\main\index.js
 
-- **验证方式**：在你的桌面上双击 `launch-gui.vbs`，看窗口是否出现；
-- 若出现 → 由你完成截图（见第 3 节），3 分钟；
-- 若也不出现 → 记 **Blocked（环境受限）**，与本文件结论一致。
+# 生产构建产物在 gui/out；开发模式用 npm run dev（同样需要上面两个环境变量）
+```
 
-### 1.4 更正说明
+本次截图就是用生产产物直接起的：`gui/out/main/index.js`（`npm run build` 产物，构建时需把 `TEMP` 指到可写目录，
+否则 esbuild 删临时文件会 Access denied）。
 
-本文档初版把原因写成“环境禁止命名管道导致 Chromium 无法 IPC”——那是**未经验证的推测**，
-已被上表的实测推翻，特此更正。
+### 1.3 截图（BUG-3 验收证据）
+
+![GUI 连到外部 daemon 的提示](GUI外部daemon_截图_2026-12-12.png)
+
+窗口里两处提示同时成立：
+- 顶栏红色 chip：`⚠ 外部 daemon`；
+- 红色横幅：`已连接外部 daemon：D:\IwanClaude-test （改当前仓库的 src/ 不会生效）`。
+
+复现条件：daemon 从**主仓库**起（`core.info.repo_root=D:\IwanClaude-test`，端口 7437），
+GUI 从**另一份目录**起（`runs/gui-root`，内含 `pyproject.toml` + `src/iwan_claude`，本地根被判定为该目录），
+两者不同即触发。主进程日志同样打印了判定：
+
+```text
+[rpc] daemon 目标 127.0.0.1:7437（来源：env）
+[main] daemon 身份：外部实例（D:\IwanClaude-test），本地仓库 D:\IwanClaude-test\runs\gui-root
+```
+
+> 结论：BUG-3 的验收点（GUI 上能看到提示）**已取得截图证据**；此前“环境无法起窗”的判断作废，
+> 记录保留为排查过程。
 
 ## 2　替代证据：GUI 主进程的身份判定逻辑（headless 验证）
 
