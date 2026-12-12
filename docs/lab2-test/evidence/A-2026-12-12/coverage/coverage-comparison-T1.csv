@@ -1,0 +1,5 @@
+﻿模块,T0 提交,T1 提交,T0 C0 已覆盖/总分支,T0 C1 已覆盖/总分支,T1 C0 已覆盖/总分支,T1 C1 已覆盖/总分支,T1 C0 分支率(%),T1 C1 分支率(%),T1 提高(百分点),T1 分母变化,模块数值门槛,关键分支独立验收,证据
+配置,dc568b2713ec0dc70ff00c908575e964edacf46f,a87bb64523dadddaa1ca851fe47be8d52913f49e,115/512,198/512,116/514,199/514,22.57,38.72,+16.15,+2,达标,待复核,T1-C0-coverage.json; T1-C1-coverage.json
+沙箱,dc568b2713ec0dc70ff00c908575e964edacf46f,a87bb64523dadddaa1ca851fe47be8d52913f49e,48/56,53/56,48/56,53/56,85.71,94.64,+8.93,+0,达标,待复核,T1-C0-coverage.json; T1-C1-coverage.json
+审批管理,dc568b2713ec0dc70ff00c908575e964edacf46f,a87bb64523dadddaa1ca851fe47be8d52913f49e,62/68,65/68,62/68,65/68,91.18,95.59,+4.41,+0,达标,待复核,T1-C0-coverage.json; T1-C1-coverage.json
+密钥存储,dc568b2713ec0dc70ff00c908575e964edacf46f,a87bb64523dadddaa1ca851fe47be8d52913f49e,22/26,26/26,22/26,26/26,84.62,100.00,+15.38,+0,达标,待复核,T1-C0-coverage.json; T1-C1-coverage.json

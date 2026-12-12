@@ -1,0 +1,7 @@
+﻿用例,修复版本,验证环境,结论,实际结果,证据文件
+TC-FP01-01,a87bb64,真实后台进程,Blocked,"未核实专用 Windows 测试账户或可回滚虚拟机。PID 文件及状态展示组件补查通过，真实启停、探活与退出待测。",daemon-component-checks.xml
+TC-FP02-01,a87bb64,真实后台进程,Blocked,"未核实专用 Windows 测试账户或可回滚虚拟机。已连接与模拟拉起的组件分支通过，真实客户端懒启动全链路待测。",daemon-component-checks.xml
+TC-FP04-01,a87bb64,进程内受控夹具,Pass,"只读任务产生流事件并落盘到对应会话，其他会话记录保持独立。",controlled-smoke-final.xml; controlled-smoke-final.jsonl
+TC-FP09-01,a87bb64,进程内受控夹具,Pass,"审批前文件保持原样，批准后仅对应调用写入合成文件。会话、运行与调用标识已核对。",controlled-smoke-final.xml; controlled-smoke-final.jsonl
+TC-FP09-02,a87bb64,进程内受控夹具,Pass,"拒绝及超时均保留原文件内容，超时后的延迟答复未导致写入。",controlled-smoke-final.xml; controlled-smoke-final.jsonl
+TC-FP12-01,a87bb64,进程内受控夹具,Pass,"两份文件的变更账本和内容哈希一致。单项与批量回滚恢复原哈希，未选文件保留变更。",controlled-smoke-final.xml; controlled-smoke-final.jsonl

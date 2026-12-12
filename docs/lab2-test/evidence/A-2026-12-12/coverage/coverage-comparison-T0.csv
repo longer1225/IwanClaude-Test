@@ -1,0 +1,5 @@
+﻿模块,提交,分母,补验C0节点,补验C1节点,C0覆盖分支,C0分支率(%),C1覆盖分支,C1分支率(%),增加百分点,模块数值门槛,原首轮C1覆盖分支,关键分支独立验收,证据
+iwan_claude.core.config,dc568b2713ec0dc70ff00c908575e964edacf46f,512,410,434,115,22.46,198,38.67,16.21,达标,319,待复核,T0-C0-coverage.json; T0-C1-coverage.json
+iwan_claude.core.sandbox,dc568b2713ec0dc70ff00c908575e964edacf46f,56,410,434,48,85.71,53,94.64,8.93,达标,53,待复核,T0-C0-coverage.json; T0-C1-coverage.json
+iwan_claude.core.permissions.manager,dc568b2713ec0dc70ff00c908575e964edacf46f,68,410,434,62,91.18,65,95.59,4.41,达标,68,待复核,T0-C0-coverage.json; T0-C1-coverage.json
+iwan_claude.core.secret_store,dc568b2713ec0dc70ff00c908575e964edacf46f,26,410,434,22,84.62,26,100.00,15.38,达标,26,待复核,T0-C0-coverage.json; T0-C1-coverage.json
