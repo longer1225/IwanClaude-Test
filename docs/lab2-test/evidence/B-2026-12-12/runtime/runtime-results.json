@@ -1,0 +1,240 @@
+{
+  "core.info": {
+    "server_version": "0.0.1",
+    "uptime_ms": 8094,
+    "host": "127.0.0.1",
+    "port": 7439,
+    "cwd": "TEST_ROOT\\t0",
+    "repo_root": "TEST_ROOT\\t0",
+    "config_path": "TEST_ROOT\\run-d353f7de\\config.toml",
+    "received_at": "2026-12-12T14:13:08.495264+00:00"
+  },
+  "workflow.list": {
+    "workflows": []
+  },
+  "schedule.list": {
+    "tasks": []
+  },
+  "mcp.status": {
+    "servers": []
+  },
+  "plugin.list": {
+    "plugins": [
+      {
+        "name": "code-review-kit",
+        "version": "0.1.0",
+        "enabled": false,
+        "source": "builtin",
+        "skills": [],
+        "hooks": [],
+        "mcp": [],
+        "status": "ok",
+        "error": ""
+      },
+      {
+        "name": "commit-craft",
+        "version": "0.1.0",
+        "enabled": false,
+        "source": "builtin",
+        "skills": [],
+        "hooks": [],
+        "mcp": [],
+        "status": "ok",
+        "error": ""
+      },
+      {
+        "name": "doc-maker",
+        "version": "0.1.0",
+        "enabled": false,
+        "source": "builtin",
+        "skills": [],
+        "hooks": [],
+        "mcp": [],
+        "status": "ok",
+        "error": ""
+      },
+      {
+        "name": "md-notes",
+        "version": "0.1.0",
+        "enabled": false,
+        "source": "builtin",
+        "skills": [],
+        "hooks": [],
+        "mcp": [],
+        "status": "ok",
+        "error": ""
+      }
+    ]
+  },
+  "FP05-01-selections": [
+    {
+      "engine": "legacy",
+      "response": {
+        "engine": "legacy"
+      }
+    },
+    {
+      "engine": "langgraph",
+      "response": {
+        "engine": "langgraph"
+      }
+    },
+    {
+      "engine": "plan_execute",
+      "response": {
+        "engine": "plan_execute"
+      }
+    },
+    {
+      "engine": "debate",
+      "response": {
+        "engine": "debate"
+      }
+    },
+    {
+      "engine": "pipeline",
+      "response": {
+        "engine": "pipeline"
+      }
+    },
+    {
+      "engine": "auto",
+      "response": {
+        "engine": "auto"
+      }
+    }
+  ],
+  "FP05-02-rejection": {
+    "session": "sess-c4f063f39e01",
+    "bad": {
+      "error": {
+        "code": -32603,
+        "message": "Internal error",
+        "data": null
+      }
+    },
+    "sessions": {
+      "sessions": [
+        {
+          "id": "sess-c4f063f39e01",
+          "title": "B engine transitions",
+          "status": "active",
+          "mode": "chat",
+          "updated_at": "2026-12-12T14:13:08.540874+00:00"
+        }
+      ]
+    }
+  },
+  "FP05-run-legacy": {
+    "launch": {
+      "run_id": "20261212-141308-44ac3b",
+      "skill_match": null,
+      "trust_blocked": false,
+      "trust_reason": ""
+    },
+    "finished": {
+      "type": "run.finished",
+      "run_id": "20261212-141308-44ac3b",
+      "status": "success",
+      "reason": null,
+      "steps": 1,
+      "ts": "2026-12-12T14:13:08.767113+00:00"
+    }
+  },
+  "FP05-run-langgraph": {
+    "launch": {
+      "run_id": "20261212-141308-319f0c",
+      "skill_match": null,
+      "trust_blocked": false,
+      "trust_reason": ""
+    },
+    "finished": {
+      "type": "run.finished",
+      "run_id": "20261212-141308-319f0c",
+      "status": "success",
+      "reason": null,
+      "steps": 1,
+      "ts": "2026-12-12T14:13:09.951419+00:00"
+    }
+  },
+  "FP05-run-plan_execute": {
+    "launch": {
+      "run_id": "20261212-141310-08f761",
+      "skill_match": null,
+      "trust_blocked": false,
+      "trust_reason": ""
+    },
+    "finished": {
+      "type": "run.finished",
+      "run_id": "20261212-141310-08f761",
+      "status": "success",
+      "reason": null,
+      "steps": 1,
+      "ts": "2026-12-12T14:13:10.097508+00:00"
+    }
+  },
+  "FP05-run-debate": {
+    "launch": {
+      "run_id": "20261212-141310-dff360",
+      "skill_match": null,
+      "trust_blocked": false,
+      "trust_reason": ""
+    },
+    "finished": {
+      "type": "run.finished",
+      "run_id": "20261212-141310-dff360",
+      "status": "success",
+      "reason": null,
+      "steps": 2,
+      "ts": "2026-12-12T14:13:10.246043+00:00"
+    }
+  },
+  "FP05-run-pipeline": {
+    "launch": {
+      "run_id": "20261212-141310-349c2e",
+      "skill_match": null,
+      "trust_blocked": false,
+      "trust_reason": ""
+    },
+    "finished": {
+      "type": "run.finished",
+      "run_id": "20261212-141310-349c2e",
+      "status": "success",
+      "reason": null,
+      "steps": 3,
+      "ts": "2026-12-12T14:13:10.389911+00:00"
+    }
+  },
+  "FP05-run-auto": {
+    "launch": {
+      "run_id": "20261212-141310-8d9253",
+      "skill_match": null,
+      "trust_blocked": false,
+      "trust_reason": ""
+    },
+    "finished": {
+      "type": "run.finished",
+      "run_id": "20261212-141310-8d9253",
+      "status": "success",
+      "reason": null,
+      "steps": 1,
+      "ts": "2026-12-12T14:13:10.547616+00:00"
+    }
+  },
+  "FP05-03-auto-review": {
+    "launch": {
+      "run_id": "20261212-141310-db9f20",
+      "skill_match": null,
+      "trust_blocked": false,
+      "trust_reason": ""
+    },
+    "finished": {
+      "type": "run.finished",
+      "run_id": "20261212-141310-db9f20",
+      "status": "success",
+      "reason": null,
+      "steps": 2,
+      "ts": "2026-12-12T14:13:10.665783+00:00"
+    }
+  }
+}

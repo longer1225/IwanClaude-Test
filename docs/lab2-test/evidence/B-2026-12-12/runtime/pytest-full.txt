@@ -1,0 +1,167 @@
+Python 3.12.16 | full pytest unit suite | T0 dc568b2
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+.sssss.................................................................. [ 34%]
+........................................................................ [ 40%]
+........................................................................ [ 46%]
+........................................................................ [ 52%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 69%]
+........................................................................ [ 75%]
+........................................................................ [ 81%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 98%]
+................                                                         [100%]Test fixtures retained in the scratch directory.
+
+============================== warnings summary ===============================
+tests\unit\test_tui_app.py:583
+  TEST_ROOT\t0\tests\unit\test_tui_app.py:583: SyntaxWarning: invalid escape sequence '\['
+    assert "\[" in esc and "\]" in esc
+
+tests\unit\test_tui_app.py:583
+  TEST_ROOT\t0\tests\unit\test_tui_app.py:583: SyntaxWarning: invalid escape sequence '\]'
+    assert "\[" in esc and "\]" in esc
+
+tests\unit\test_tui_app.py:641
+  TEST_ROOT\t0\tests\unit\test_tui_app.py:641: SyntaxWarning: invalid escape sequence '\p'
+    panel = TrustSelect("sess-9", "D:\proj")
+
+tests\unit\test_tui_app.py:653
+  TEST_ROOT\t0\tests\unit\test_tui_app.py:653: SyntaxWarning: invalid escape sequence '\p'
+    {"session_id": "sess-9", "cwd": "D:\proj", "decision": "allow", "persistent": True},
+
+tests\unit\test_tui_app.py:658
+  TEST_ROOT\t0\tests\unit\test_tui_app.py:658: SyntaxWarning: invalid escape sequence '\p'
+    panel2 = TrustSelect("sess-9", "D:\proj")
+
+tests\unit\test_tui_app.py:722
+  TEST_ROOT\t0\tests\unit\test_tui_app.py:722: SyntaxWarning: invalid escape sequence '\I'
+    panel = TrustSelect("sess-1", "D:\IwanClaude")
+
+tests\unit\test_tui_app.py:726
+  TEST_ROOT\t0\tests\unit\test_tui_app.py:726: SyntaxWarning: invalid escape sequence '\I'
+    await app._do_trust_respond("sess-1", "D:\IwanClaude", "allow")
+
+tests\unit\test_tui_app.py:729
+  TEST_ROOT\t0\tests\unit\test_tui_app.py:729: SyntaxWarning: invalid escape sequence '\i'
+    assert app._trust_key("D:\iwanclaude\\") in app._trust_answered  # 归一化一致
+
+tests\unit\test_tui_app.py:743
+  TEST_ROOT\t0\tests\unit\test_tui_app.py:743: SyntaxWarning: invalid escape sequence '\o'
+    "cwd": "D:\other", "ts": "t",
+
+tests\unit\test_tui_app.py:754
+  TEST_ROOT\t0\tests\unit\test_tui_app.py:754: SyntaxWarning: invalid escape sequence '\o'
+    await app._do_trust_respond("sess-1", "D:\other2", "allow")
+
+tests/unit/test_checkpoint_activation.py::test_run_id_attribution_in_list
+tests/unit/test_checkpoint_activation.py::test_prune_sqlite_checkpoints
+tests/unit/test_checkpoint_activation.py::test_prune_disabled_by_zero
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_none_is_default
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_sqlite_persists_and_restores
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_memory_persists_and_restores
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpointer_close_cleans_up
+tests/unit/test_langgraph_checkpoint.py::test_runner_list_checkpoints_memory
+tests/unit/test_langgraph_checkpoint.py::test_runner_restore_checkpoint_memory
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_loop.py:245: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("chat", self._chat_node)
+
+tests/unit/test_checkpoint_activation.py::test_run_id_attribution_in_list
+tests/unit/test_checkpoint_activation.py::test_prune_sqlite_checkpoints
+tests/unit/test_checkpoint_activation.py::test_prune_disabled_by_zero
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_none_is_default
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_sqlite_persists_and_restores
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_memory_persists_and_restores
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpointer_close_cleans_up
+tests/unit/test_langgraph_checkpoint.py::test_runner_list_checkpoints_memory
+tests/unit/test_langgraph_checkpoint.py::test_runner_restore_checkpoint_memory
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_loop.py:248: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("tools", self._tools_node)
+
+tests/unit/test_checkpoint_activation.py::test_run_id_attribution_in_list
+tests/unit/test_checkpoint_activation.py::test_prune_sqlite_checkpoints
+tests/unit/test_checkpoint_activation.py::test_prune_disabled_by_zero
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_none_is_default
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_sqlite_persists_and_restores
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_memory_persists_and_restores
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpointer_close_cleans_up
+tests/unit/test_langgraph_checkpoint.py::test_runner_list_checkpoints_memory
+tests/unit/test_langgraph_checkpoint.py::test_runner_restore_checkpoint_memory
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_loop.py:251: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("compact", self._compact_node)
+
+tests/unit/test_checkpoint_activation.py::test_run_id_attribution_in_list
+tests/unit/test_checkpoint_activation.py::test_prune_sqlite_checkpoints
+tests/unit/test_checkpoint_activation.py::test_prune_disabled_by_zero
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_none_is_default
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_sqlite_persists_and_restores
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_memory_persists_and_restores
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpointer_close_cleans_up
+tests/unit/test_langgraph_checkpoint.py::test_runner_list_checkpoints_memory
+tests/unit/test_langgraph_checkpoint.py::test_runner_restore_checkpoint_memory
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_loop.py:254: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("reflect", self._reflect_node)
+
+tests/unit/test_checkpoint_activation.py::test_run_id_attribution_in_list
+tests/unit/test_checkpoint_activation.py::test_prune_sqlite_checkpoints
+tests/unit/test_checkpoint_activation.py::test_prune_disabled_by_zero
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_none_is_default
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_sqlite_persists_and_restores
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpoint_memory_persists_and_restores
+tests/unit/test_langgraph_checkpoint.py::test_langgraph_checkpointer_close_cleans_up
+tests/unit/test_langgraph_checkpoint.py::test_runner_list_checkpoints_memory
+tests/unit/test_langgraph_checkpoint.py::test_runner_restore_checkpoint_memory
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_loop.py:257: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("end", self._end_node)
+
+tests/unit/test_debate.py: 27 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_debate.py:201: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("worker", self._worker_node)
+
+tests/unit/test_debate.py: 27 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_debate.py:202: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("critic", self._critic_node)
+
+tests/unit/test_debate.py: 27 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_debate.py:203: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("end", self._end_node)
+
+tests/unit/test_pipeline.py: 23 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_pipeline.py:210: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("planner", self._planner_node)
+
+tests/unit/test_pipeline.py: 23 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_pipeline.py:211: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("executor", self._executor_node)
+
+tests/unit/test_pipeline.py: 23 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_pipeline.py:212: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("reviewer", self._reviewer_node)
+
+tests/unit/test_pipeline.py: 23 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_pipeline.py:213: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("end", self._end_node)
+
+tests/unit/test_plan_execute.py: 16 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_plan_execute.py:180: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("plan", self._plan_node)
+
+tests/unit/test_plan_execute.py: 16 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_plan_execute.py:181: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("execute", self._execute_node)
+
+tests/unit/test_plan_execute.py: 16 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_plan_execute.py:182: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("reflect", self._reflect_node)
+
+tests/unit/test_plan_execute.py: 16 warnings
+  TEST_ROOT\t0\src\iwan_claude\core\langgraph_plan_execute.py:183: UserWarning: The 'config' parameter should be typed as 'RunnableConfig' or 'RunnableConfig | None', not 'Any | None'.
+    workflow.add_node("end", self._end_node)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1235 passed, 5 skipped, 292 warnings in 97.70s (0:01:37)

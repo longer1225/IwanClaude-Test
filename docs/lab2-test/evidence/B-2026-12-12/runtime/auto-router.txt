@@ -1,0 +1,2 @@
+level=INFO ts=2026-12-12T22:13:10 source=iwan_claude.core.engine_selector msg="engine_selector: goal='B_ROUTE_QA. Reply with one word. No tools.' → engine=langgraph"
+level=INFO ts=2026-12-12T22:13:10 source=iwan_claude.core.engine_selector msg="engine_selector: goal="B_ROUTE_REVIEW. Review the synthetic phrase 'all good'. No tools." → engine=debate"

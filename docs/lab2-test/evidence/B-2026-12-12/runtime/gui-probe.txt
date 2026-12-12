@@ -1,0 +1,8 @@
+daemon: {"server_version": "0.0.1", "uptime_ms": 3468, "host": "127.0.0.1", "port": 7459, "cwd": "TEST_ROOT\\run-f56e38d4\\external-t0", "repo_root": "TEST_ROOT\\run-f56e38d4\\external-t0", "config_path": "TEST_ROOT\\run-f56e38d4\\config.toml", "received_at": "2026-12-12T14:14:23.765295+00:00"}
+{
+  "banner": "已连接外部 daemon：TEST_ROOT\\run-f56e38d4\\external-t0（改当前仓库的 src/ 不会生效；可用 IWAN_PORT 错开端口后重启 GUI）",
+  "chip": "外部 daemon",
+  "visible": true,
+  "title": "iwan work"
+}
+Electron exit before cleanup: None

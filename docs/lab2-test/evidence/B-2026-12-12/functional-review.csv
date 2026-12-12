@@ -1,0 +1,9 @@
+功能用例,测试项,本轮状态,实际,证据
+TC-FP03-01,端口占用,不通过,自建 HTTP 服务占用 7439 时，执行 `iwan core start` 误报助手后台已运行，退出码为 0。直接启动后台也显示已运行，`iwan ping` 则输出解析异常堆栈。释放端口并启动真实后台后返回 pong，恢复步骤通过。,runtime/fp03-review.json
+TC-FP03-02,连接失败和恢复,通过,停止本轮后台后，命令行提示后台未运行，退出码为 1。端口无监听时，直接 RPC 约 2.05 秒后收到 Windows 拒绝连接错误（10061）。自建服务接受连接后不应答时，直接 RPC 在约 2.02 秒后结束等待，记录为响应超时。重新启动后台后，直接 RPC 和命令行均返回 pong，命令行退出码为 0。,runtime/fp03-review.json
+TC-FP03-03,桌面界面识别另一份程序实例,通过,从另一个 T0 副本启动后台，实际 Electron 窗口显示“已连接外部 daemon”横幅和来源目录，标题栏同时显示“外部 daemon”。,runtime/gui-probe.txt、runtime/external-daemon.png
+TC-FP05-01,六种引擎,通过,legacy、langgraph、plan_execute、debate、pipeline、auto 均可选择，各自用本机模拟接口完成一次最小任务，后台均报告 success。,runtime/runtime-results.json
+TC-FP05-02,在同一会话切换引擎,通过,在终端界面输入 /engine langgraph 后可继续对话。非法名称被拒绝并显示可用值，同一会话和原引擎仍保留。,runtime/tui-results.json、runtime/tui-trace.jsonl
+TC-FP05-03,Auto 路由,通过,用本机模拟接口分别返回 langgraph 和 debate，两次实际选择与模拟分类结果一致，有路由日志，两次任务均结束为 success。,runtime/auto-router.txt、runtime/runtime-results.json
+TC-SMK-03,子任务、流程和定时入口,通过,子任务相关单测通过。实际后台的工作流和定时列表正常返回空列表。本轮操作为列表查询。,runtime/runtime-results.json、runtime/pytest-full.txt
+TC-SMK-04,检索和扩展入口,通过,合成本地文档索引与检索相关测试通过。实际后台返回空 MCP 列表及 4 个内置插件状态，第三方 MCP 服务连接未纳入本轮。,runtime/runtime-results.json、runtime/pytest-full.txt
