@@ -61,6 +61,15 @@ def cmd_ping(config: IwanConfig) -> None:
         print(f"error: core not running ({config.host}:{config.port})", file=sys.stderr)
         # 非零退出码表示程序执行失败
         sys.exit(1)
+    except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
+        # 端口能连上但对方不是 iwan-core（例如普通 HTTP 服务占着端口）：
+        # 旧实现会把解析异常直接抛成 traceback（B 的 TC-FP03-01 现场）
+        print(
+            f"error: port {config.port} is occupied by another program (not iwan-core).\n"
+            f"       free that port, or point IWAN_PORT at the daemon's port",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
 
 # 异步 Ping 函数：向核心服务发送 ping 请求
