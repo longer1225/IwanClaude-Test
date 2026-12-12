@@ -171,10 +171,10 @@ def test_status_reports_target_port_and_pid(
     cfg = _cfg(7438)
     core_cmd._write_pid_record(core_cmd._pid_file(cfg), 1111, cfg)
 
-    async def _ok(_config: IwanConfig) -> None:
-        return None
+    async def _ok(_config: IwanConfig, timeout: float = 2.0) -> str:
+        return core_cmd.PROBE_RUNNING
 
-    monkeypatch.setattr(core_cmd, "_ping_check", _ok)
+    monkeypatch.setattr(core_cmd, "_probe_daemon", _ok)
     monkeypatch.setattr(core_cmd, "_pid_alive", lambda pid: pid == 1111)
     core_cmd.cmd_core_status(cfg)
 
@@ -189,10 +189,10 @@ def test_status_reports_target_port_and_pid(
 def test_status_reports_unknown_pid_for_foreign_instance(
     pid_dir: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    async def _ok(_config: IwanConfig) -> None:
-        return None
+    async def _ok(_config: IwanConfig, timeout: float = 2.0) -> str:
+        return core_cmd.PROBE_RUNNING
 
-    monkeypatch.setattr(core_cmd, "_ping_check", _ok)
+    monkeypatch.setattr(core_cmd, "_probe_daemon", _ok)
     core_cmd.cmd_core_status(_cfg(7439))
     out = capsys.readouterr().out
     assert "7439" in out and "pid=?" in out
