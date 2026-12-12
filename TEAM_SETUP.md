@@ -111,7 +111,7 @@ DEEPSEEK_API_KEY=sk-换成你自己的key
 
 ### 方式 C：在图形界面里填
 
-先起 daemon（见第 5 步），再打开 GUI → **设置 →「模型与 API」**（顶栏菜单里也有「配置模型与 API Key…」直达）。
+打开 GUI（daemon 未运行时会尝试自动拉起；排障时先按第 5 步手动起）→ **设置 →「模型与 API」**（顶栏菜单里也有「配置模型与 API Key…」直达）。
 填好 Base URL 和 Key 保存即可，它会写进 `~/.iwan/secrets.env`。
 
 - 这是**当前 Windows 用户级**的文件，本机所有项目副本共用一份，不进任何仓库、权限已尽量收到 0600。
@@ -148,7 +148,7 @@ uv run iwanclaude
 
 ## 6. 想用桌面 GUI（可选）
 
-GUI **不会自己拉起 daemon**，必须先按第 5 步跑过 `uv run iwan core start`，然后：
+GUI 在连接重试阶段会自己尝试拉起 daemon（`gui/src/main/daemon.ts` 的 `ensureDaemon`，`spawn uv run iwan-core`）；不过首次排障时建议先按第 5 步手动 `uv run iwan core start`，这样启动失败原因能直接看到。然后：
 
 ```powershell
 cd gui
@@ -206,7 +206,7 @@ uv run iwan ping                 # 测连通
 uv run iwan-tui                  # 打开 TUI（产品主界面）
 uv run iwanclaude                # 一条命令：daemon + TUI
 uv run pytest tests/unit -v      # 跑单元测试
-cd gui; npm run dev              # 桌面 GUI（需先起 daemon）
+cd gui; npm run dev              # 桌面 GUI（会自动拉起 daemon；首次可先 core start 看日志）
 ```
 
 | 文件 | 作用 |

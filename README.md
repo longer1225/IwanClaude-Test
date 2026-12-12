@@ -4,12 +4,14 @@
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Engines](https://img.shields.io/badge/Agent%20Engines-6-green)
 ![Tools](https://img.shields.io/badge/Builtin%20Tools-64-brightgreen)
-![Tests](https://img.shields.io/badge/Unit%20Tests-990%2B-brightgreen)
+![Tests](https://img.shields.io/badge/Unit%20Tests-1266-success)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 **Windows 优先的本地 AI Agent 系统** —— 6 种可切换执行引擎、五层安全防御、文件级回滚、三层记忆、RAG 检索、多智能体并行，全部跑在你自己的机器上。
 
-`iwan-core` 是常驻守护进程（JSON-RPC 2.0 over TCP loopback），`iwan`（CLI）与 `iwan-tui`（终端 UI）是它的两个客户端。守护进程**懒启动**：任意客户端命令发现 core 未运行时会自动拉起，无需手动 `core start`。
+`iwan-core` 是常驻守护进程（JSON-RPC 2.0 over TCP loopback），`iwan`（CLI）、`iwan-tui`（终端 UI）与桌面 GUI 是它的客户端。
+
+守护进程是**部分懒启动**：`iwan run`、`iwan chat`、`iwan trust` 会在 core 未运行时自动拉起（5 秒超时），桌面 GUI 在连接重试阶段也会尝试拉起；而 `iwan ping`、`iwan core status` 只做连通/状态检查，**不会**拉起。需要显式启动时用 `uv run iwan core start`。
 
 > **平台声明**：本项目以 **Windows 原生环境为主要开发与目标平台**（Job Object 进程树管控、路径规范化、PowerShell 命令均为 Windows 优先设计）；macOS / Linux 可运行但非首发验证目标。
 
@@ -60,7 +62,7 @@ Electron 桌面客户端（开发中，`gui/` 子工程）——连接同一个 
 | `gui/` | Electron + React 桌面端（main / preload / renderer） |
 | `tests/` | 单测（`unit/`）与集成测试（`integration/`） |
 | `scripts/` | 生成器与开发脚本；手工排查脚本在 `scripts/dev/` |
-| `docs/` `examples/` `samples/` `plugins/` | 设计文档、示例、样例数据、插件 |
+| `docs/` `examples/` `plugins/` | 设计文档、示例、插件（本快照不含 `samples/` 目录） |
 | `项目学习图/` | 需求/设计图集（25 张 mermaid，随代码同步） |
 | `runs/` | **所有本地产物**：日志、测试临时目录 `runs/tmp/`、pytest basetemp、归档；已 gitignore |
 
@@ -295,7 +297,7 @@ IWAN_PORT=7438
 > 连上的是"别人的 daemon"，自己 spawn 的那个反而永远连不上，而且界面没有任何提示（改后端代码"不生效"就是这么来的）。
 > 现在连接目标会打在主进程日志里：`[rpc] daemon 目标 127.0.0.1:7438（来源：.env）`。
 >
-> 注意：`iwan core start/stop` 仍走共享的 `~/.iwan/*.pid`，多副本并行时**别用它**管 daemon，让 GUI/TUI 自己懒启动即可。
+> 说明：`iwan core start/stop` 的进程号文件**按端口分文件**（`~/.iwan/pids/iwan-core-<port>.pid`，可用 `IWAN_PID_FILE` 覆盖），多副本并行时互不干扰；停顿建议只对你自己的端口执行 `core stop`。
 
 ---
 
@@ -388,7 +390,9 @@ uv run python -m mypy src                      # 类型检查
 uv run python scripts/gen_protocol_doc.py --check  # 校验 WIRE_PROTOCOL.md 与模型同步
 ```
 
-54+ 测试文件覆盖：引擎逻辑、工具调用、权限五态与信任地板、hooks、ShadowStore 快照/还原、RAG、会话管理、IPC 协议、沙箱路径、Job Object、子 Agent。
+测试规模与结果（可追溯到具体版本）：**122 个测试文件**（102 个单测 + 20 个集成），覆盖引擎逻辑、工具调用、权限五态与信任地板、hooks、ShadowStore 快照/还原、RAG、会话管理、IPC 协议、沙箱路径、Job Object、子 Agent。
+
+截至 **2026-12-12**（提交 `659d1f1`，pytest 9.1.1）：单元测试 **1266 通过 / 5 跳过**，集成测试 **58 通过 / 1 跳过**；同一提交上 `ruff` 与 `mypy src` 均为零问题（CI 守门）。徽标里的 `1266` 即该次单测通过数，重跑后应同步更新。
 
 ---
 
