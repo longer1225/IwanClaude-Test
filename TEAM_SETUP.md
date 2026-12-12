@@ -148,7 +148,7 @@ uv run iwanclaude
 
 ## 6. 想用桌面 GUI（可选）
 
-GUI 在连接重试阶段会自己尝试拉起 daemon（`gui/src/main/daemon.ts` 的 `ensureDaemon`，`spawn uv run iwan-core`）；不过首次排障时建议先按第 5 步手动 `uv run iwan core start`，这样启动失败原因能直接看到。然后：
+GUI 在连接重试阶段会自己尝试拉起 daemon（`gui/src/main/daemon.ts` 的 `ensureDaemon` → `spawn uv run iwan-core`），**这是设计行为**：双击就能用，不必先开终端。首次排障时建议先按第 5 步手动 `uv run iwan core start`，这样启动失败原因能直接看到。然后：
 
 ```powershell
 cd gui
