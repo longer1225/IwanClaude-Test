@@ -143,6 +143,22 @@ async def running_daemon(
     # 目录由上面的 finalizer 统一删，这里不再重复
 
 
+# 每个用例结束后恢复 IWAN_* 环境变量，防止 load_dotenv() 的写入泄漏到后续用例
+# 【为什么需要】get_config() 会用 python-dotenv 读 .env，而 load_dotenv 会直接写 os.environ；
+# 某个用例用临时 .env 造 IWAN_PORT=9999 后，同会话后续用例会读到这个合成值（A 的核对里已观察到）。
+@pytest.fixture(autouse=True)
+def _restore_iwan_env() -> Generator[None, None, None]:
+    snapshot = {k: v for k, v in os.environ.items() if k.startswith("IWAN_")}
+    try:
+        yield
+    finally:
+        for k in [k for k in os.environ if k.startswith("IWAN_")]:
+            if k not in snapshot:
+                os.environ.pop(k, None)
+        for k, v in snapshot.items():
+            os.environ[k] = v
+
+
 # 会话级兜底：清掉测试临时根里剩下的空壳目录（失败用例的 finalizer 可能因文件占用失败）
 def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
     shutil.rmtree(test_tmp_root(), ignore_errors=True)
