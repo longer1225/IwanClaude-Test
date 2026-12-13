@@ -1,0 +1,6 @@
+﻿"用例","版本","参数组或范围","本次判定","说明","证据"
+"TC-FP14-02","a87bb64","受控离线，进程内事件与追踪","局部补验通过","事件、events.jsonl、trace.jsonl 的输入、输出和缓存读取计数一致；样本日志和记录未发现合成凭据标记","T1-usage-component.xml;T1-usage-offline.xml"
+"TC-FP11-02","a87bb64","文件符号链接参数组","Blocked","同目录合成文件的环境权限探测返回 Windows 1314。原有目录联接记录单独保留。","windows-file-symlink-capability.json"
+"真实在线只读端到端","T0/T1","在线","Blocked","隔离环境未配置受控在线凭据。T0、T1 各 1 条由 pytest 明确跳过，未发起外部网络请求。检测到既有用例缺少对样本文本 7391 的明确断言，详见核对说明。","online-precondition-20261211/result.json;online-precondition-20261211/T0/online-precondition.xml;online-precondition-20261211/T1/online-precondition.xml;online-precondition-20261211/核对说明.md"
+"TC-ST-03","a87bb64","共享状态和会话并发","受控补验通过，限定单进程会话层","连接集合位于传输层。关闭按集合快照清理，连接在 finally 释放。事件按订阅序列处理单次分发。双会话可并行，同一会话忙时拒绝再次发送且不落盘。回到等待输入后可再次发送，运行登记可清除。","A-static-review-recheck-20261211/static-review.csv; A-static-review-recheck-20261211/pytest.xml; A-static-review-recheck-20261211/session-review.json"
+"TC-ST-05","a87bb64","文件路径校验与 SSH 参数转接","所核对的 SSH 参数测试通过，修正初审范围","读写文件入口调用路径校验。SSH 调用以参数列表传递，已核对主机验证、身份参数及参数转接。独立的通用命令工具按平台调用命令解释器，Windows 与 Linux/macOS 实现分别处理，不能将 SSH 结论推广到全部子进程。","A-static-review-recheck-20261211/static-review.csv; A-static-review-recheck-20261211/pytest.xml"
