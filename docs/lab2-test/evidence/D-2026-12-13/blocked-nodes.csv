@@ -1,0 +1,23 @@
+pytest 节点,2026-12-13 执行结果,耗时
+tests/integration/test_ping_roundtrip.py::test_ping_returns_pong,Pass,4.30s
+tests/integration/test_ping_roundtrip.py::test_unknown_method_returns_error,Pass,4.21s
+tests/integration/test_ping_roundtrip.py::test_invalid_json_returns_error,Pass,3.67s
+tests/integration/test_s4_session_ipc.py::test_session_create_history_close_over_ipc,Pass,4.24s
+tests/integration/test_s4_session_ipc.py::test_session_auto_mode_over_ipc,Pass,4.32s
+tests/integration/test_s4_session_ipc.py::test_session_permission_mode_over_ipc,Pass,4.23s
+tests/integration/test_s4_session_ipc.py::test_session_create_still_reports_auto_mode,Pass,4.21s
+tests/integration/test_s4_session_ipc.py::test_session_effort_level_over_ipc,Pass,4.20s
+tests/integration/test_s4_session_ipc.py::test_session_model_preset_over_ipc,Pass,4.19s
+tests/integration/test_s4_session_ipc.py::test_session_set_engine_over_ipc,Pass,4.17s
+tests/integration/test_run_cancel_steer_ipc.py::test_cancel_unknown_run_returns_not_accepted,Pass,4.21s
+tests/integration/test_run_cancel_steer_ipc.py::test_steer_unknown_run_returns_not_accepted,Pass,4.21s
+tests/integration/test_run_cancel_steer_ipc.py::test_cancel_missing_params_is_rejected,Pass,4.20s
+tests/integration/test_trust_gate_rpc.py::test_send_held_until_trust_allowed,Pass,12.96s
+tests/integration/test_trust_gate_rpc.py::test_send_blocked_by_deny,Pass,4.82s
+tests/integration/test_trust_gate_rpc.py::test_send_times_out_and_pins_deny,Pass,6.25s
+tests/integration/test_workspace_delete_rpc.py::test_delete_workspace_closes_only_that_cwd,Pass,4.24s
+tests/integration/test_workspace_delete_rpc.py::test_delete_workspace_keeps_files_on_disk,Pass,3.71s
+tests/integration/test_workspace_delete_rpc.py::test_delete_empty_workspace_is_noop,Pass,4.24s
+tests/integration/test_core_info_ipc.py::test_core_info_reports_instance_identity,Pass,3.71s
+tests/integration/test_core_info_ipc.py::test_core_info_exposes_no_secret_fields,Pass,3.73s
+tests/integration/test_core_info_ipc.py::test_core_info_accepts_missing_client,Pass,3.70s

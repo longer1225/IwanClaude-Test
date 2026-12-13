@@ -43,6 +43,7 @@ import sys
 import time
 from collections.abc import Callable
 from pathlib import Path
+from typing import IO
 
 from iwan_claude.core.config import IwanConfig
 
@@ -216,6 +217,41 @@ def _acquire_pid_lock(pid_file: Path) -> bool:
         return False
 
 
+# 解析懒启动时 stdout/stderr 的重定向目标
+# 【为什么不能写死】原实现固定用 ~/.iwan/logs/daemon.log，忽略 IWAN_LOG_FILE：
+# 用户把日志改道（测试隔离/只读家目录）后，懒启动仍写默认路径，写不动就直接放弃启动（IWA-36）
+def _resolve_daemon_log() -> Path:
+    """按 IWAN_LOG_FILE 决定 daemon 伪终端日志路径，未设置时退回默认值"""
+    env_value = os.environ.get("IWAN_LOG_FILE")
+    if env_value:
+        return Path(env_value).expanduser()
+    return Path(_DEFAULT_DAEMON_LOG).expanduser()
+
+
+# 打开日志文件；打不开（只读目录/权限不足）时降级为 DEVNULL，保证懒启动仍能继续
+def _open_daemon_log(log_file: Path) -> IO[str] | int:
+    """
+    打开 daemon 日志，失败则返回 subprocess.DEVNULL
+
+    参数：
+        log_file: 期望的日志路径
+
+    返回：
+        文件对象（追加模式）或 subprocess.DEVNULL（降级）
+    """
+    try:
+        Path(log_file).parent.mkdir(parents=True, exist_ok=True)
+        return open(log_file, "a", encoding="utf-8", buffering=1)
+    except OSError as exc:
+        log.warning(
+            "daemon_guard: 无法写入日志 %s（%s），本轮改把 stdout/stderr 丢弃；"
+            "可用 IWAN_LOG_FILE 指到可写路径",
+            log_file,
+            exc,
+        )
+        return subprocess.DEVNULL
+
+
 def _spawn_daemon(
     config: IwanConfig, pid_file: Path, log_file: Path
 ) -> int | None:
@@ -241,12 +277,8 @@ def _spawn_daemon(
     # 避免 PATH 里没有 iwan-core 包装器的情况
     cmd = [sys.executable, "-m", "iwan_claude.core"]
 
-    # 日志重定向（追加模式，行缓冲）
-    try:
-        log_fp = open(log_file, "a", encoding="utf-8", buffering=1)
-    except OSError as exc:
-        log.error("daemon_guard: open log file failed: %s", exc)
-        return None
+    # 日志重定向（追加模式，行缓冲）；打不开则降级为 DEVNULL，不阻断启动
+    log_fp = _open_daemon_log(log_file)
 
     try:
         if _is_windows():
@@ -275,7 +307,8 @@ def _spawn_daemon(
             )
     except OSError as exc:
         log.error("daemon_guard: spawn failed: %s", exc)
-        log_fp.close()
+        if hasattr(log_fp, "close"):
+            log_fp.close()
         return None
 
     # 不 wait，让 daemon 自己跑
@@ -346,9 +379,7 @@ def ensure_daemon(
     pid_path = (
         Path(pid_file).expanduser() if pid_file else _resolve_pid_path(config.port)
     )
-    log_path = (
-        Path(log_file).expanduser() if log_file else Path(_DEFAULT_DAEMON_LOG).expanduser()
-    )
+    log_path = Path(log_file).expanduser() if log_file else _resolve_daemon_log()
 
     # 自定义连接检测（测试用）
     can_connect = connect_fn or (lambda h, p: _can_connect(h, p))
