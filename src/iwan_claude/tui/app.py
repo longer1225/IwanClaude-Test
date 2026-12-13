@@ -168,8 +168,11 @@ class IwanTuiApp(App[None]):
         Binding("escape", "cancel_run", "取消当前任务"),
         # Shift+Tab 触发 action_cycle_permission_mode()：五态权限模式循环。
         # 【设计】覆盖 Textual 默认的 shift+tab 后退焦点导航——本界面焦点组
-        # 少（输入框/审批条），模式循环的价值高于焦点遍历；运行中同样生效
-        Binding("shift+tab", "cycle_permission_mode", "切换权限模式"),
+        # 少（输入框/审批条），模式循环的价值高于焦点遍历；运行中同样生效。
+        # 【为什么 priority=True】普通绑定的优先级低于"当前聚焦控件"：光标在输入框里时
+        # 按键会先在控件层被处理，App 层这条就收不到（B 在 Windows 终端实测按 Shift+Tab
+        # 不切换，/auto 却可用）。priority 绑定先于控件分发，才能保证任何焦点下都生效。
+        Binding("shift+tab", "cycle_permission_mode", "切换权限模式", priority=True),
     ]
 
     # 定义全局 CSS 样式，控制应用的视觉外观

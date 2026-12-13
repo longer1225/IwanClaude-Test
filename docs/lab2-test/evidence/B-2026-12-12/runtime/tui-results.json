@@ -1,0 +1,119 @@
+{
+  "connected": true,
+  "initial": {
+    "session": "sess-a7db09759f8f",
+    "preset": "balanced",
+    "permission": "default"
+  },
+  "presets": {
+    "fast": {
+      "state": "fast",
+      "log": [
+        "🧠 Model preset  fast"
+      ]
+    },
+    "balanced": {
+      "state": "balanced",
+      "log": [
+        "🧠 Model preset  fast",
+        "🧠 Model preset  balanced"
+      ]
+    },
+    "powerful": {
+      "state": "powerful",
+      "log": [
+        "🧠 Model preset  balanced",
+        "🧠 Model preset  powerful"
+      ]
+    }
+  },
+  "f6": {
+    "screen": "Screen",
+    "log": [
+      "🧠 Model preset  fast",
+      "🧠 Model preset  balanced",
+      "🧠 Model preset  powerful"
+    ]
+  },
+  "f7": {
+    "screen": "Screen",
+    "log": [
+      "🧠 Model preset  fast",
+      "🧠 Model preset  balanced",
+      "🧠 Model preset  powerful"
+    ]
+  },
+  "shift_tab": {
+    "before": "default",
+    "after": "default"
+  },
+  "engine_valid": [
+    "🧠 Model preset  fast",
+    "🧠 Model preset  balanced",
+    "🧠 Model preset  powerful",
+    "⚙️  Engine  langgraph"
+  ],
+  "followup": [
+    "🧠 Model preset  fast",
+    "🧠 Model preset  balanced",
+    "🧠 Model preset  powerful",
+    "⚙️  Engine  langgraph"
+  ],
+  "engine_invalid": [
+    "🧠 Model preset  fast",
+    "🧠 Model preset  balanced",
+    "🧠 Model preset  powerful",
+    "⚙️  Engine  langgraph",
+    "usage: /engine [legacy|langgraph|plan_execute|debate|pipeline|auto], got 'invalid-b-engine'"
+  ],
+  "same_session": true,
+  "engine_after_invalid": "langgraph",
+  "unfocused_f6": {
+    "log": [
+      "     ID: 1f1f636a-39a0-6295-8002-68a7c278…",
+      "  [7]  step=1 [第 2 步]  14:16:35  B_FIXTURE_OK",
+      "     ID: 1f1f636a-3996-65ea-8001-4e6b6731…",
+      "  [8]  step=0 [第 1 步]  14:16:35  B_ROUTE_QA. Reply with one word. No tools.",
+      "     ID: 1f1f636a-3967-6b24-8000-9df66e65…",
+      "  [9]  step=-1 [初始状态]  14:16:35  step=-1",
+      "     ID: 1f1f636a-3966-6797-bfff-66ae0dc7…",
+      "",
+      "====================================",
+      "示例：/checkpoint restore 0 恢复到最近状态"
+    ],
+    "mode": "default"
+  },
+  "unfocused_f7": {
+    "log": [
+      "  [7]  step=1 [第 2 步]  14:16:35  B_FIXTURE_OK",
+      "     ID: 1f1f636a-3996-65ea-8001-4e6b6731…",
+      "  [8]  step=0 [第 1 步]  14:16:35  B_ROUTE_QA. Reply with one word. No tools.",
+      "     ID: 1f1f636a-3967-6b24-8000-9df66e65…",
+      "  [9]  step=-1 [初始状态]  14:16:35  step=-1",
+      "     ID: 1f1f636a-3966-6797-bfff-66ae0dc7…",
+      "",
+      "====================================",
+      "示例：/checkpoint restore 0 恢复到最近状态",
+      "无可回滚的文件变更（该 run 未用写文件工具，或 [sandbox\\] shadow_enabled=false）"
+    ],
+    "mode": "default"
+  },
+  "unfocused_shift+tab": {
+    "log": [
+      "  [7]  step=1 [第 2 步]  14:16:35  B_FIXTURE_OK",
+      "     ID: 1f1f636a-3996-65ea-8001-4e6b6731…",
+      "  [8]  step=0 [第 1 步]  14:16:35  B_ROUTE_QA. Reply with one word. No tools.",
+      "     ID: 1f1f636a-3967-6b24-8000-9df66e65…",
+      "  [9]  step=-1 [初始状态]  14:16:35  step=-1",
+      "     ID: 1f1f636a-3966-6797-bfff-66ae0dc7…",
+      "",
+      "====================================",
+      "示例：/checkpoint restore 0 恢复到最近状态",
+      "无可回滚的文件变更（该 run 未用写文件工具，或 [sandbox\\] shadow_enabled=false）"
+    ],
+    "mode": "default"
+  },
+  "ctrl_p": {
+    "screen": "CommandPalette"
+  }
+}

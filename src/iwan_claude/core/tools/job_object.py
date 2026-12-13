@@ -62,7 +62,7 @@ if _IS_WINDOWS:
             ("MinimumWorkingSetSize", ctypes.c_size_t),    # 工作集下限（0=不限制）
             ("MaximumWorkingSetSize", ctypes.c_size_t),    # 工作集上限
             ("ActiveProcessLimit", wintypes.DWORD),        # Job 内活跃进程数上限（0=不限）
-            ("Affinity", wintypes.DWORD),                  # CPU 亲和性掩码
+            ("Affinity", ctypes.c_size_t),                 # CPU 亲和性掩码（ULONG_PTR）
             ("PriorityClass", wintypes.DWORD),             # 优先级类
             ("SchedulingClass", wintypes.DWORD),           # 调度类
         ]

@@ -1,0 +1,94 @@
+{
+  "version": "dc568b2713ec0dc70ff00c908575e964edacf46f",
+  "network": "127.0.0.1:7439",
+  "fp03-01-non-assistant-service": {
+    "core_start": {
+      "code": 0,
+      "seconds": 3.578,
+      "stdout": "already running  (127.0.0.1:7439)",
+      "stderr": "",
+      "last_stderr_line": ""
+    },
+    "ping": {
+      "code": 1,
+      "seconds": 3.609,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"TEST_ROOT\\t0\\src\\iwan_claude\\cli\\__main__.py\", line 3, in <module>\n    main()\n  File \"TEST_ROOT\\t0\\src\\iwan_claude\\cli\\main.py\", line 133, in main\n    cmd_ping(config)\n  File \"TEST_ROOT\\t0\\src\\iwan_claude\\cli\\commands\\ping.py\", line 57, in cmd_ping\n    asyncio.run(_ping(config))\n  File \"USER_PROFILE\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"USER_PROFILE\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"USER_PROFILE\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"TEST_ROOT\\t0\\src\\iwan_claude\\cli\\commands\\ping.py\", line 141, in _ping\n    raw = json.loads(line)\n          ^^^^^^^^^^^^^^^^\n  File \"USER_PROFILE\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"USER_PROFILE\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"USER_PROFILE\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "last_stderr_line": "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    "foreground_backend": {
+      "code": 1,
+      "last_lines": [
+        "    return EmbeddingProvider(",
+        "           ^^^^^^^^^^^^^^^^^^",
+        "  File \"TEST_ROOT\\t0\\src\\iwan_claude\\core\\rag\\embedding.py\", line 140, in __init__",
+        "    raise ValueError(",
+        "ValueError: Embedding API key not found. Tried environment variables: QIANWEN_API_KEY, QWEN_API_KEY, DASHSCOPE_API_KEY, OPENAI_API_KEY, DEEPSEEK_API_KEY. (target endpoint: https://dashscope.aliyuncs.com/compatible-mode/v1)",
+        "level=INFO ts=2026-12-12T22:24:27 source=iwan_claude.core.app msg=\"memory manager: initialized (long_term + vector)\"",
+        "core already running at 127.0.0.1:7439"
+      ]
+    }
+  },
+  "fp03-01-released": {
+    "code": 0,
+    "seconds": 3.609,
+    "stdout": "pong server=0.0.1 uptime=6313ms latency=0ms",
+    "stderr": "",
+    "last_stderr_line": ""
+  },
+  "fp03-02-after-test-daemon-exit": {
+    "direct_rpc": {
+      "outcome": "ConnectionResetError",
+      "stage": "reply",
+      "total_seconds": 0.0,
+      "winerror": 10054,
+      "reason": "[WinError 10054] 远程主机强迫关闭了一个现有的连接。",
+      "connect_seconds": 0.0
+    },
+    "ping": {
+      "code": 1,
+      "seconds": 5.61,
+      "stdout": "",
+      "stderr": "error: core not running (127.0.0.1:7439)",
+      "last_stderr_line": "error: core not running (127.0.0.1:7439)"
+    }
+  },
+  "fp03-02-unlistened": {
+    "outcome": "ConnectionRefusedError",
+    "stage": "connect",
+    "total_seconds": 2.046,
+    "winerror": 10061,
+    "reason": "[WinError 10061] 由于目标计算机积极拒绝，无法连接。"
+  },
+  "fp03-02-delayed-reply": {
+    "outcome": "TimeoutError",
+    "stage": "reply",
+    "total_seconds": 2.016,
+    "winerror": null,
+    "reason": "timed out",
+    "connect_seconds": 0.0
+  },
+  "fp03-02-restarted": {
+    "direct_rpc": {
+      "outcome": "pong",
+      "connect_seconds": 0.0,
+      "total_seconds": 0.0,
+      "response": {
+        "jsonrpc": "2.0",
+        "id": "fp03-6fa51fbea49b4ca48a7431cac7bb1e2f",
+        "result": {
+          "server_version": "0.0.1",
+          "uptime_ms": 2781,
+          "received_at": "2026-12-12T14:24:54.558760+00:00"
+        }
+      }
+    },
+    "ping": {
+      "code": 0,
+      "seconds": 3.781,
+      "stdout": "pong server=0.0.1 uptime=6468ms latency=0ms",
+      "stderr": "",
+      "last_stderr_line": ""
+    }
+  }
+}

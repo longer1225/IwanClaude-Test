@@ -152,6 +152,69 @@ async def _ping_check(config: IwanConfig) -> None:
     await w.wait_closed()
 
 
+# 探测端口上的服务到底是谁：running（我们的 daemon）/ foreign（别的程序）/ down（没监听）
+#
+# 【为什么不能只看 TCP 能否连上】端口被普通服务占着时，connect 一样成功，
+# 旧实现就误报 "already running"（B 的 TC-FP03-01 实测：自建 HTTP 服务占 7439）。
+# 判据必须走协议：发 core.ping，收到 JSON-RPC 响应才算我们的实例。
+PROBE_RUNNING = "running"
+PROBE_FOREIGN = "foreign"
+PROBE_DOWN = "down"
+
+
+async def _probe_daemon(config: IwanConfig, timeout: float = 2.0) -> str:
+    """
+    探测 host:port 上是不是本项目的 daemon
+
+    参数：
+        config: 配置（含 host / port）
+        timeout: 单次探测的总超时（秒）
+
+    返回：
+        PROBE_RUNNING: 端口上是我们的 daemon（收到了合法 JSON-RPC 响应）
+        PROBE_FOREIGN: 端口能连上，但对方不是我们的 daemon（解析失败/超时/非 JSON）
+        PROBE_DOWN:    端口连不上（未运行）
+    """
+    req = {
+        "jsonrpc": "2.0",
+        "id": "cli-probe",
+        "method": "core.ping",
+        "params": {"type": "core.ping"},
+    }
+    try:
+        reader, writer = await asyncio.wait_for(
+            asyncio.open_connection(config.host, config.port), timeout=timeout
+        )
+    except (ConnectionRefusedError, OSError):
+        return PROBE_DOWN
+    except TimeoutError:
+        return PROBE_FOREIGN
+
+    try:
+        writer.write((json.dumps(req) + "\n").encode())
+        await writer.drain()
+        raw = await asyncio.wait_for(reader.readline(), timeout=timeout)
+    except (TimeoutError, OSError):
+        return PROBE_FOREIGN
+    finally:
+        writer.close()
+        try:
+            await writer.wait_closed()
+        except OSError:
+            pass
+
+    if not raw:
+        return PROBE_FOREIGN
+    try:
+        resp = json.loads(raw.decode("utf-8", "replace").strip())
+    except (ValueError, UnicodeDecodeError):
+        return PROBE_FOREIGN
+    # 合法 JSON-RPC 响应（result 或 error 都算我们的 daemon：例如配了 token 会回 AUTH_REQUIRED）
+    if isinstance(resp, dict) and resp.get("jsonrpc") == "2.0" and ("result" in resp or "error" in resp):
+        return PROBE_RUNNING
+    return PROBE_FOREIGN
+
+
 # 跨平台：检查指定 PID 的进程是否存在
 def _pid_alive(pid: int) -> bool:
     """
@@ -281,18 +344,18 @@ def cmd_core_status(config: IwanConfig) -> None:
     输出：
         running (host:port) 或 not running
     """
-    try:
-        # 尝试连接 daemon
-        asyncio.run(_ping_check(config))
-        # 连接成功：能连上的只可能是这个端口上的实例
+    state = asyncio.run(_probe_daemon(config))
+    if state == PROBE_RUNNING:
         pid = _running_pid(config)
         if pid is not None:
             print(f"running  ({config.host}:{config.port})  pid={pid}")
         else:
             # 端口活着但没有本实例的记录：别的入口起的（懒启动/手动 -m）
             print(f"running  ({config.host}:{config.port})  pid=?")
-    except (ConnectionRefusedError, OSError):
-        # 连接失败，打印未运行状态
+    elif state == PROBE_FOREIGN:
+        # 端口能连上但不是我们的 daemon：多半是别的程序占了端口
+        print(f"port occupied by another program  ({config.host}:{config.port})")
+    else:
         print("not running")
 
 
@@ -319,14 +382,18 @@ def cmd_core_start(config: IwanConfig) -> None:
     参数：
         config: IwanConfig 配置对象
     """
-    try:
-        # 先检查 daemon 是否已运行
-        asyncio.run(_ping_check(config))
+    # 先探测端口：是本项目 daemon 才叫 already running；被别人占着要明确报错（TC-FP03-01）
+    state = asyncio.run(_probe_daemon(config))
+    if state == PROBE_RUNNING:
         print(f"already running  ({config.host}:{config.port})")
         return
-    except (ConnectionRefusedError, OSError):
-        # 未运行，继续启动流程
-        pass
+    if state == PROBE_FOREIGN:
+        print(
+            f"error: port {config.port} is occupied by another program (not iwan-core).\n"
+            f"       free that port, or start on a different one: IWAN_PORT=<free-port> iwan core start",
+            file=sys.stderr,
+        )
+        sys.exit(2)
 
     # 获取当前工作目录作为 daemon 的初始 CWD
     # 会话创建时会通过 cwd 参数覆盖沙箱根

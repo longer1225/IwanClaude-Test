@@ -1,0 +1,36 @@
+{
+  "connected": true,
+  "trace": "TEST_ROOT\\run-a4edaeb3\\trace.jsonl",
+  "plan_input_count": 11,
+  "plan_acknowledged": true,
+  "default_input_count": 14,
+  "default_acknowledged": true,
+  "modes_before_shift_tab": [
+    "plan",
+    "default"
+  ],
+  "shift_tab_input_counts": [
+    3,
+    3
+  ],
+  "modes_after_shift_tab": [
+    "plan",
+    "default"
+  ],
+  "console_permission_events": [
+    {
+      "type": "session.permission_mode_changed",
+      "session_id": "sess-a402905f73e0",
+      "mode": "plan",
+      "previous_mode": "default",
+      "ts": "2026-12-12T14:49:13.075260+00:00"
+    },
+    {
+      "type": "session.permission_mode_changed",
+      "session_id": "sess-a402905f73e0",
+      "mode": "default",
+      "previous_mode": "plan",
+      "ts": "2026-12-12T14:49:13.236832+00:00"
+    }
+  ]
+}

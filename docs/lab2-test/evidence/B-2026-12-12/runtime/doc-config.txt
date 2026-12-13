@@ -1,0 +1,32 @@
+{
+  "defaults": {
+    "code": 0,
+    "out": "{\"port\": 7437, \"synthetic_key_source\": \"unset\"}",
+    "err": ""
+  },
+  "only-toml": {
+    "code": 0,
+    "out": "{\"port\": 7422, \"synthetic_key_source\": \"unset\"}",
+    "err": ""
+  },
+  "project-dotenv": {
+    "code": 0,
+    "out": "{\"port\": 7421, \"synthetic_key_source\": \"dotenv\"}",
+    "err": ""
+  },
+  "toml-over-dotenv": {
+    "code": 0,
+    "out": "{\"port\": 7421, \"synthetic_key_source\": \"dotenv\"}",
+    "err": ""
+  },
+  "process-over-toml-and-dotenv": {
+    "code": 0,
+    "out": "{\"port\": 7423, \"synthetic_key_source\": \"process\"}",
+    "err": ""
+  },
+  "secrets-over-process": {
+    "code": 0,
+    "out": "{\"port\": 7423, \"synthetic_key_source\": \"secrets\"}",
+    "err": ""
+  }
+}
