@@ -1,0 +1,19 @@
+实验 2 A 角色 T3 独立验收环境记录
+验收人：刘显尘（A）
+执行日期：2026-12-14
+系统：Windows 11 x64
+Python：3.12.15
+工具版本：pytest 9.1.1、pytest-asyncio 1.4.0、ruff 0.15.20、mypy 2.1.0、iwanclaude 0.0.1
+
+被测版本（T3）：3070f82（fix(cli): 懒启动日志遵守 IWAN_LOG_FILE（IWA-36）(#17)）
+隔离方式：项目外独立 git worktree（detached HEAD 3070f82）+ 外部独立 venv（uv sync --frozen --group dev --offline）
+源码加载校验：iwan_claude.__file__ 指向 <RunRoot>/code/src/iwan_claude/__init__.py
+进程隔离配置：
+- 重定向 USERPROFILE / HOME / APPDATA / LOCALAPPDATA 至 <IsoHome>
+- IWAN_HOST=127.0.0.1，实测专用端口 7438 / 7439 / 7448 / 7449
+- 全部 15 项 IWAN_* 路径变量改道至 <StageRoot> 子目录
+- IWAN_DISABLE_WIN_ENV_FALLBACK=1、IWAN_SPEECH_PREWARM=0、IWAN_GITHUB_TOKEN=""
+- 离线合成凭据：IWAN_LLM_API_KEY_ENV=TEAM2_TEST_KEY、TEAM2_TEST_KEY=synthetic-not-a-real-key、IWAN_LLM_BASE_URL=http://127.0.0.1:9
+- 清空代理变量并设置 NO_PROXY=127.0.0.1,localhost
+
+隔离核验：测试全程未调用外部在线模型 API，隔离家目录 ~/.iwan/logs/daemon.log 未创建，测试后台进程均已正常停止清理。

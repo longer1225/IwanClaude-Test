@@ -1,0 +1,8 @@
+Linear工单,本地编号,目标文档,核对要点,T3(3070f82)复核结果,状态,验收人,备注
+IWA-25,DOC-B-01,README.md; TEAM_SETUP.md,懒启动口径一致：仅 run/chat/trust 与 GUI 重试自动拉起，ping/status 仅探活；清除旧冲突表述,README:14 已改为部分懒启动，TEAM_SETUP:114/169/227 明确 GUI 连接重试自动拉起（设计行为），旧表述“任意客户端命令”“不会自己拉起”均清零,Done,A(刘显尘),对应 PR #11 与设计定稿 dab55a3
+IWA-26,DOC-B-02,README.md,目录表移除不存在的 samples/ 条目,README:65 已移出 samples/ 并注明本快照不含该目录，与顶层目录一致,Done,A(刘显尘),对应 PR #11
+IWA-27,DOC-B-03,README.md,测试徽标与文件/用例统计具备日期、版本与工具可追溯性,README:7 更新为 Unit Tests-1266-success；README:393-395 补齐 2026-12-12 / 659d1f1 / pytest 9.1.1 与 122 文件/1266 单测/58 集成实测口径,Done,A(刘显尘),注：README:386 命令行注释留有一处 # 990+ 历史字样，属轻微遗留不影响主统计
+IWA-28,DOC-B-04,RUNBOOK.md,区分软件默认端口 7437、副本 .env 7438 与实验二成员端口 A-D,RUNBOOK:52-53 新增端口与覆盖关系小节，清晰区分 7437 / 7438 / A=7438 B=7439 C=7440 D=7441,Done,A(刘显尘),对应 PR #11
+IWA-29,DOC-B-05,RUNBOOK.md; README.md,修复 PowerShell 停止语法错误，补 core status / core stop 与按端口 PID 说明，清理旧共享 PID 描述,PowerShell Parser.ParseInput 解析 RUNBOOK 全部 4 个代码块均得 0 语法错误；第 40-42 行给出反例警示与 Stop-Process 兜底；README 共享 PID 表述清零；实测启停/状态/停止命令通过,Done,A(刘显尘),对应 PR #11
+IWA-30,DOC-B-06,RUNBOOK.md,补齐 7 项运行数据路径环境变量说明,RUNBOOK 环境变量表已完整包含 IWAN_SESSIONS_DIR / IWAN_MEMORY_DIR / IWAN_TRACE_FILE / IWAN_PID_FILE / IWAN_POLICY_FILE / IWAN_TRUST_FILE / IWAN_SECRETS_FILE,Done,A(刘显尘),对应 PR #11
+IWA-33,DOC-B-08,TEAM_SETUP.md,补充普通配置项（非密钥）覆盖顺序,TEAM_SETUP:124-137 新增普通设置覆盖顺序小节，明确区分密钥优先级与四层普通配置优先级并附端口覆写示例,Done,A(刘显尘),对应 PR #13
