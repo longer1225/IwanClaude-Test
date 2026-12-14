@@ -1,0 +1,8 @@
+模块,关键安全点或未覆盖分支位置,源码行号与分支,T3-C1(434)覆盖状态,T3-C1+回归(475)覆盖状态,命中测试节点示例或未覆盖原因审查,结论
+core.config,端口区间合法性校验(_validate_port),L91: 91->-80(合法) / 91->92(非法抛SystemExit),1/2(仅合法路径),2/2(100%覆盖),tests/unit/test_config_port_range.py::test_toml_port_65536_rejected 等5个回归节点命中91->92,已覆盖（口径已统一）
+core.config,TOML非法类型/未知节键/边界校验,L707-L891多处校验分支,19个补测节点命中83分支,已覆盖所涉TOML校验分支,test_t0_branch_recheck.py::test_config_rejects_invalid_input_without_writing[18参数组],核心校验已覆盖；其余313配置解析分支纳入中期后第二轮补测
+core.sandbox,路径越界/父目录/链接/命令黑名单/环境脱敏,validate_path / check_command / scrub_env等,全部安全拦截分支已覆盖,全部安全拦截分支已覆盖,既有准入单测 + test_sandbox_quota_and_search_root + test_sandbox_scrub_with_empty_patterns,已100%覆盖
+core.sandbox,剩余未覆盖分支(3个),L329->330(排除后缀); L359->360(>5GB保护); L373->374(extras目录),未覆盖(3/56),未覆盖(3/56),均属容量统计优化与超大目录防护，不涉及越界/黑名单/脱敏安全拦截,非安全拦截缺口，可后置
+core.permissions.manager,拒绝规则地板/Hook强制阻断/审批拒绝/超时/取消,Tier1/2 DENY、Hook exit 2、always_deny持久化、timeout与cancel,全部可达安全拦截分支已覆盖,全部可达安全拦截分支已覆盖,既有准入单测 + test_permission_legacy_policy_drops_and_saves_deny + test_permission_respond_ok.py,已100%覆盖
+core.permissions.manager,剩余未覆盖分支(3个),L586->587(post.decision==DENY); L681->689与L808->805(future.done防御),未覆盖(3/68),未覆盖(3/68),源码审查policy.py:637确认L586仅在显式构造自定义ToolPolicy(default=DENY)时可达，内置DEFAULT_POLICIES无默认DENY；L681/L808为重复完成竞态防御,防御性/非内置默认路径，已完成可达性审查
+core.secret_store,密钥解析/非法名称跳过/删除清理/环境恢复,read_secrets / set_secret / delete_secret全部分支,26/26(100%),26/26(100%),既有准入单测 + test_secret_parser_skips_unset_and_invalid_names + test_secret_delete_for_previous_absence_and_unapplied_file,已100%覆盖
