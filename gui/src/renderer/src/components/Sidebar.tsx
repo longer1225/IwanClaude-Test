@@ -258,6 +258,7 @@ export function Sidebar() {
   const status = useStore((s) => s.status)
   const setActive = useStore((s) => s.setActive)
   const metaCwd = useStore((s) => s.metaCwd)
+  const daemonPort = useStore((s) => s.daemonIdentity.port)
   const gui = useGui()
   const [query, setQuery] = useState('')
 
@@ -449,7 +450,7 @@ export function Sidebar() {
         <span className="grow" />
         <span className={`dot dot-${status}`} title={`daemon: ${status}`} />
         <span className="foot-item">iwan-core</span>
-        <span className="foot-item dim">7437</span>
+        <span className="foot-item dim">{daemonPort > 0 ? daemonPort : '—'}</span>
       </div>
     </aside>
   )

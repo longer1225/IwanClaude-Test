@@ -185,7 +185,7 @@ function consumeEcho(sid: string, text: string): boolean {
 export const useStore = create<State>((set, get) => ({
   status: 'connecting',
   statusDetail: '',
-  daemonIdentity: { external: false, daemonRoot: '', localRoot: '', message: '' },
+  daemonIdentity: { external: false, daemonRoot: '', localRoot: '', message: '', port: 0 },
   sessions: [],
   activeSid: null,
   threads: {},
@@ -212,7 +212,8 @@ export const useStore = create<State>((set, get) => ({
     set((st) =>
       st.daemonIdentity.external === info.external &&
       st.daemonIdentity.daemonRoot === info.daemonRoot &&
-      st.daemonIdentity.message === info.message
+      st.daemonIdentity.message === info.message &&
+      st.daemonIdentity.port === info.port
         ? {}
         : { daemonIdentity: info }
     ),
