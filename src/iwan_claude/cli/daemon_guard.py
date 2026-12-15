@@ -37,6 +37,7 @@ from __future__ import annotations
 # typing: 类型提示
 import logging
 import os
+import signal
 import socket
 import subprocess
 import sys
@@ -56,6 +57,8 @@ _DEFAULT_PID_FILE = "~/.iwan/pids/daemon-{port}.pid"
 
 # 默认 daemon 日志路径
 _DEFAULT_DAEMON_LOG = "~/.iwan/logs/daemon.log"
+# 默认就绪等待：Windows 冷启动实测 7.3—7.9s，取 20s 留足余量（IWA-21）
+_DEFAULT_READY_TIMEOUT_S = 20.0
 
 # 轮询间隔（秒）
 _POLL_INTERVAL_S = 0.1
@@ -317,10 +320,64 @@ def _spawn_daemon(
     return proc.pid
 
 
+# 解析就绪等待超时：显式入参 > 环境变量 IWAN_DAEMON_READY_TIMEOUT > 默认 20s
+# 【为什么】冷启动（首次写 venv/加载模型配置）明显慢于热启动，写死 5s 会假失败（IWA-21）
+def _resolve_ready_timeout(timeout: float | None) -> float:
+    """
+    决定本次"等 daemon 就绪"用多少秒
+
+    参数：
+        timeout: 调用方显式给的秒数（None 表示未指定）
+
+    返回：
+        正数秒；非法环境变量按默认值处理
+    """
+    if timeout is not None:
+        return timeout
+    env_value = os.environ.get("IWAN_DAEMON_READY_TIMEOUT")
+    if env_value:
+        try:
+            parsed = float(env_value)
+            if parsed > 0:
+                return parsed
+        except ValueError:
+            log.warning("daemon_guard: IWAN_DAEMON_READY_TIMEOUT=%r 非正数，按默认处理", env_value)
+    return _DEFAULT_READY_TIMEOUT_S
+
+
+# 终止刚 spawn 出来、但没在窗口内就绪的 daemon 进程，避免留下无 PID 记录的监听进程
+def _terminate_pid(pid: int) -> bool:
+    """
+    尽力终止指定 PID（只用于"我们刚起的 daemon 超时未就绪"这一场景）
+
+    参数：
+        pid: 目标进程号
+
+    返回：
+        True: 已发出终止请求
+        False: 进程已不存在或终止失败
+    """
+    try:
+        if _is_windows():
+            subprocess.run(
+                ["taskkill", "/F", "/PID", str(pid)],
+                capture_output=True,
+                timeout=10,
+                check=False,
+            )
+        else:
+            os.kill(pid, signal.SIGTERM)
+        log.debug("daemon_guard: terminated unready daemon pid=%d", pid)
+        return True
+    except (OSError, subprocess.SubprocessError) as exc:
+        log.debug("daemon_guard: terminate pid=%d failed: %s", pid, exc)
+        return False
+
+
 def _wait_for_ready(
     host: str,
     port: int,
-    timeout: float = 5.0,
+    timeout: float | None = None,
     poll_interval: float = _POLL_INTERVAL_S,
 ) -> bool:
     """
@@ -335,6 +392,7 @@ def _wait_for_ready(
         True: 就绪
         False: 超时
     """
+    timeout = _resolve_ready_timeout(timeout)
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if _can_connect(host, port):
@@ -346,7 +404,7 @@ def _wait_for_ready(
 def ensure_daemon(
     config: IwanConfig,
     *,
-    timeout: float = 5.0,
+    timeout: float | None = None,
     pid_file: str | Path | None = None,
     log_file: str | Path | None = None,
     spawn_fn: Callable[[IwanConfig, Path, Path], int | None] | None = None,
@@ -366,7 +424,7 @@ def ensure_daemon(
 
     参数：
         config: IwanConfig 配置（host + port）
-        timeout: 等 socket 就绪的超时秒数（默认 5.0）
+        timeout: 等 socket 就绪的超时秒数（默认 20.0，可用 IWAN_DAEMON_READY_TIMEOUT 覆盖）
         pid_file: PID 文件路径（默认 ~/.iwan/daemon.pid）
         log_file: daemon 日志路径（默认 ~/.iwan/logs/daemon.log）
         spawn_fn: 自定义 spawn 函数（测试注入用）
@@ -376,6 +434,7 @@ def ensure_daemon(
         True: daemon 已就绪可用
         False: 启动失败或超时
     """
+    timeout = _resolve_ready_timeout(timeout)
     pid_path = (
         Path(pid_file).expanduser() if pid_file else _resolve_pid_path(config.port)
     )
@@ -424,12 +483,18 @@ def ensure_daemon(
 
         # ===== 5. 等 socket 就绪 =====
         ready = _wait_for_ready(config.host, config.port, timeout=timeout)
+        if not ready and can_connect(config.host, config.port):
+            # 卡在窗口边界：最后再探一次，避免"已经就绪却报超时"
+            ready = True
         if not ready:
+            # 超时后 daemon 仍可能在慢慢启动；不清理会留下"无 PID 记录、core stop 停不掉"的监听进程（IWA-21）
             log.error(
-                "daemon_guard: daemon not ready after %.1fs, see %s",
+                "daemon_guard: daemon not ready after %.1fs, see %s; terminating spawned pid=%d",
                 timeout,
                 log_path,
+                pid,
             )
+            _terminate_pid(pid)
             _clear_pid_file(pid_path)
             return False
 

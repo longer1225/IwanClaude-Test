@@ -25,8 +25,11 @@ export interface DaemonIdentity {
   daemonRoot: string
   localRoot: string
   message: string
+  // 实际连接到的端口（来自 core.info.port）；未连接时为 0。
+  // 【为什么放这里】Sidebar 之前硬编码显示 7437，连 7438/7439 时仍写 7437（IWA-24）
+  port: number
 }
-let daemonIdentity: DaemonIdentity = { external: false, daemonRoot: '', localRoot: '', message: '' }
+let daemonIdentity: DaemonIdentity = { external: false, daemonRoot: '', localRoot: '', message: '', port: 0 }
 let bootstrapped = false
 let devtestWired = false
 
@@ -74,6 +77,7 @@ async function checkDaemonIdentity(): Promise<void> {
   try {
     const info = await transport.request('core.info', { type: 'core.info', client: 'gui' })
     const daemonRoot = String(info.repo_root || info.cwd || '')
+    const port = Number(info.port) || 0
     const external = daemonRoot !== '' && normalizePath(daemonRoot) !== normalizePath(localRoot)
     const message = external
       ? `已连接外部 daemon（${daemonRoot}）——改当前仓库的 src/ 不会生效`
@@ -81,12 +85,13 @@ async function checkDaemonIdentity(): Promise<void> {
     if (
       external === daemonIdentity.external &&
       daemonRoot === daemonIdentity.daemonRoot &&
-      message === daemonIdentity.message
+      message === daemonIdentity.message &&
+      port === daemonIdentity.port
     ) {
       return // 内容未变就不广播，避免重连时反复刷界面
     }
-    daemonIdentity = { external, daemonRoot, localRoot, message }
-    console.log(`[main] daemon 身份：${external ? '外部实例' : '本仓库'}（${daemonRoot}），本地仓库 ${localRoot}`)
+    daemonIdentity = { external, daemonRoot, localRoot, message, port }
+    console.log(`[main] daemon 身份：${external ? '外部实例' : '本仓库'}（${daemonRoot}），本地仓库 ${localRoot}，端口 ${port}`)
     broadcast('iwan:daemon-identity', daemonIdentity)
   } catch (err) {
     // core.info 失败（老版本 daemon / 握手后立刻断开）：不制造噪音，保持上一次结论

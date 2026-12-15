@@ -419,25 +419,25 @@ def _quote_powershell(command: str) -> str:
 
     【学习要点】
     1. PowerShell 命令格式：`& {command}`
-    2. 转义规则：单引号 `'` 需要转义为两个单引号 `''`
-    3. 括号包裹：命令需要用大括号 `{}` 包裹
+    2. **不要**在脚本块里转义单引号——`& { }` 内就是 PowerShell 语法，
+       单引号本身是字符串定界符；把它变成 `''` 会让 `Get-Content 'a.txt'` 解析失败（IWA-23）
+    3. 命令里大括号不平衡时不包裹，避免脚本块被提前截断
 
     【参数说明】
     - command: str - 原始命令字符串
 
     【返回值】
-    - str: 转义后的 PowerShell 命令
+    - str: 包装后的 PowerShell 命令
 
     【示例】
     - "ls -la" → "& {ls -la}"
-    - "echo 'hello'" → "& {echo ''hello''}"
+    - "Get-Content 'a.txt'" → "& {Get-Content 'a.txt'}"
 
-    【PowerShell 语法说明】
-    - `&` 是调用操作符，用于执行命令
-    - `{}` 是脚本块，用于包裹命令
-    - 单引号在脚本块内需要转义为两个单引号
+    【为什么不需要额外引号转义】
+    命令是通过 create_subprocess_exec 的 argv 传给 powershell.exe 的，不经过 cmd.exe
+    的引号解析；Windows 会按 argv 规则把它当一个整体参数传给 -Command。
     """
-    # 转义单引号：将 ' 替换为 ''
-    escaped = command.replace("'", "''")
-    # 使用 & {} 格式包装命令
-    return f"& {{{escaped}}}"
+    if command.count("{") != command.count("}"):
+        # 括号不平衡：不能安全包进 & { }，原样交给 -Command 处理
+        return command
+    return f"& {{{command}}}"

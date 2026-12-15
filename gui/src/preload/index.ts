@@ -12,6 +12,7 @@ export interface IwanDaemonIdentity {
   daemonRoot: string
   localRoot: string
   message: string
+  port: number
 }
 
 contextBridge.exposeInMainWorld('iwan', {

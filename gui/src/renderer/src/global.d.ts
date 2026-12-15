@@ -42,6 +42,7 @@ declare global {
     daemonRoot: string
     localRoot: string
     message: string
+    port: number
   }
   interface Window {
     iwan: IwanBridge
