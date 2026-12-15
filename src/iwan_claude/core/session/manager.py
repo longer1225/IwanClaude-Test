@@ -99,6 +99,75 @@ class SendMessageResult:
     skill_match: dict[str, Any] | None = None
 
 
+# @文件引用：支持 @path、@"path with spaces"、@'path with spaces' 三种写法
+_FILE_REF_PATTERN = re.compile(r'@(?:"([^"]+)"|\'([^\']+)\'|([\w./\\:-]+))')
+
+
+def _extract_file_refs(content: str) -> list[str]:
+    """
+    从用户消息里抽出 @文件引用（去重、保序）
+
+    参数：
+        content: 用户消息原文
+
+    返回：
+        引用列表；引号包裹的路径会去掉引号，含空格也可用
+    """
+    refs: list[str] = []
+    for match in _FILE_REF_PATTERN.finditer(content):
+        ref = next((g for g in match.groups() if g), None)
+        if ref and ref not in refs:
+            refs.append(ref)
+    return refs
+
+
+def _expand_file_references(content: str, base_dir: str | None) -> str:
+    """
+    把 @文件引用的正文拼进消息（供首次模型请求使用）
+
+    参数：
+        content: 用户消息原文
+        base_dir: 解析基准目录（会话 cwd）；为空时回退当前进程 CWD
+
+    返回：
+        原消息 + [File References] 块 + [引用的文件不存在]/[引用无法读取] 提示
+        （没有任何引用时原样返回）
+
+    【为什么按会话 cwd】daemon 进程的 CWD 与会话工作目录通常不同——旧实现按前者解析，
+    导致会话里的 @引用几乎全部找不到，而且被 except: pass 静默吞掉（IWA-22）。
+    """
+    refs = _extract_file_refs(content)
+    if not refs:
+        return content
+
+    base = Path(base_dir) if base_dir else Path.cwd()
+    blocks: list[str] = []
+    missing: list[str] = []
+    unreadable: list[str] = []
+    for ref in refs:
+        file_path = Path(ref)
+        if not file_path.is_absolute():
+            file_path = base / file_path
+        if not file_path.is_file():
+            missing.append(ref)
+            continue
+        try:
+            file_content = file_path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            unreadable.append(ref)
+            continue
+        blocks.append(f"--- {ref} ---\n{file_content}\n--- end {ref} ---")
+
+    parts: list[str] = [content]
+    if blocks:
+        parts.append("[File References]\n" + "\n\n".join(blocks))
+    if missing:
+        parts.append("[引用的文件不存在: " + "、".join(missing) + "]")
+    if unreadable:
+        parts.append("[引用无法读取: " + "、".join(unreadable) + "]")
+    return "\n\n".join(parts)
+
+
 class SessionManager:
     """
     会话管理器 - 管理会话的生命周期
@@ -396,21 +465,8 @@ class SessionManager:
             self._store.write_meta(session)
 
             # ==================== @filename 语法处理 ====================
-            # 解析 @filename 引用，自动读取文件内容注入上下文
-            expanded_content = content
-            file_refs = re.findall(r"@([\w./\\-]+)", content)
-            if file_refs:
-                file_contents: list[str] = []
-                for ref in file_refs:
-                    file_path = Path(ref)
-                    if file_path.exists():
-                        try:
-                            file_content = file_path.read_text(encoding="utf-8")
-                            file_contents.append(f"--- {ref} ---\n{file_content}\n--- end {ref} ---")
-                        except Exception:
-                            pass
-                if file_contents:
-                    expanded_content = content + "\n\n[File References]\n" + "\n\n".join(file_contents)
+            # 解析 @filename 引用，自动读取文件内容注入上下文（按会话 cwd 解析，IWA-22）
+            expanded_content = _expand_file_references(content, session.cwd)
             
             # ==================== Skill 解析 ====================
             # 三种触发方式：
