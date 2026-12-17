@@ -242,6 +242,29 @@ class RunOutcome:
     reason: str | None
 
 
+def _apply_goal_to_history(history: list[dict[str, Any]], goal: str) -> list[dict[str, Any]]:
+    """
+    把本次 goal（含 @文件展开 / 技能模板）作为“最后一条用户消息”的正文
+
+    参数：
+        history: 会话历史（store.read_messages 的返回，最后一条通常是刚追加的用户原文）
+        goal: 本次真正要发给模型的目标文本
+
+    返回：
+        新列表（浅拷贝逐条）；只有最后一条是 user 且与 goal 不同时才替换 content
+
+    【为什么】store 里存的是用户原文（界面要干净），而模型首请求必须看到展开后的正文；
+    context.__post_init__ 只在 prefill 为空时才用 goal，所以这里补上替换（IWA-22）。
+    """
+    if not history:
+        return history
+    if history[-1].get("role") != "user" or history[-1].get("content") == goal:
+        return history
+    out = [dict(m) for m in history]
+    out[-1] = {**out[-1], "content": goal}
+    return out
+
+
 class AgentRunner:
     """
     Agent Runner 类 - 管理 Agent 执行的完整生命周期
@@ -1048,6 +1071,11 @@ class AgentRunner:
             run_path = store.runs_dir(session.id) / run_id
             # 读取会话历史消息
             history = store.read_messages(session.id)
+            # 【让本次 goal 进模型首请求】history 里存的是用户原文（追加消息时写的是 content），
+            # @文件展开正文与技能模板都在 goal 里；context.__post_init__ 又只在 prefill 为空时才用 goal，
+            # 所以有会话时模型看到的仍是原文（IWA-22，A 的 U1/U2 首请求无文件标记）。
+            # 只替换最后一条用户消息，其它历史记录保持不动；存储侧仍保留原文（界面显示干净）。
+            history = _apply_goal_to_history(history, goal)
             # 读取会话笔记
             notes = store.read_notes(session.id)
         else:
