@@ -4,7 +4,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Engines](https://img.shields.io/badge/Agent%20Engines-6-green)
 ![Tools](https://img.shields.io/badge/Builtin%20Tools-64-brightgreen)
-![Tests](https://img.shields.io/badge/Unit%20Tests-1306-success)
+![Tests](https://img.shields.io/badge/Unit%20Tests-1313-success)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 **Windows 优先的本地 AI Agent 系统** —— 6 种可切换执行引擎、五层安全防御、文件级回滚、三层记忆、RAG 检索、多智能体并行，全部跑在你自己的机器上。
@@ -383,16 +383,16 @@ powerful = "deepseek-reasoner"
 ## 🧪 测试与质量
 
 ```powershell
-uv run python -m pytest tests/unit -q          # 1306 个单测，无需 daemon
+uv run python -m pytest tests/unit -q          # 1313 个单测，无需 daemon
 uv run python -m pytest tests/ -q              # 全量（集成测试自动拉起临时 daemon）
 uv run ruff check src tests scripts            # lint
 uv run python -m mypy src                      # 类型检查
 uv run python scripts/gen_protocol_doc.py --check  # 校验 WIRE_PROTOCOL.md 与模型同步
 ```
 
-测试规模与结果（可追溯到具体版本）：**129 个测试文件**（108 个单测 + 21 个集成），覆盖引擎逻辑、工具调用、权限五态与信任地板、hooks、ShadowStore 快照/还原、RAG、会话管理、IPC 协议、沙箱路径、Job Object、子 Agent。
+测试规模与结果（可追溯到具体版本）：**131 个测试文件**（109 个单测 + 22 个集成），覆盖引擎逻辑、工具调用、权限五态与信任地板、hooks、ShadowStore 快照/还原、RAG、会话管理、IPC 协议、沙箱路径、Job Object、子 Agent。
 
-截至 **2026-12-15**（提交 `27999e1`，pytest 9.1.1）：单元测试 **1306 通过 / 2 跳过**，集成测试 **76 通过 / 1 跳过**；同一提交上 `ruff` 与 `mypy src` 均为零问题（CI 守门）。徽标里的 `1306` 即该次单测通过数，重跑后应同步更新。
+截至 **2026-12-17**（提交 `0896c7f`，pytest 9.1.1）：单元测试 **1313 通过 / 2 跳过**，集成测试 **79 通过 / 1 跳过**；同一提交上 `ruff` 与 `mypy src` 均为零问题（CI 守门）。徽标里的 `1313` 即该次单测通过数，重跑后应同步更新。
 
 ---
 
