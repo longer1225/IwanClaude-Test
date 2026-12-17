@@ -573,8 +573,11 @@ class CoreApp:
         
         # 异步发送消息并执行任务
         # 使用 asyncio.create_task() 创建后台任务，不阻塞当前协程
+        # 【skip_auto_skill=True】agent.run 是一次性 CLI 任务，没有可交互确认技能的界面：
+        # 若不跳过，命中自动匹配时 send_message 会直接返回 skill_match 而不启动 run，
+        # CLI 等 run.finished 永远等不到 → 挂起（IWA-21，A 的 R1/R2 65s 未结束、模型 0 请求）
         run_task = asyncio.create_task(
-            self._sessions.send_message(session.id, cmd.goal, run_id=run_id)
+            self._sessions.send_message(session.id, cmd.goal, run_id=run_id, skip_auto_skill=True)
         )
         
         # 将任务添加到运行中的任务集合
