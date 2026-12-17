@@ -240,3 +240,49 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 
 > 报告中应如实写："动态复现环境为组内成员的独立 Windows 环境，家目录未含真实数据与凭据（附核验截图）"，
 > 不写成"新建了专用测试用户"；未完成的动态项按 **Blocked（环境受限）** 记，不冒充通过。
+
+---
+
+## 9　执行期缺陷索引（IWA-14—36，2026-12-08 → 2026-12-17）
+
+> 本节只做**索引**：完整现象/复现/根因在 Linear 工单与 `evidence/` 的验收记录里；
+> 逐条修复说明见各 PR 描述（PR #2/#7/#9/#11/#13/#14/#16/#17/#20/#23）。
+
+| 单 | 一句话 | 严重度 | 来源 | 修复提交 | Linear 状态 |
+|---|---|---|---|---|---|
+| IWA-14 | 端口配置接受越界值（0/65536 不拒） | 一般 | A 首轮 | `d92bf50` | Done（A 12-14 验收） |
+| IWA-15 | 取消后终态显示 `failed`（应 `cancelled`） | 一般 | A 首轮 | `d92bf50` | Done（A 12-14 验收） |
+| IWA-16 | 用不存在的 cwd 创建会话静默成功 | 一般 | A 首轮 | `ad386da` | Done |
+| IWA-17 | 数字型 JSON-RPC id 被拒 | 一般 | A 首轮 | `ad386da` | Done |
+| IWA-18 | `permission.respond` 对未知 tool_use_id 仍 ok=true | 一般 | A 首轮 | `d92bf50` | Done |
+| IWA-19 | 参数校验错误码 -32600（应 -32602） | 轻微 | A 首轮 | `ad386da` | Done |
+| IWA-20 | `permission.respond` 的 decision 未枚举 | 一般 | A 首轮 | `2f58a9c` | Done |
+| IWA-21 | 懒启动 5s 超时 + 超时后遗留无 PID 监听 | 严重 | A T4 | `1818bdf` → `38dadda` | **Todo（待复测）** |
+| IWA-22 | `@文件` 正文未进首次模型请求 | 严重 | A T4 | `a12cec6` → `38dadda` | **Todo（待复测）** |
+| IWA-23 | Windows 命令工具单引号路径解析失败 | 一般 | A T4 | `a8a4a88` | Done（A T4 验收） |
+| IWA-24 | GUI 状态栏固定 7437 | 轻微 | A T4 | `a01a786` | Done（A T4 验收） |
+| IWA-25 | 文档：懒启动口径矛盾 | 轻微 | B | PR #11 | Done |
+| IWA-26 | 文档：目录表列了 `samples/` | 轻微 | B | PR #11 | Done |
+| IWA-27 | 文档：测试数字无版本口径 | 轻微 | B | PR #11 | Done |
+| IWA-28 | 文档：端口/覆盖关系未讲清 | 轻微 | B | PR #11 | Done |
+| IWA-29 | 文档：停止示例 PowerShell 语法报错 | 轻微 | B | PR #11 | Done |
+| IWA-30 | 文档：环境变量表漏数据目录 | 轻微 | B | PR #11 | Done |
+| IWA-31 | 端口被普通服务占用误报 already running | 一般 | B | PR #13 | Done |
+| IWA-32 | Windows 终端 Shift+Tab 不切换权限模式 | 一般 | B | PR #13 | Done |
+| IWA-33 | 文档：普通设置覆盖顺序缺失 | 轻微 | B | PR #13 | Done |
+| IWA-34 | Job Object 结构体布局错误（防孤儿进程静默失效） | 严重 | D 复核 A 材料 | PR #14 | Done |
+| IWA-35 | 测试隔离：IWAN_* 环境变量泄漏 | 轻微 | D 复核 A 材料 | PR #16 | Done |
+| IWA-36 | 懒启动日志写死 `~/.iwan/logs/daemon.log` | 一般 | D 真机验证 | PR #17 | Done |
+
+### 9.1　两条仍开放的缺陷（截至 2026-12-17）
+
+- **IWA-21**（TC-FP02-01）：第一轮修“就绪超时 5s → 20s + 超时清理遗留进程”；A 在 T4 复测发现
+  `iwan run --goal "汇总测试目录"` 仍挂起——根因是 `agent.run` → `send_message` 的**技能自动匹配预检**
+  命中后只回 `skill_match` 不启动 run（`match_skill` → 内置 `tests`，score 2.0），CLI 等 `run.finished` 永远等不到。
+  第二轮修复：`_agent_run_handler` 传 `skip_auto_skill=True`（`38dadda`）。
+- **IWA-22**（TC-FP04-03）：第一轮修“按会话 cwd 解析 + 缺失提示”；A 在 T4 复测发现首请求仍只有原文——
+  根因是有会话时 runner 用 `store.read_messages()` 预填充历史（存的是用户原文），
+  `ExecutionContext.__post_init__` 只在 prefill 为空时才用 `goal`。第二轮修复：
+  `_apply_goal_to_history()` 把最后一条 user 消息 content 换成 goal（`38dadda`）。
+
+> 两条都保持 `Todo` + `待复测`，等待 A 复测（开发方不自行关闭）。
