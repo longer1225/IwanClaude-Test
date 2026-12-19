@@ -240,7 +240,7 @@ from iwan_claude.core.logging_setup import setup_logging  # 日志初始化  # n
 from iwan_claude.core.mcp.server import McpServerManager  # MCP 服务器管理  # noqa: E402
 from iwan_claude.core.model_presets import MODEL_PRESET_NAMES, resolve_preset  # 模型档位  # noqa: E402
 from iwan_claude.core.permissions.manager import PermissionManager  # 权限管理  # noqa: E402
-from iwan_claude.core.permissions.storage import load_policy_file  # 加载权限策略  # noqa: E402
+from iwan_claude.core.permissions.storage import load_policy_file, resolve_policy_path  # 加载/解析策略  # noqa: E402
 from iwan_claude.core.run_registry import add_steer, request_cancel  # 活跃运行注册表：取消/修正  # noqa: E402
 from iwan_claude.core.runner import AgentRunner  # Agent 运行器  # noqa: E402
 from iwan_claude.core.runs import events_file, new_run_id  # 运行相关工具  # noqa: E402
@@ -2609,7 +2609,8 @@ class CoreApp:
 
         # ===== 初始化权限管理器 =====
         # 加载权限策略文件，管理工具调用权限
-        policy_file = Path("~/.iwan/policy.toml").expanduser()
+        # 路径可被 IWAN_POLICY_FILE 覆盖（隔离环境改道；原实现写死 ~/.iwan/policy.toml，IWA-37）
+        policy_file = resolve_policy_path()
         # 声明式 deny/ask/allow 规则（[permission] 节；全空 = 规则引擎关闭）
         from iwan_claude.core.permissions.rules import PermissionRules
         permission_rules = PermissionRules(
