@@ -27,10 +27,32 @@ write_file = "deny"
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 # 默认策略文件路径（用户 home 目录下的 .iwan/policy.toml）
 _DEFAULT_POLICY_PATH = Path("~/.iwan/policy.toml")
+
+
+def resolve_policy_path(path: Path | None = None) -> Path:
+    """
+    解析策略文件路径：显式 path > 环境变量 IWAN_POLICY_FILE > 默认 ~/.iwan/policy.toml
+
+    参数：
+        path: 调用方显式给的路径（None 表示未指定）
+
+    返回：
+        展开 ~ 之后的 Path
+
+    【为什么需要 env】隔离环境（测试/多副本）要把策略文件改道到独立目录；
+    IWAN_POLICY_FILE 在文档里一直存在，但原实现只认默认路径（IWA-37）。
+    """
+    if path is not None:
+        return Path(path).expanduser()
+    env_value = os.environ.get("IWAN_POLICY_FILE")
+    if env_value:
+        return Path(env_value).expanduser()
+    return _DEFAULT_POLICY_PATH.expanduser()
 
 
 def load_policy_file(path: Path | None = None) -> dict[str, str]:
@@ -71,7 +93,7 @@ def load_policy_file(path: Path | None = None) -> dict[str, str]:
     ```
     """
     # 解析文件路径（扩展 ~）
-    p = (path or _DEFAULT_POLICY_PATH).expanduser()
+    p = resolve_policy_path(path)
     # 如果文件不存在，返回空字典
     if not p.exists():
         return {}
@@ -142,7 +164,7 @@ def save_policy_file(always: dict[str, str], path: Path | None = None) -> None:
     ```
     """
     # 解析文件路径（扩展 ~）
-    p = (path or _DEFAULT_POLICY_PATH).expanduser()
+    p = resolve_policy_path(path)
     # 创建父目录（如果不存在）
     p.parent.mkdir(parents=True, exist_ok=True)
     # 构建文件内容
