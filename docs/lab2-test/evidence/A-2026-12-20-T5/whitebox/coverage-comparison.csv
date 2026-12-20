@@ -1,0 +1,21 @@
+﻿阶段,节点数,通过,失败,模块,已命中分支,总分支,分支覆盖率（%）,较 C0 变化（百分点）
+C0,410,410,0,core.config,116,514,22.57,0.00
+C0,410,410,0,core.permissions.manager,62,68,91.18,0.00
+C0,410,410,0,core.sandbox,48,56,85.71,0.00
+C0,410,410,0,core.secret_store,22,26,84.62,0.00
+C1,434,434,0,core.config,200,514,38.91,16.34
+C1,434,434,0,core.permissions.manager,65,68,95.59,4.41
+C1,434,434,0,core.sandbox,53,56,94.64,8.93
+C1,434,434,0,core.secret_store,26,26,100.00,15.38
+C1-reg,475,475,0,core.config,201,514,39.11,16.54
+C1-reg,475,475,0,core.permissions.manager,65,68,95.59,4.41
+C1-reg,475,475,0,core.sandbox,53,56,94.64,8.93
+C1-reg,475,475,0,core.secret_store,26,26,100.00,15.38
+solo,145,132,13,core.config,471,514,91.63,单跑
+solo,145,132,13,core.permissions.manager,0,68,0.00,单跑
+solo,145,132,13,core.sandbox,0,56,0.00,单跑
+solo,145,132,13,core.secret_store,2,26,7.69,单跑
+C2,620,607,13,core.config,514,514,100.00,77.43
+C2,620,607,13,core.permissions.manager,65,68,95.59,4.41
+C2,620,607,13,core.sandbox,53,56,94.64,8.93
+C2,620,607,13,core.secret_store,26,26,100.00,15.38

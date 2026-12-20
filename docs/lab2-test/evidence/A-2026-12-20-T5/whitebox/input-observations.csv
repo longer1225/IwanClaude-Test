@@ -1,0 +1,81 @@
+﻿轮次,字段,来源,输入,结果,返回值,返回类型,诊断
+1,agent.max_steps,TOML,1,accepted,1,int,
+1,agent.max_steps,TOML,true,accepted,True,bool,
+1,agent.max_steps,TOML,"""1""",rejected,,,Config error: agent.max_steps must be a positive integer
+1,llm.context_window,TOML,1,accepted,1,int,
+1,llm.context_window,TOML,true,accepted,True,bool,
+1,llm.context_window,TOML,"""1""",rejected,,,Config error: llm.context_window must be a positive integer
+1,compaction.tool_result_limit,TOML,1,accepted,1,int,
+1,compaction.tool_result_limit,TOML,true,accepted,True,bool,
+1,compaction.tool_result_limit,TOML,"""1""",rejected,,,Config error: compaction.tool_result_limit must be a positive integer
+1,compaction.tool_result_keep,TOML,1,accepted,1,int,
+1,compaction.tool_result_keep,TOML,true,accepted,True,bool,
+1,compaction.tool_result_keep,TOML,"""1""",rejected,,,Config error: compaction.tool_result_keep must be a positive integer
+1,sandbox.max_file_size,TOML,1,accepted,1,int,
+1,sandbox.max_file_size,TOML,true,accepted,True,bool,
+1,sandbox.max_file_size,TOML,"""1""",rejected,,,Config error: sandbox.max_file_size must be a positive integer
+1,sandbox.max_total_size,TOML,1,accepted,1,int,
+1,sandbox.max_total_size,TOML,true,accepted,True,bool,
+1,sandbox.max_total_size,TOML,"""1""",rejected,,,Config error: sandbox.max_total_size must be a positive integer
+1,rag.max_chunk_size,TOML,1,accepted,1,int,
+1,rag.max_chunk_size,TOML,true,accepted,True,bool,
+1,rag.max_chunk_size,TOML,"""1""",rejected,,,Config error: rag.max_chunk_size must be a positive integer
+1,rag.chunk_overlap,TOML,1,accepted,1,int,
+1,rag.chunk_overlap,TOML,true,accepted,True,bool,
+1,rag.chunk_overlap,TOML,"""1""",rejected,,,Config error: rag.chunk_overlap must be a non-negative integer
+1,rag.top_k,TOML,1,accepted,1,int,
+1,rag.top_k,TOML,true,accepted,True,bool,
+1,rag.top_k,TOML,"""1""",rejected,,,Config error: rag.top_k must be a positive integer
+1,tools.editor_max_bytes,TOML,1,accepted,1,int,
+1,tools.editor_max_bytes,TOML,true,accepted,True,bool,
+1,tools.editor_max_bytes,TOML,"""1""",rejected,,,Config error: tools.editor_max_bytes must be int
+1,agent.checkpoint_backend,TOML,"""unknown""",rejected,,,"Config error: agent.checkpoint_backend must be 'none', 'memory', or 'sqlite'"
+1,agent.checkpoint_backend,IWAN_AGENT_CHECKPOINT_BACKEND,unknown,accepted,'unknown',str,
+1,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,-1,rejected,,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: '-1'"
+1,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,0,accepted,0.0,float,
+1,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,nan,accepted,nan,float,
+1,permission.timeout_s,TOML,nan,accepted,nan,float,
+1,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,-1,rejected,,,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: '-1'"
+1,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,0,accepted,0.0,float,
+1,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,nan,accepted,nan,float,
+1,permission.trust_timeout_s,TOML,nan,accepted,nan,float,
+2,agent.max_steps,TOML,1,accepted,1,int,
+2,agent.max_steps,TOML,true,accepted,True,bool,
+2,agent.max_steps,TOML,"""1""",rejected,,,Config error: agent.max_steps must be a positive integer
+2,llm.context_window,TOML,1,accepted,1,int,
+2,llm.context_window,TOML,true,accepted,True,bool,
+2,llm.context_window,TOML,"""1""",rejected,,,Config error: llm.context_window must be a positive integer
+2,compaction.tool_result_limit,TOML,1,accepted,1,int,
+2,compaction.tool_result_limit,TOML,true,accepted,True,bool,
+2,compaction.tool_result_limit,TOML,"""1""",rejected,,,Config error: compaction.tool_result_limit must be a positive integer
+2,compaction.tool_result_keep,TOML,1,accepted,1,int,
+2,compaction.tool_result_keep,TOML,true,accepted,True,bool,
+2,compaction.tool_result_keep,TOML,"""1""",rejected,,,Config error: compaction.tool_result_keep must be a positive integer
+2,sandbox.max_file_size,TOML,1,accepted,1,int,
+2,sandbox.max_file_size,TOML,true,accepted,True,bool,
+2,sandbox.max_file_size,TOML,"""1""",rejected,,,Config error: sandbox.max_file_size must be a positive integer
+2,sandbox.max_total_size,TOML,1,accepted,1,int,
+2,sandbox.max_total_size,TOML,true,accepted,True,bool,
+2,sandbox.max_total_size,TOML,"""1""",rejected,,,Config error: sandbox.max_total_size must be a positive integer
+2,rag.max_chunk_size,TOML,1,accepted,1,int,
+2,rag.max_chunk_size,TOML,true,accepted,True,bool,
+2,rag.max_chunk_size,TOML,"""1""",rejected,,,Config error: rag.max_chunk_size must be a positive integer
+2,rag.chunk_overlap,TOML,1,accepted,1,int,
+2,rag.chunk_overlap,TOML,true,accepted,True,bool,
+2,rag.chunk_overlap,TOML,"""1""",rejected,,,Config error: rag.chunk_overlap must be a non-negative integer
+2,rag.top_k,TOML,1,accepted,1,int,
+2,rag.top_k,TOML,true,accepted,True,bool,
+2,rag.top_k,TOML,"""1""",rejected,,,Config error: rag.top_k must be a positive integer
+2,tools.editor_max_bytes,TOML,1,accepted,1,int,
+2,tools.editor_max_bytes,TOML,true,accepted,True,bool,
+2,tools.editor_max_bytes,TOML,"""1""",rejected,,,Config error: tools.editor_max_bytes must be int
+2,agent.checkpoint_backend,TOML,"""unknown""",rejected,,,"Config error: agent.checkpoint_backend must be 'none', 'memory', or 'sqlite'"
+2,agent.checkpoint_backend,IWAN_AGENT_CHECKPOINT_BACKEND,unknown,accepted,'unknown',str,
+2,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,-1,rejected,,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: '-1'"
+2,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,0,accepted,0.0,float,
+2,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,nan,accepted,nan,float,
+2,permission.timeout_s,TOML,nan,accepted,nan,float,
+2,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,-1,rejected,,,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: '-1'"
+2,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,0,accepted,0.0,float,
+2,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,nan,accepted,nan,float,
+2,permission.trust_timeout_s,TOML,nan,accepted,nan,float,
