@@ -274,6 +274,9 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 | IWA-35 | 测试隔离：IWAN_* 环境变量泄漏 | 轻微 | D 复核 A 材料 | PR #16 | Done |
 | IWA-36 | 懒启动日志写死 `~/.iwan/logs/daemon.log` | 一般 | D 真机验证 | PR #17 | Done |
 | IWA-37 | `IWAN_POLICY_FILE` 未生效（策略路径写死 `~/.iwan/policy.toml`） | 一般 | D 复核方案/设计说明 | PR #27 | **Todo（待复测）** |
+| IWA-38 | TOML 的 10 个整数字段接受布尔 `true` | 一般 | A T5 白盒补测 | PR #29 | **Todo（待复测）** |
+| IWA-39 | 审批/信任超时配置接受 `NaN` | 一般 | A T5 白盒补测 | PR #29 | **Todo（待复测）** |
+| IWA-40 | 未知检查点后端：TOML 拒绝但环境变量可覆盖 | 一般 | A T5 白盒补测 | PR #29 | **Todo（待复测）** |
 
 ### 9.1　两条仍开放的缺陷（截至 2026-12-17）
 
