@@ -1,0 +1,4 @@
+变化,规则,文件,行号,严重度/置信度,判断,理由
+消失,B110,src\iwan_claude\core\session\manager.py,410,LOW/HIGH,已消除,IWA-22 把 `except Exception: pass` 改为显式处理不可读文件（记入 [引用无法读取] 提示）
+新增,B607,src\iwan_claude\cli\daemon_guard.py,362,LOW/HIGH,设计内,IWA-21 超时清理调 `taskkill /F /PID <pid>`；常量 argv（无 shell=True）、pid 为整数，注入面≈0
+新增,B603,src\iwan_claude\cli\daemon_guard.py,362,LOW/HIGH,设计内,IWA-21 超时清理调 `taskkill /F /PID <pid>`；常量 argv（无 shell=True）、pid 为整数，注入面≈0

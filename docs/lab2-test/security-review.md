@@ -111,3 +111,14 @@ Invoke-TestTool -Name bandit -Command "uv run --with bandit python -m bandit -r 
 2. **建议加固项（不属缺陷）**：B314 改用 `defusedxml` 或在解析前拒绝 DTD；
 3. **遗留风险**：B104 / B102 两处待读上下文；`IWAN_TRACE_INCLUDE_LLM_PAYLOAD` 默认开启会把完整请求写盘，测试期必须改道并脱敏；
 4. **与五项已知的关系**：这五条已在 T0 修复（`f5c98d3`），属"已知对照"，不重复计缺陷；历史复现脚本见 `scripts/repro-h0-known-defects.ps1`。
+
+---
+
+## 7　T6 重扫复核（2026-12-21，IWA-41）
+
+- 受测 T6 = `2bdfe8c`；`uv run --with bandit python -m bandit -r src -f json`，Bandit 1.9.4，退出码 1。
+- 结果 **146 条**（High 0 / Medium 3 / Low 143；置信度 HIGH 142 / MEDIUM 4；LOC 47,093）。
+- 与首轮 145 条差 1 条 = +1 B603、+1 B607（`daemon_guard.py:362` 的 `taskkill`，IWA-21 的超时清理，设计内）−1 B110（`session/manager.py` 的 `except: pass` 被 IWA-22 改成显式不可读处理）。
+- 三条 Medium 处置复核仍成立（B104 误报 / B102 设计内 / B314 已知风险+加固）。
+- 原始输出与差异见 `evidence/D-2026-12-21/`（`t6-bandit.json`、`T6-bandit-rules.csv`、`T6-bandit-changed.csv`、`IWA-41_专项复核记录.md`）。
+- 新发现两处 B112（`code_quality.py:609`、`documentation.py:176`）静默跳过读失败文件 → 已建 `IWA-44`。

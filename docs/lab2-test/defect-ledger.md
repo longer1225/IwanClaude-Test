@@ -274,11 +274,12 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 | IWA-35 | 测试隔离：IWAN_* 环境变量泄漏 | 轻微 | D 复核 A 材料 | PR #16 | Done |
 | IWA-36 | 懒启动日志写死 `~/.iwan/logs/daemon.log` | 一般 | D 真机验证 | PR #17 | Done |
 | IWA-37 | `IWAN_POLICY_FILE` 未生效（策略路径写死 `~/.iwan/policy.toml`） | 一般 | D 复核方案/设计说明 | PR #27 | Done（A 复测 12-20） |
-| IWA-38 | TOML 的 10 个整数字段接受布尔 `true` | 一般 | A T5 白盒补测 | PR #29 | **Todo（待复测）** |
-| IWA-39 | 审批/信任超时配置接受 `NaN` | 一般 | A T5 白盒补测 | PR #29 | **Todo（待复测）** |
-| IWA-40 | 未知检查点后端：TOML 拒绝但环境变量可覆盖 | 一般 | A T5 白盒补测 | PR #29 | **Todo（待复测）** |
+| IWA-38 | TOML 的 10 个整数字段接受布尔 `true` | 一般 | A T5 白盒补测 | PR #29 | Done（A 12-21 验收） |
+| IWA-39 | 审批/信任超时配置接受 `NaN` | 一般 | A T5 白盒补测 | PR #29 | Done（A 12-21 验收） |
+| IWA-40 | 未知检查点后端：TOML 拒绝但环境变量可覆盖 | 一般 | A T5 白盒补测 | PR #29 | Done（A 12-21 验收） |
+| IWA-44 | B112：`security_scan` / `generate_docs` 静默跳过读失败文件（计数误导、无提示） | 一般 | D T6 复核（IWA-41） | —（待定级排期） | **Todo** |
 
-### 9.1　当前仍开放的缺陷（截至 2026-12-20）
+### 9.1　当前仍开放的缺陷（截至 2026-12-21）
 
 - **IWA-38 / IWA-39 / IWA-40**（A 的 T5 第二轮白盒配置解析补测，12-20 建单，受测 `efa833b`）：
   已由 D 在 PR #29（`2fd2a71`）修复并打 `待复测`、指派验证人 A。
