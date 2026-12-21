@@ -1,0 +1,33 @@
+﻿编号,状态,建单时间UTC,完成时间UTC,标签,链接
+IWA-5,Done,2026-11-27T03:35:02.364Z,2026-12-13T16:54:28.017Z,功能性 / 静态规范,https://linear.app/iwanclaude-test/issue/IWA-5
+IWA-6,Done,2026-11-27T03:35:02.970Z,2026-12-13T16:54:30.222Z,功能性 / 可靠性,https://linear.app/iwanclaude-test/issue/IWA-6
+IWA-7,Done,2026-11-27T03:35:03.478Z,2026-12-13T16:54:32.705Z,功能性 / 用户文档,https://linear.app/iwanclaude-test/issue/IWA-7
+IWA-8,Done,2026-11-27T03:35:04.349Z,2026-12-13T16:54:34.979Z,功能性,https://linear.app/iwanclaude-test/issue/IWA-8
+IWA-9,Done,2026-11-27T03:35:04.924Z,2026-12-13T16:54:37.132Z,可靠性,https://linear.app/iwanclaude-test/issue/IWA-9
+IWA-14,Done,2026-12-06T06:43:08.107Z,2026-12-13T16:53:22.586Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-14
+IWA-15,Done,2026-12-06T06:43:40.798Z,2026-12-13T16:53:25.191Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-15
+IWA-16,Done,2026-12-08T12:29:10.325Z,2026-12-13T16:53:27.704Z,,https://linear.app/iwanclaude-test/issue/IWA-16
+IWA-17,Done,2026-12-08T12:29:11.046Z,2026-12-13T16:53:29.915Z,,https://linear.app/iwanclaude-test/issue/IWA-17
+IWA-18,Done,2026-12-08T12:29:11.704Z,2026-12-13T16:53:32.416Z,,https://linear.app/iwanclaude-test/issue/IWA-18
+IWA-19,Done,2026-12-08T12:29:12.321Z,2026-12-13T16:53:34.564Z,,https://linear.app/iwanclaude-test/issue/IWA-19
+IWA-20,Done,2026-12-10T06:35:22.407Z,2026-12-13T16:53:36.890Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-20
+IWA-21,Done,2026-12-11T13:55:40.132Z,2026-12-20T08:35:48.684Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-21
+IWA-22,Done,2026-12-11T13:55:51.309Z,2026-12-20T08:35:52.507Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-22
+IWA-23,Done,2026-12-12T02:02:31.934Z,2026-12-16T13:55:37.897Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-23
+IWA-24,Done,2026-12-12T06:00:28.014Z,2026-12-16T13:55:28.918Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-24
+IWA-25,Done,2026-12-12T14:35:24.565Z,2026-12-13T16:52:34.456Z,用户文档,https://linear.app/iwanclaude-test/issue/IWA-25
+IWA-26,Done,2026-12-12T14:35:25.515Z,2026-12-13T16:52:37.170Z,用户文档,https://linear.app/iwanclaude-test/issue/IWA-26
+IWA-27,Done,2026-12-12T14:35:26.044Z,2026-12-13T16:52:39.976Z,用户文档,https://linear.app/iwanclaude-test/issue/IWA-27
+IWA-28,Done,2026-12-12T14:35:26.821Z,2026-12-13T16:52:43.048Z,用户文档,https://linear.app/iwanclaude-test/issue/IWA-28
+IWA-29,Done,2026-12-12T14:35:27.397Z,2026-12-13T16:52:46.027Z,用户文档,https://linear.app/iwanclaude-test/issue/IWA-29
+IWA-30,Done,2026-12-12T14:35:28.058Z,2026-12-13T16:52:49.223Z,用户文档,https://linear.app/iwanclaude-test/issue/IWA-30
+IWA-31,Done,2026-12-12T16:27:27.679Z,2026-12-13T16:54:16.990Z,功能性,https://linear.app/iwanclaude-test/issue/IWA-31
+IWA-32,Done,2026-12-12T16:27:28.261Z,2026-12-13T16:54:19.246Z,易用性,https://linear.app/iwanclaude-test/issue/IWA-32
+IWA-33,Done,2026-12-12T16:27:28.884Z,2026-12-13T16:52:51.719Z,用户文档,https://linear.app/iwanclaude-test/issue/IWA-33
+IWA-34,Done,2026-12-12T16:34:16.503Z,2026-12-13T16:54:21.348Z,可靠性,https://linear.app/iwanclaude-test/issue/IWA-34
+IWA-35,Done,2026-12-13T08:08:46.620Z,2026-12-13T16:54:23.536Z,静态规范,https://linear.app/iwanclaude-test/issue/IWA-35
+IWA-36,Done,2026-12-13T08:27:27.441Z,2026-12-13T16:54:25.866Z,功能性,https://linear.app/iwanclaude-test/issue/IWA-36
+IWA-37,Done,2026-12-19T03:43:58.347Z,2026-12-20T08:35:42.450Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-37
+IWA-38,Done,2026-12-20T13:37:35.582Z,2026-12-21T07:21:13.850Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-38
+IWA-39,Done,2026-12-20T13:37:39.363Z,2026-12-21T07:21:19.196Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-39
+IWA-40,Done,2026-12-20T13:37:43.416Z,2026-12-21T07:21:23.242Z,Bug,https://linear.app/iwanclaude-test/issue/IWA-40
