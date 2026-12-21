@@ -243,10 +243,10 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 
 ---
 
-## 9　执行期缺陷索引（IWA-14—36，2026-12-08 → 2026-12-17）
+## 9　执行期缺陷索引（IWA-14—40，2026-12-08 → 2026-12-20）
 
 > 本节只做**索引**：完整现象/复现/根因在 Linear 工单与 `evidence/` 的验收记录里；
-> 逐条修复说明见各 PR 描述（PR #2/#7/#9/#11/#13/#14/#16/#17/#20/#23）。
+> 逐条修复说明见各 PR 描述（PR #2/#7/#9/#11/#13/#14/#16/#17/#20/#23/#27/#29）。
 
 | 单 | 一句话 | 严重度 | 来源 | 修复提交 | Linear 状态 |
 |---|---|---|---|---|---|
@@ -257,8 +257,8 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 | IWA-18 | `permission.respond` 对未知 tool_use_id 仍 ok=true | 一般 | A 首轮 | `d92bf50` | Done |
 | IWA-19 | 参数校验错误码 -32600（应 -32602） | 轻微 | A 首轮 | `ad386da` | Done |
 | IWA-20 | `permission.respond` 的 decision 未枚举 | 一般 | A 首轮 | `2f58a9c` | Done |
-| IWA-21 | 懒启动 5s 超时 + 超时后遗留无 PID 监听 | 严重 | A T4 | `1818bdf` → `38dadda` | **Todo（待复测）** |
-| IWA-22 | `@文件` 正文未进首次模型请求 | 严重 | A T4 | `a12cec6` → `38dadda` | **Todo（待复测）** |
+| IWA-21 | 懒启动 5s 超时 + 超时后遗留无 PID 监听 | 严重 | A T4 | `1818bdf` → `38dadda` | Done（A 复测 12-20） |
+| IWA-22 | `@文件` 正文未进首次模型请求 | 严重 | A T4 | `a12cec6` → `38dadda` | Done（A 复测 12-20） |
 | IWA-23 | Windows 命令工具单引号路径解析失败 | 一般 | A T4 | `a8a4a88` | Done（A T4 验收） |
 | IWA-24 | GUI 状态栏固定 7437 | 轻微 | A T4 | `a01a786` | Done（A T4 验收） |
 | IWA-25 | 文档：懒启动口径矛盾 | 轻微 | B | PR #11 | Done |
@@ -273,12 +273,21 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 | IWA-34 | Job Object 结构体布局错误（防孤儿进程静默失效） | 严重 | D 复核 A 材料 | PR #14 | Done |
 | IWA-35 | 测试隔离：IWAN_* 环境变量泄漏 | 轻微 | D 复核 A 材料 | PR #16 | Done |
 | IWA-36 | 懒启动日志写死 `~/.iwan/logs/daemon.log` | 一般 | D 真机验证 | PR #17 | Done |
-| IWA-37 | `IWAN_POLICY_FILE` 未生效（策略路径写死 `~/.iwan/policy.toml`） | 一般 | D 复核方案/设计说明 | PR #27 | **Todo（待复测）** |
+| IWA-37 | `IWAN_POLICY_FILE` 未生效（策略路径写死 `~/.iwan/policy.toml`） | 一般 | D 复核方案/设计说明 | PR #27 | Done（A 复测 12-20） |
 | IWA-38 | TOML 的 10 个整数字段接受布尔 `true` | 一般 | A T5 白盒补测 | PR #29 | **Todo（待复测）** |
 | IWA-39 | 审批/信任超时配置接受 `NaN` | 一般 | A T5 白盒补测 | PR #29 | **Todo（待复测）** |
 | IWA-40 | 未知检查点后端：TOML 拒绝但环境变量可覆盖 | 一般 | A T5 白盒补测 | PR #29 | **Todo（待复测）** |
 
-### 9.1　两条仍开放的缺陷（截至 2026-12-17）
+### 9.1　当前仍开放的缺陷（截至 2026-12-20）
+
+- **IWA-38 / IWA-39 / IWA-40**（A 的 T5 第二轮白盒配置解析补测，12-20 建单，受测 `efa833b`）：
+  已由 D 在 PR #29（`2fd2a71`）修复并打 `待复测`、指派验证人 A。
+  根因与修复要点见 `evidence/D-2026-12-20/IWA-38至40_修复记录.md`：
+  - IWA-38：10 个 TOML 整数字段补 `isinstance(val, bool)` 排除；
+  - IWA-39：`permission.timeout_s` / `trust_timeout_s`（TOML + 环境变量）改用 `math.isfinite` 拒绝 NaN；
+  - IWA-40：`IWAN_AGENT_CHECKPOINT_BACKEND` 走与 TOML 相同的 `none/memory/sqlite` 校验。
+
+### 9.2　已关闭的两条 P0 的二轮修复留痕（IWA-21 / IWA-22，2026-12-20 A 复测通过）
 
 - **IWA-21**（TC-FP02-01）：第一轮修“就绪超时 5s → 20s + 超时清理遗留进程”；A 在 T4 复测发现
   `iwan run --goal "汇总测试目录"` 仍挂起——根因是 `agent.run` → `send_message` 的**技能自动匹配预检**
@@ -289,4 +298,4 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
   `ExecutionContext.__post_init__` 只在 prefill 为空时才用 `goal`。第二轮修复：
   `_apply_goal_to_history()` 把最后一条 user 消息 content 换成 goal（`38dadda`）。
 
-> 两条都保持 `Todo` + `待复测`，等待 A 复测（开发方不自行关闭）。
+> 两条已于 2026-12-20 由 A 独立复测通过（T5，`iwan run` 原句两轮、`@demo.txt` 首请求两轮）并关闭。
