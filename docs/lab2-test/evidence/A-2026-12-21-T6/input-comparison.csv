@@ -1,0 +1,81 @@
+﻿工单,轮次,字段,入口,输入,T5,T6,T6 诊断或返回值
+IWA-38,A,agent.max_steps,TOML,1,accepted,accepted,1
+IWA-38,A,agent.max_steps,TOML,true,accepted,rejected,Config error: agent.max_steps must be a positive integer
+IWA-38,A,agent.max_steps,TOML,"""1""",rejected,rejected,Config error: agent.max_steps must be a positive integer
+IWA-38,A,llm.context_window,TOML,1,accepted,accepted,1
+IWA-38,A,llm.context_window,TOML,true,accepted,rejected,Config error: llm.context_window must be a positive integer
+IWA-38,A,llm.context_window,TOML,"""1""",rejected,rejected,Config error: llm.context_window must be a positive integer
+IWA-38,A,compaction.tool_result_limit,TOML,1,accepted,accepted,1
+IWA-38,A,compaction.tool_result_limit,TOML,true,accepted,rejected,Config error: compaction.tool_result_limit must be a positive integer
+IWA-38,A,compaction.tool_result_limit,TOML,"""1""",rejected,rejected,Config error: compaction.tool_result_limit must be a positive integer
+IWA-38,A,compaction.tool_result_keep,TOML,1,accepted,accepted,1
+IWA-38,A,compaction.tool_result_keep,TOML,true,accepted,rejected,Config error: compaction.tool_result_keep must be a positive integer
+IWA-38,A,compaction.tool_result_keep,TOML,"""1""",rejected,rejected,Config error: compaction.tool_result_keep must be a positive integer
+IWA-38,A,sandbox.max_file_size,TOML,1,accepted,accepted,1
+IWA-38,A,sandbox.max_file_size,TOML,true,accepted,rejected,Config error: sandbox.max_file_size must be a positive integer
+IWA-38,A,sandbox.max_file_size,TOML,"""1""",rejected,rejected,Config error: sandbox.max_file_size must be a positive integer
+IWA-38,A,sandbox.max_total_size,TOML,1,accepted,accepted,1
+IWA-38,A,sandbox.max_total_size,TOML,true,accepted,rejected,Config error: sandbox.max_total_size must be a positive integer
+IWA-38,A,sandbox.max_total_size,TOML,"""1""",rejected,rejected,Config error: sandbox.max_total_size must be a positive integer
+IWA-38,A,rag.max_chunk_size,TOML,1,accepted,accepted,1
+IWA-38,A,rag.max_chunk_size,TOML,true,accepted,rejected,Config error: rag.max_chunk_size must be a positive integer
+IWA-38,A,rag.max_chunk_size,TOML,"""1""",rejected,rejected,Config error: rag.max_chunk_size must be a positive integer
+IWA-38,A,rag.chunk_overlap,TOML,1,accepted,accepted,1
+IWA-38,A,rag.chunk_overlap,TOML,true,accepted,rejected,Config error: rag.chunk_overlap must be a non-negative integer
+IWA-38,A,rag.chunk_overlap,TOML,"""1""",rejected,rejected,Config error: rag.chunk_overlap must be a non-negative integer
+IWA-38,A,rag.top_k,TOML,1,accepted,accepted,1
+IWA-38,A,rag.top_k,TOML,true,accepted,rejected,Config error: rag.top_k must be a positive integer
+IWA-38,A,rag.top_k,TOML,"""1""",rejected,rejected,Config error: rag.top_k must be a positive integer
+IWA-38,A,tools.editor_max_bytes,TOML,1,accepted,accepted,1
+IWA-38,A,tools.editor_max_bytes,TOML,true,accepted,rejected,Config error: tools.editor_max_bytes must be int
+IWA-38,A,tools.editor_max_bytes,TOML,"""1""",rejected,rejected,Config error: tools.editor_max_bytes must be int
+IWA-40,A,agent.checkpoint_backend,TOML,"""unknown""",rejected,rejected,"Config error: agent.checkpoint_backend must be 'none', 'memory', or 'sqlite'"
+IWA-40,A,agent.checkpoint_backend,IWAN_AGENT_CHECKPOINT_BACKEND,unknown,accepted,rejected,"Config error: IWAN_AGENT_CHECKPOINT_BACKEND must be 'none', 'memory', or 'sqlite'"
+IWA-39,A,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,-1,rejected,rejected,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: '-1'"
+IWA-39,A,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,0,accepted,accepted,0.0
+IWA-39,A,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,nan,accepted,rejected,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: 'nan'"
+IWA-39,A,permission.timeout_s,TOML,nan,accepted,rejected,Config error: permission.timeout_s must be a non-negative number
+IWA-39,A,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,-1,rejected,rejected,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: '-1'"
+IWA-39,A,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,0,accepted,accepted,0.0
+IWA-39,A,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,nan,accepted,rejected,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: 'nan'"
+IWA-39,A,permission.trust_timeout_s,TOML,nan,accepted,rejected,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-38,B,agent.max_steps,TOML,1,accepted,accepted,1
+IWA-38,B,agent.max_steps,TOML,true,accepted,rejected,Config error: agent.max_steps must be a positive integer
+IWA-38,B,agent.max_steps,TOML,"""1""",rejected,rejected,Config error: agent.max_steps must be a positive integer
+IWA-38,B,llm.context_window,TOML,1,accepted,accepted,1
+IWA-38,B,llm.context_window,TOML,true,accepted,rejected,Config error: llm.context_window must be a positive integer
+IWA-38,B,llm.context_window,TOML,"""1""",rejected,rejected,Config error: llm.context_window must be a positive integer
+IWA-38,B,compaction.tool_result_limit,TOML,1,accepted,accepted,1
+IWA-38,B,compaction.tool_result_limit,TOML,true,accepted,rejected,Config error: compaction.tool_result_limit must be a positive integer
+IWA-38,B,compaction.tool_result_limit,TOML,"""1""",rejected,rejected,Config error: compaction.tool_result_limit must be a positive integer
+IWA-38,B,compaction.tool_result_keep,TOML,1,accepted,accepted,1
+IWA-38,B,compaction.tool_result_keep,TOML,true,accepted,rejected,Config error: compaction.tool_result_keep must be a positive integer
+IWA-38,B,compaction.tool_result_keep,TOML,"""1""",rejected,rejected,Config error: compaction.tool_result_keep must be a positive integer
+IWA-38,B,sandbox.max_file_size,TOML,1,accepted,accepted,1
+IWA-38,B,sandbox.max_file_size,TOML,true,accepted,rejected,Config error: sandbox.max_file_size must be a positive integer
+IWA-38,B,sandbox.max_file_size,TOML,"""1""",rejected,rejected,Config error: sandbox.max_file_size must be a positive integer
+IWA-38,B,sandbox.max_total_size,TOML,1,accepted,accepted,1
+IWA-38,B,sandbox.max_total_size,TOML,true,accepted,rejected,Config error: sandbox.max_total_size must be a positive integer
+IWA-38,B,sandbox.max_total_size,TOML,"""1""",rejected,rejected,Config error: sandbox.max_total_size must be a positive integer
+IWA-38,B,rag.max_chunk_size,TOML,1,accepted,accepted,1
+IWA-38,B,rag.max_chunk_size,TOML,true,accepted,rejected,Config error: rag.max_chunk_size must be a positive integer
+IWA-38,B,rag.max_chunk_size,TOML,"""1""",rejected,rejected,Config error: rag.max_chunk_size must be a positive integer
+IWA-38,B,rag.chunk_overlap,TOML,1,accepted,accepted,1
+IWA-38,B,rag.chunk_overlap,TOML,true,accepted,rejected,Config error: rag.chunk_overlap must be a non-negative integer
+IWA-38,B,rag.chunk_overlap,TOML,"""1""",rejected,rejected,Config error: rag.chunk_overlap must be a non-negative integer
+IWA-38,B,rag.top_k,TOML,1,accepted,accepted,1
+IWA-38,B,rag.top_k,TOML,true,accepted,rejected,Config error: rag.top_k must be a positive integer
+IWA-38,B,rag.top_k,TOML,"""1""",rejected,rejected,Config error: rag.top_k must be a positive integer
+IWA-38,B,tools.editor_max_bytes,TOML,1,accepted,accepted,1
+IWA-38,B,tools.editor_max_bytes,TOML,true,accepted,rejected,Config error: tools.editor_max_bytes must be int
+IWA-38,B,tools.editor_max_bytes,TOML,"""1""",rejected,rejected,Config error: tools.editor_max_bytes must be int
+IWA-40,B,agent.checkpoint_backend,TOML,"""unknown""",rejected,rejected,"Config error: agent.checkpoint_backend must be 'none', 'memory', or 'sqlite'"
+IWA-40,B,agent.checkpoint_backend,IWAN_AGENT_CHECKPOINT_BACKEND,unknown,accepted,rejected,"Config error: IWAN_AGENT_CHECKPOINT_BACKEND must be 'none', 'memory', or 'sqlite'"
+IWA-39,B,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,-1,rejected,rejected,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: '-1'"
+IWA-39,B,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,0,accepted,accepted,0.0
+IWA-39,B,permission.timeout_s,IWAN_PERMISSION_TIMEOUT_S,nan,accepted,rejected,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: 'nan'"
+IWA-39,B,permission.timeout_s,TOML,nan,accepted,rejected,Config error: permission.timeout_s must be a non-negative number
+IWA-39,B,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,-1,rejected,rejected,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: '-1'"
+IWA-39,B,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,0,accepted,accepted,0.0
+IWA-39,B,permission.trust_timeout_s,IWAN_TRUST_TIMEOUT_S,nan,accepted,rejected,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: 'nan'"
+IWA-39,B,permission.trust_timeout_s,TOML,nan,accepted,rejected,Config error: permission.trust_timeout_s must be a non-negative number
