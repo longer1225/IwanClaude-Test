@@ -44,6 +44,7 @@ from __future__ import annotations
 # typing：类型提示
 # dotenv：加载 .env 文件中的环境变量
 import logging
+import math
 import os
 import tomllib
 from dataclasses import dataclass, field
@@ -758,7 +759,7 @@ def _apply_toml(config: IwanConfig, data: dict[str, Any]) -> None:
             raise SystemExit(f"Unknown [agent] keys: {', '.join(sorted(unknown_agent))}")
         if "max_steps" in agent:
             val = agent["max_steps"]
-            if not isinstance(val, int) or val <= 0:
+            if not isinstance(val, int) or isinstance(val, bool) or val <= 0:
                 raise SystemExit("Config error: agent.max_steps must be a positive integer")
             config.agent.max_steps = val
         if "auto_mode" in agent:
@@ -834,7 +835,7 @@ def _apply_toml(config: IwanConfig, data: dict[str, Any]) -> None:
             config.llm.default_model = val
         if "context_window" in llm:
             val = llm["context_window"]
-            if not isinstance(val, int) or val <= 0:
+            if not isinstance(val, int) or isinstance(val, bool) or val <= 0:
                 raise SystemExit("Config error: llm.context_window must be a positive integer")
             config.llm.context_window = val
         if "router" in llm:
@@ -844,12 +845,12 @@ def _apply_toml(config: IwanConfig, data: dict[str, Any]) -> None:
             config.llm.router = val
         if "timeout_s" in llm:
             val = llm["timeout_s"]
-            if not isinstance(val, (int, float)) or val <= 0:
+            if not isinstance(val, (int, float)) or isinstance(val, bool) or not math.isfinite(val) or val <= 0:
                 raise SystemExit("Config error: llm.timeout_s must be a positive number")
             config.llm.timeout_s = float(val)
         if "embedding_timeout_s" in llm:
             val = llm["embedding_timeout_s"]
-            if not isinstance(val, (int, float)) or val <= 0:
+            if not isinstance(val, (int, float)) or isinstance(val, bool) or not math.isfinite(val) or val <= 0:
                 raise SystemExit("Config error: llm.embedding_timeout_s must be a positive number")
             config.llm.embedding_timeout_s = float(val)
         if "presets" in llm:
@@ -925,12 +926,22 @@ def _apply_toml(config: IwanConfig, data: dict[str, Any]) -> None:
             config.permission.mode = val
         if "timeout_s" in perm:
             val = perm["timeout_s"]
-            if not isinstance(val, (int, float)) or val < 0:
+            if (
+                not isinstance(val, (int, float))
+                or isinstance(val, bool)
+                or not math.isfinite(val)
+                or val < 0
+            ):
                 raise SystemExit("Config error: permission.timeout_s must be a non-negative number")
             config.permission.timeout_s = float(val)
         if "trust_timeout_s" in perm:
             val = perm["trust_timeout_s"]
-            if not isinstance(val, (int, float)) or val < 0:
+            if (
+                not isinstance(val, (int, float))
+                or isinstance(val, bool)
+                or not math.isfinite(val)
+                or val < 0
+            ):
                 raise SystemExit(
                     "Config error: permission.trust_timeout_s must be a non-negative number")
             config.permission.trust_timeout_s = float(val)
@@ -980,12 +991,12 @@ def _apply_toml(config: IwanConfig, data: dict[str, Any]) -> None:
             config.compaction.auto_threshold = float(val)
         if "tool_result_limit" in comp:
             val = comp["tool_result_limit"]
-            if not isinstance(val, int) or val <= 0:
+            if not isinstance(val, int) or isinstance(val, bool) or val <= 0:
                 raise SystemExit("Config error: compaction.tool_result_limit must be a positive integer")
             config.compaction.tool_result_limit = val
         if "tool_result_keep" in comp:
             val = comp["tool_result_keep"]
-            if not isinstance(val, int) or val <= 0:
+            if not isinstance(val, int) or isinstance(val, bool) or val <= 0:
                 raise SystemExit("Config error: compaction.tool_result_keep must be a positive integer")
             config.compaction.tool_result_keep = val
 
@@ -1047,12 +1058,17 @@ def _apply_toml(config: IwanConfig, data: dict[str, Any]) -> None:
                 s.host = val
             if "port" in srv:
                 val = srv["port"]
-                if not isinstance(val, int):
+                if not isinstance(val, int) or isinstance(val, bool):
                     raise SystemExit(f"Config error: mcp.servers[{i}].port must be an integer")
                 s.port = val
             if "timeout_sec" in srv:
                 val = srv["timeout_sec"]
-                if not isinstance(val, (int, float)) or isinstance(val, bool) or val <= 0:
+                if (
+                    not isinstance(val, (int, float))
+                    or isinstance(val, bool)
+                    or not math.isfinite(val)
+                    or val <= 0
+                ):
                     raise SystemExit(
                         f"Config error: mcp.servers[{i}].timeout_sec must be a positive number"
                     )
@@ -1123,12 +1139,12 @@ def _apply_toml(config: IwanConfig, data: dict[str, Any]) -> None:
             config.sandbox.allow_parent_dirs = val
         if "max_file_size" in sb:
             val = sb["max_file_size"]
-            if not isinstance(val, int) or val <= 0:
+            if not isinstance(val, int) or isinstance(val, bool) or val <= 0:
                 raise SystemExit("Config error: sandbox.max_file_size must be a positive integer")
             config.sandbox.max_file_size = val
         if "max_total_size" in sb:
             val = sb["max_total_size"]
-            if not isinstance(val, int) or val <= 0:
+            if not isinstance(val, int) or isinstance(val, bool) or val <= 0:
                 raise SystemExit("Config error: sandbox.max_total_size must be a positive integer")
             config.sandbox.max_total_size = val
         if "search_limited" in sb:
@@ -1198,17 +1214,17 @@ def _apply_toml(config: IwanConfig, data: dict[str, Any]) -> None:
             config.rag.embedding_api_key_env = val
         if "max_chunk_size" in rag:
             val = rag["max_chunk_size"]
-            if not isinstance(val, int) or val <= 0:
+            if not isinstance(val, int) or isinstance(val, bool) or val <= 0:
                 raise SystemExit("Config error: rag.max_chunk_size must be a positive integer")
             config.rag.max_chunk_size = val
         if "chunk_overlap" in rag:
             val = rag["chunk_overlap"]
-            if not isinstance(val, int) or val < 0:
+            if not isinstance(val, int) or isinstance(val, bool) or val < 0:
                 raise SystemExit("Config error: rag.chunk_overlap must be a non-negative integer")
             config.rag.chunk_overlap = val
         if "top_k" in rag:
             val = rag["top_k"]
-            if not isinstance(val, int) or val <= 0:
+            if not isinstance(val, int) or isinstance(val, bool) or val <= 0:
                 raise SystemExit("Config error: rag.top_k must be a positive integer")
             config.rag.top_k = val
         if "index_path" in rag:
@@ -1286,11 +1302,16 @@ def _apply_toml(config: IwanConfig, data: dict[str, Any]) -> None:
         ]:
             if key_name in t:
                 val = t[key_name]
-                if not isinstance(val, required_type):
+                if not isinstance(val, required_type) or isinstance(val, bool):
                     raise SystemExit(f"Config error: tools.{key_name} must be {required_type.__name__}")
                 # 独立的数值窄化：required_type 是变量，mypy 无法据此把 val 收窄成数字，
                 # 直接比较会报 int/object 不支持；显式判一次类型既修类型又加固校验
-                if must_positive and (not isinstance(val, (int, float)) or val <= 0):
+                if must_positive and (
+                    not isinstance(val, (int, float))
+                    or isinstance(val, bool)
+                    or not math.isfinite(val)
+                    or val <= 0
+                ):
                     raise SystemExit(f"Config error: tools.{key_name} must be positive")
                 setattr(config.tools, key_name, val)
 
@@ -1393,7 +1414,7 @@ def _apply_env(config: IwanConfig) -> None:
     if perm_timeout is not None:
         try:
             perm_timeout_val = float(perm_timeout)
-            if perm_timeout_val < 0:
+            if not math.isfinite(perm_timeout_val) or perm_timeout_val < 0:
                 raise SystemExit(
                     f"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: {perm_timeout!r}"
                 )
@@ -1407,7 +1428,7 @@ def _apply_env(config: IwanConfig) -> None:
     if trust_timeout is not None:
         try:
             trust_timeout_val = float(trust_timeout)
-            if trust_timeout_val < 0:
+            if not math.isfinite(trust_timeout_val) or trust_timeout_val < 0:
                 raise SystemExit(
                     f"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: {trust_timeout!r}"
                 )
@@ -1596,6 +1617,11 @@ def _apply_env(config: IwanConfig) -> None:
 
     checkpoint_backend = os.environ.get("IWAN_AGENT_CHECKPOINT_BACKEND")
     if checkpoint_backend is not None:
+        # 与 TOML 入口同一口径：只接受 none / memory / sqlite（IWA-40）
+        if checkpoint_backend not in ("none", "memory", "sqlite"):
+            raise SystemExit(
+                "Config error: IWAN_AGENT_CHECKPOINT_BACKEND must be 'none', 'memory', or 'sqlite'"
+            )
         config.agent.checkpoint_backend = checkpoint_backend
 
     checkpoint_db_path = os.environ.get("IWAN_AGENT_CHECKPOINT_DB_PATH")
