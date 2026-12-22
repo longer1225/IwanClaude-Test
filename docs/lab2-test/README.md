@@ -83,7 +83,7 @@
 | `evidence/D-2026-12-18/` | IWA-37 策略文件 env 修复记录 | D |
 | `evidence/D-2026-12-20/` | IWA-38—40 配置解析修复记录（T5 白盒补测） | D |
 | `evidence/D-2026-12-21/` | **IWA-41 专项复核**：T6 Bandit 重扫（146 条差异）、B112 样本、六类审查汇合、安全分支 647/647 | D |
-| `evidence/D-2026-12-22/` | **IWA-44—48 修复记录**（T7 四缺陷 + B112）与真机自检 `realcheck-results.json` | D |
+| `evidence/D-2026-12-22/` | **IWA-44—48 修复记录**（T7 四缺陷 + B112）、真机自检 `realcheck-results.json`、**Linear 智能建议实践留证** `linear-ai-suggestion.md` | D |
 | `evidence/A-2026-12-20-T5/` | A 的 T5 独立复测（IWA-21/22/37）与第二轮白盒补测证据 | A |
 | `evidence/A-2026-12-21-T6/` | A 的 T6 复测（IWA-38—40）与配置分支覆盖率复算（C0—C2/扩展组） | A |
 | `evidence/A-2026-12-21-T7/` | A 的 T7 全量功能回归（43/43 执行：39 通过 / 4 失败；固定冒烟 5/6；登记 IWA-45—48） | A |
