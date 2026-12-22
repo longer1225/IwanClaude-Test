@@ -39,6 +39,7 @@ import logging
 from typing import Any, TypedDict
 
 # LangGraph 核心类：StateGraph 用于定义工作流，START 和 END 是特殊节点
+from langchain_core.runnables import RunnableConfig
 from langgraph.graph import END, START, StateGraph
 
 # 导入事件类型
@@ -384,7 +385,7 @@ class LangGraphAgentLoop:
         context.result = final_state["result"]
         context.reason = final_state["fail_reason"]
 
-    async def _chat_node(self, state: AgentState, config: Any | None = None) -> dict[str, Any]:
+    async def _chat_node(self, state: AgentState, config: RunnableConfig) -> dict[str, Any]:
         """
         chat 节点 - 调用 LLM 获取响应
         
@@ -541,7 +542,7 @@ class LangGraphAgentLoop:
         total_len = sum(len(str(m.get("content", ""))) for m in state["messages"])
         return total_len > self._compact_threshold
 
-    async def _tools_node(self, state: AgentState, config: Any | None = None) -> dict[str, Any]:
+    async def _tools_node(self, state: AgentState, config: RunnableConfig) -> dict[str, Any]:
         """
         tools 节点 - 并行执行工具调用
 
@@ -649,7 +650,7 @@ class LangGraphAgentLoop:
         # 默认：继续对话
         return "chat"
 
-    async def _compact_node(self, state: AgentState, config: Any | None = None) -> dict[str, Any]:
+    async def _compact_node(self, state: AgentState, config: RunnableConfig) -> dict[str, Any]:
         """
         compact 节点 - 压缩会话历史
         
@@ -730,7 +731,7 @@ class LangGraphAgentLoop:
     # 最大反思次数（防止 LLM 反复认为"未完成"导致无限循环）
     _MAX_REFLECT = 2
 
-    async def _reflect_node(self, state: AgentState, config: Any | None = None) -> dict[str, Any]:
+    async def _reflect_node(self, state: AgentState, config: RunnableConfig) -> dict[str, Any]:
         """
         反思节点 - LLM 结束对话后评估任务是否真正完成
 
@@ -827,7 +828,7 @@ class LangGraphAgentLoop:
         # 否则结束
         return "end"
 
-    async def _end_node(self, state: AgentState, config: Any | None = None) -> dict[str, Any]:
+    async def _end_node(self, state: AgentState, config: RunnableConfig) -> dict[str, Any]:
         """
         end 节点 - 结束工作流
         

@@ -45,12 +45,15 @@ result = await security_scan_tool.invoke({
 from __future__ import annotations
 
 import asyncio
+import logging
 import re
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from iwan_claude.core.tools.base import BaseTool, ToolResult
+
+log = logging.getLogger(__name__)
 
 # 输出最大字节数（兜底值），防止大输出导致内存问题
 _FALLBACK_OUTPUT_MAX_BYTES = 64 * 1024
@@ -592,12 +595,16 @@ class SecurityScanTool(BaseTool):
 
         # 初始化漏洞列表
         vulnerabilities = []
+        # IWA-44：读失败的文件不能静默跳过（旧实现还把坏文件算进 "Scanned N files"）
+        skipped: list[tuple[str, str]] = []
+        scanned = 0
 
         # 逐文件扫描
         for file in files:
             try:
                 # 读取文件内容
                 content = file.read_text(encoding="utf-8")
+                scanned += 1
                 lines = content.splitlines()
                 # 逐行扫描
                 for i, line in enumerate(lines, start=1):
@@ -606,19 +613,32 @@ class SecurityScanTool(BaseTool):
                     # 收集漏洞
                     for severity, message in vulns:
                         vulnerabilities.append((severity, str(file), i, message))
-            except Exception:
-                # 跳过读取失败的文件
+            except Exception as exc:
+                # 记录慢因并留痕：计入 skipped、写 warning、在结果里明示
+                skipped.append((str(file), f"{type(exc).__name__}: {exc}"))
+                log.warning("security_scan: skipped unreadable file %s (%s)", file, exc)
                 continue
+
+        skipped_note = ""
+        if skipped:
+            skipped_note = (
+                f"\nSkipped {len(skipped)} unreadable file(s):\n"
+                + "\n".join(f"  - {path} ({reason})" for path, reason in skipped)
+            )
 
         # 如果没有发现漏洞，返回成功信息
         if not vulnerabilities:
-            return ToolResult(content="No security vulnerabilities found.")
+            return ToolResult(content="No security vulnerabilities found." + skipped_note)
 
         # 格式化扫描结果
         lines = []
         lines.append("Security Scan Results")
         lines.append("=" * 60)
-        lines.append(f"Scanned {len(files)} files")
+        lines.append(f"Scanned {scanned} files")
+        if skipped:
+            lines.append(f"Skipped {len(skipped)} unreadable file(s):")
+            for path, reason in skipped:
+                lines.append(f"  - {path} ({reason})")
         lines.append("")
 
         # 按严重程度排序（CRITICAL > HIGH > MEDIUM）

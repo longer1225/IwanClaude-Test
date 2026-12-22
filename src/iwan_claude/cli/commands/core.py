@@ -28,11 +28,13 @@ import os
 import signal
 import subprocess
 import sys
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 # 导入配置数据结构
+from iwan_claude.cli.daemon_guard import _resolve_ready_timeout
 from iwan_claude.core.config import IwanConfig
 
 log = logging.getLogger(__name__)
@@ -160,6 +162,23 @@ async def _ping_check(config: IwanConfig) -> None:
 PROBE_RUNNING = "running"
 PROBE_FOREIGN = "foreign"
 PROBE_DOWN = "down"
+
+# IWA-45：start 返回后立即 status 会误报 not running——因为 start 只保证“进程已创建”。
+# 这里按协议探测（core.ping 有 JSON-RPC 响应）等 daemon 真正就绪；子进程提前退出也算失败。
+async def _wait_for_running(
+    config: IwanConfig, timeout: float, proc: Any = None
+) -> bool:
+    """轮询直到 daemon 就绪（返回 True）或超时/子进程退出（返回 False）。"""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if proc is not None and proc.poll() is not None:
+            return False
+        remaining = max(0.2, deadline - time.monotonic())
+        if await _probe_daemon(config, timeout=min(1.0, remaining)) == PROBE_RUNNING:
+            return True
+        await asyncio.sleep(0.1)
+    return False
+
 
 
 async def _probe_daemon(config: IwanConfig, timeout: float = 2.0) -> str:
@@ -356,7 +375,12 @@ def cmd_core_status(config: IwanConfig) -> None:
         # 端口能连上但不是我们的 daemon：多半是别的程序占了端口
         print(f"port occupied by another program  ({config.host}:{config.port})")
     else:
-        print("not running")
+        # IWA-45：端口尚未就绪，但本实例的 daemon 进程还活着 → 正在启动中
+        pid = _running_pid(config)
+        if pid is not None:
+            print(f"starting  ({config.host}:{config.port})  pid={pid}")
+        else:
+            print("not running")
 
 
 # 在后台启动 daemon，若已在运行则提示并退出
@@ -395,6 +419,21 @@ def cmd_core_start(config: IwanConfig) -> None:
         )
         sys.exit(2)
 
+    # IWA-45：端口未就绪但本实例 PID 还活着（上一次 start/懒启动正在起）——
+    # 不重复 spawn 第二个 daemon，等它就绪后按“已在运行”返回。
+    existing_pid = _running_pid(config)
+    if existing_pid is not None:
+        timeout = _resolve_ready_timeout(None)
+        print(f"starting  ({config.host}:{config.port})  pid={existing_pid}")
+        if asyncio.run(_wait_for_running(config, timeout)):
+            print(f"already running  ({config.host}:{config.port})  pid={existing_pid}")
+            return
+        print(
+            f"error: daemon pid={existing_pid} did not become ready within {timeout:g}s",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
     # 获取当前工作目录作为 daemon 的初始 CWD
     # 会话创建时会通过 cwd 参数覆盖沙箱根
     current_cwd = Path.cwd()
@@ -426,6 +465,23 @@ def cmd_core_start(config: IwanConfig) -> None:
     # 确保本实例 PID 文件的父目录存在，并写入带端口信息的记录
     _write_pid_record(_pid_file(config), proc.pid, config)
     
+    # IWA-45：等 daemon 协议就绪后再报启动成功，避免“start 成功、status 立刻 not running”
+    timeout = _resolve_ready_timeout(None)
+    if not asyncio.run(_wait_for_running(config, timeout, proc)):
+        if proc.poll() is not None:
+            # 进程提前退出：不留脏 PID 记录
+            _pid_file(config).unlink(missing_ok=True)
+            print(
+                f"error: daemon exited during startup (pid={proc.pid}, code={proc.returncode})",
+                file=sys.stderr,
+            )
+        else:
+            print(
+                f"error: daemon did not become ready within {timeout:g}s (pid={proc.pid})",
+                file=sys.stderr,
+            )
+        sys.exit(1)
+
     # 打印启动信息
     print(f"started  pid={proc.pid}  ({config.host}:{config.port})")
     print(f"  cwd: {current_cwd}")

@@ -34,6 +34,26 @@ from iwan_claude.core.bus.envelope import (  # JSON-RPC 响应封装
 )
 from iwan_claude.core.config import IwanConfig  # 配置数据结构
 
+# 连接建立后等 core.ping 响应的时限（秒）
+_RESPONSE_TIMEOUT_S = 10.0
+
+
+class PingTimeoutError(Exception):
+    """已建立 TCP 连接，但在时限内未收到 daemon 响应（区别于连接被拒绝）。"""
+
+    def __init__(self, timeout: float) -> None:
+        super().__init__(f"no response within {timeout:g}s")
+        self.timeout = timeout
+
+
+async def _read_line(reader: asyncio.StreamReader, timeout: float) -> bytes:
+    """读一行响应；超时抛 PingTimeoutError（不落成 OSError，CLI 才能区分两种失败）。"""
+    try:
+        return await asyncio.wait_for(reader.readline(), timeout=timeout)
+    except TimeoutError as exc:
+        raise PingTimeoutError(timeout) from exc
+
+
 
 # 同步入口函数：运行异步 ping 协程，处理连接异常
 def cmd_ping(config: IwanConfig) -> None:
@@ -55,17 +75,26 @@ def cmd_ping(config: IwanConfig) -> None:
         # asyncio.run() 是运行异步函数的标准方式
         # 它会创建一个新的事件循环，运行协程，然后关闭事件循环
         asyncio.run(_ping(config))
+    except PingTimeoutError as exc:
+        # IWA-47：已经连上并发出请求，但等不到响应——不能报“未运行”，会误导排障
+        print(
+            f"error: no response from daemon within {exc.timeout:g}s "
+            f"(TCP connected: {config.host}:{config.port})",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     except (ConnectionRefusedError, OSError):
-        # 连接失败时，打印错误信息到 stderr（标准错误流）
-        # 使用 file=sys.stderr 确保错误信息不会被当作正常输出
-        print(f"error: core not running ({config.host}:{config.port})", file=sys.stderr)
-        # 非零退出码表示程序执行失败
+        # 连接被拒绝/建连失败：daemon 没在监听
+        print(
+            f"error: core not running (connection refused) ({config.host}:{config.port})",
+            file=sys.stderr,
+        )
         sys.exit(1)
     except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
         # 端口能连上但对方不是 iwan-core（例如普通 HTTP 服务占着端口）：
         # 旧实现会把解析异常直接抛成 traceback（B 的 TC-FP03-01 现场）
         print(
-            f"error: port {config.port} is occupied by another program (not iwan-core).\n"
+            f"error: protocol error — port {config.port} is occupied by another program (not iwan-core).\n"
             f"       free that port, or point IWAN_PORT at the daemon's port",
             file=sys.stderr,
         )
@@ -76,7 +105,7 @@ def cmd_ping(config: IwanConfig) -> None:
 async def _ping(config: IwanConfig) -> None:
     """
     向 core 守护进程发送 ping 请求，打印 pong 响应及延迟
-    
+
     工作流程：
     1. 记录开始时间
     2. 建立 TCP 连接
@@ -88,67 +117,67 @@ async def _ping(config: IwanConfig) -> None:
     # time.monotonic() 返回单调递增的时间，适合计算时间差
     # 不受系统时间调整的影响（如 NTP 同步）
     t0 = time.monotonic()
-    
+
     # 创建 TCP 连接，返回 (reader, writer) 对
     # reader 用于读取数据，writer 用于写入数据
     reader, writer = await asyncio.open_connection(config.host, config.port)
+    try:
+        # 配了鉴权令牌就要先握手（ping 走裸 socket，不经 SocketClient.connect 的自动握手）
+        if config.token:
+            hello = {
+                "jsonrpc": "2.0",
+                "id": "cli-auth",
+                "method": "auth.hello",
+                "params": {"token": config.token},
+            }
+            writer.write((json.dumps(hello) + "\n").encode())
+            await writer.drain()
+            first = await _read_line(reader, _RESPONSE_TIMEOUT_S)
+            if not first or b'"error"' in first:
+                print(
+                    "error: 鉴权失败，daemon 拒绝了 auth.hello："
+                    f"{first.decode(errors='replace').strip()}",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
 
-    # 配了鉴权令牌就要先握手（ping 走裸 socket，不经 SocketClient.connect 的自动握手）
-    if config.token:
-        hello = {
+        # ===== 构建 JSON-RPC 请求 =====
+        # JSON-RPC 2.0 规范要求：
+        # - jsonrpc: "2.0"（协议版本）
+        # - id: 请求标识（用于匹配响应）
+        # - method: 要调用的方法名
+        # - params: 方法参数
+        req = {
             "jsonrpc": "2.0",
-            "id": "cli-auth",
-            "method": "auth.hello",
-            "params": {"token": config.token},
+            "id": "cli-1",                          # 请求 ID，固定为 cli-1
+            "method": "core.ping",                   # 调用的方法名
+            "params": {"client": f"cli/{iwan_claude.__version__}"},  # 参数：客户端标识
         }
-        writer.write((json.dumps(hello) + "\n").encode())
+
+        # 将请求序列化为 JSON 字符串，添加换行符，然后编码为字节
+        # JSON-RPC 通常使用行分隔，每行一个 JSON 对象
+        writer.write((json.dumps(req) + "\n").encode())
+
+        # 刷新写入缓冲区，确保数据发送出去
+        # 这在异步编程中很重要，因为 write() 可能只是将数据放入缓冲区
         await writer.drain()
-        first = await asyncio.wait_for(reader.readline(), timeout=10.0)
-        if not first or b'"error"' in first:
-            print(
-                "error: 鉴权失败，daemon 拒绝了 auth.hello："
-                f"{first.decode(errors='replace').strip()}",
-                file=sys.stderr,
-            )
-            writer.close()
+
+        # 等待响应（带超时）：连接已建立后的等待用 PingTimeoutError 单独报（IWA-47）
+        line = await _read_line(reader, _RESPONSE_TIMEOUT_S)
+
+        # 计算延迟：结束时间 - 开始时间，转换为毫秒
+        latency_ms = int((time.monotonic() - t0) * 1000)
+    finally:
+        # 关闭连接（任何异常路径都要释放）
+        writer.close()
+        try:
             await writer.wait_closed()
-            sys.exit(1)
-
-    # ===== 构建 JSON-RPC 请求 =====
-    # JSON-RPC 2.0 规范要求：
-    # - jsonrpc: "2.0"（协议版本）
-    # - id: 请求标识（用于匹配响应）
-    # - method: 要调用的方法名
-    # - params: 方法参数
-    req = {
-        "jsonrpc": "2.0",
-        "id": "cli-1",                          # 请求 ID，固定为 cli-1
-        "method": "core.ping",                   # 调用的方法名
-        "params": {"client": f"cli/{iwan_claude.__version__}"},  # 参数：客户端标识
-    }
-    
-    # 将请求序列化为 JSON 字符串，添加换行符，然后编码为字节
-    # JSON-RPC 通常使用行分隔，每行一个 JSON 对象
-    writer.write((json.dumps(req) + "\n").encode())
-    
-    # 刷新写入缓冲区，确保数据发送出去
-    # 这在异步编程中很重要，因为 write() 可能只是将数据放入缓冲区
-    await writer.drain()
-
-    # 等待响应，设置 10 秒超时
-    # asyncio.wait_for() 会在超时后抛出 asyncio.TimeoutError
-    line = await asyncio.wait_for(reader.readline(), timeout=10.0)
-    
-    # 计算延迟：结束时间 - 开始时间，转换为毫秒
-    latency_ms = int((time.monotonic() - t0) * 1000)
-
-    # 关闭连接
-    writer.close()
-    await writer.wait_closed()
+        except OSError:
+            pass
 
     # 解析响应
     raw = json.loads(line)
-    
+
     # 检查是否为错误响应
     if "error" in raw:
         # 使用 Pydantic 模型验证错误响应
@@ -159,6 +188,6 @@ async def _ping(config: IwanConfig) -> None:
     # 成功响应，使用 Pydantic 模型验证
     resp = JsonRpcSuccess.model_validate(raw)
     result = PongResult.model_validate(resp.result)
-    
+
     # 打印结果：服务器版本、运行时间、延迟
     print(f"pong server={result.server_version} uptime={result.uptime_ms}ms latency={latency_ms}ms")
