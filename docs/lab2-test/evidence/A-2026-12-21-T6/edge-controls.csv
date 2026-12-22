@@ -1,0 +1,119 @@
+﻿工单,轮次,字段,TOML 配置,环境变量,环境输入,结果,返回值,诊断
+IWA-38,A,agent.max_steps,agent.max_steps=false,,,rejected,,Config error: agent.max_steps must be a positive integer
+IWA-38,A,llm.context_window,llm.context_window=false,,,rejected,,Config error: llm.context_window must be a positive integer
+IWA-38,A,compaction.tool_result_limit,compaction.tool_result_limit=false,,,rejected,,Config error: compaction.tool_result_limit must be a positive integer
+IWA-38,A,compaction.tool_result_keep,compaction.tool_result_keep=false,,,rejected,,Config error: compaction.tool_result_keep must be a positive integer
+IWA-38,A,sandbox.max_file_size,sandbox.max_file_size=false,,,rejected,,Config error: sandbox.max_file_size must be a positive integer
+IWA-38,A,sandbox.max_total_size,sandbox.max_total_size=false,,,rejected,,Config error: sandbox.max_total_size must be a positive integer
+IWA-38,A,rag.max_chunk_size,rag.max_chunk_size=false,,,rejected,,Config error: rag.max_chunk_size must be a positive integer
+IWA-38,A,rag.chunk_overlap,rag.chunk_overlap=false,,,rejected,,Config error: rag.chunk_overlap must be a non-negative integer
+IWA-38,A,rag.top_k,rag.top_k=false,,,rejected,,Config error: rag.top_k must be a positive integer
+IWA-38,A,tools.editor_max_bytes,tools.editor_max_bytes=false,,,rejected,,Config error: tools.editor_max_bytes must be int
+IWA-38,A,rag.chunk_overlap,rag.chunk_overlap=0,,,accepted,0,
+IWA-38,A,sandbox.shadow_enabled,sandbox.shadow_enabled=true,,,accepted,True,
+IWA-38,A,mcp.servers[0].port,"[[mcp.servers]]
+name='fixture'
+transport='tcp'
+port=true",,,rejected,,Config error: mcp.servers[0].port must be an integer
+IWA-39,A,permission.timeout_s,permission.timeout_s=nan,,,rejected,,Config error: permission.timeout_s must be a non-negative number
+IWA-39,A,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,nan,rejected,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: 'nan'"
+IWA-39,A,permission.timeout_s,permission.timeout_s=inf,,,rejected,,Config error: permission.timeout_s must be a non-negative number
+IWA-39,A,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,inf,rejected,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: 'inf'"
+IWA-39,A,permission.timeout_s,permission.timeout_s=-inf,,,rejected,,Config error: permission.timeout_s must be a non-negative number
+IWA-39,A,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,-inf,rejected,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: '-inf'"
+IWA-39,A,permission.timeout_s,permission.timeout_s=-1,,,rejected,,Config error: permission.timeout_s must be a non-negative number
+IWA-39,A,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,-1,rejected,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: '-1'"
+IWA-39,A,permission.timeout_s,permission.timeout_s=0,,,accepted,0.0,
+IWA-39,A,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,0,accepted,0.0,
+IWA-39,A,permission.timeout_s,permission.timeout_s=0.25,,,accepted,0.25,
+IWA-39,A,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,0.25,accepted,0.25,
+IWA-39,A,permission.timeout_s,permission.timeout_s=true,,,rejected,,Config error: permission.timeout_s must be a non-negative number
+IWA-39,A,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,true,rejected,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be a number, got: 'true'"
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=nan,,,rejected,,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,nan,rejected,,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: 'nan'"
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=inf,,,rejected,,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,inf,rejected,,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: 'inf'"
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=-inf,,,rejected,,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,-inf,rejected,,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: '-inf'"
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=-1,,,rejected,,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,-1,rejected,,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: '-1'"
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=0,,,accepted,0.0,
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,0,accepted,0.0,
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=0.25,,,accepted,0.25,
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,0.25,accepted,0.25,
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=true,,,rejected,,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-39,A,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,true,rejected,,"Config error: IWAN_TRUST_TIMEOUT_S must be a number, got: 'true'"
+IWA-39,A,llm.timeout_s,llm.timeout_s=inf,,,rejected,,Config error: llm.timeout_s must be a positive number
+IWA-39,A,llm.embedding_timeout_s,llm.embedding_timeout_s=inf,,,rejected,,Config error: llm.embedding_timeout_s must be a positive number
+IWA-39,A,tools.invocation_timeout_s,tools.invocation_timeout_s=inf,,,rejected,,Config error: tools.invocation_timeout_s must be positive
+IWA-39,A,tools.invocation_retry_base_s,tools.invocation_retry_base_s=inf,,,rejected,,Config error: tools.invocation_retry_base_s must be positive
+IWA-39,A,mcp.servers[0].timeout_sec,"[[mcp.servers]]
+name='fixture'
+timeout_sec=nan",,,rejected,,Config error: mcp.servers[0].timeout_sec must be a positive number
+IWA-40,A,agent.checkpoint_backend,"agent.checkpoint_backend=""unknown""",,,rejected,,"Config error: agent.checkpoint_backend must be 'none', 'memory', or 'sqlite'"
+IWA-40,A,agent.checkpoint_backend,"agent.checkpoint_backend=""sqlite""",IWAN_AGENT_CHECKPOINT_BACKEND,unknown,rejected,,"Config error: IWAN_AGENT_CHECKPOINT_BACKEND must be 'none', 'memory', or 'sqlite'"
+IWA-40,A,agent.checkpoint_backend,"agent.checkpoint_backend=""none""",,,accepted,none,
+IWA-40,A,agent.checkpoint_backend,"agent.checkpoint_backend=""sqlite""",IWAN_AGENT_CHECKPOINT_BACKEND,none,accepted,none,
+IWA-40,A,agent.checkpoint_backend,"agent.checkpoint_backend=""memory""",,,accepted,memory,
+IWA-40,A,agent.checkpoint_backend,"agent.checkpoint_backend=""sqlite""",IWAN_AGENT_CHECKPOINT_BACKEND,memory,accepted,memory,
+IWA-40,A,agent.checkpoint_backend,"agent.checkpoint_backend=""sqlite""",,,accepted,sqlite,
+IWA-40,A,agent.checkpoint_backend,"agent.checkpoint_backend=""sqlite""",IWAN_AGENT_CHECKPOINT_BACKEND,sqlite,accepted,sqlite,
+IWA-38,B,agent.max_steps,agent.max_steps=false,,,rejected,,Config error: agent.max_steps must be a positive integer
+IWA-38,B,llm.context_window,llm.context_window=false,,,rejected,,Config error: llm.context_window must be a positive integer
+IWA-38,B,compaction.tool_result_limit,compaction.tool_result_limit=false,,,rejected,,Config error: compaction.tool_result_limit must be a positive integer
+IWA-38,B,compaction.tool_result_keep,compaction.tool_result_keep=false,,,rejected,,Config error: compaction.tool_result_keep must be a positive integer
+IWA-38,B,sandbox.max_file_size,sandbox.max_file_size=false,,,rejected,,Config error: sandbox.max_file_size must be a positive integer
+IWA-38,B,sandbox.max_total_size,sandbox.max_total_size=false,,,rejected,,Config error: sandbox.max_total_size must be a positive integer
+IWA-38,B,rag.max_chunk_size,rag.max_chunk_size=false,,,rejected,,Config error: rag.max_chunk_size must be a positive integer
+IWA-38,B,rag.chunk_overlap,rag.chunk_overlap=false,,,rejected,,Config error: rag.chunk_overlap must be a non-negative integer
+IWA-38,B,rag.top_k,rag.top_k=false,,,rejected,,Config error: rag.top_k must be a positive integer
+IWA-38,B,tools.editor_max_bytes,tools.editor_max_bytes=false,,,rejected,,Config error: tools.editor_max_bytes must be int
+IWA-38,B,rag.chunk_overlap,rag.chunk_overlap=0,,,accepted,0,
+IWA-38,B,sandbox.shadow_enabled,sandbox.shadow_enabled=true,,,accepted,True,
+IWA-38,B,mcp.servers[0].port,"[[mcp.servers]]
+name='fixture'
+transport='tcp'
+port=true",,,rejected,,Config error: mcp.servers[0].port must be an integer
+IWA-39,B,permission.timeout_s,permission.timeout_s=nan,,,rejected,,Config error: permission.timeout_s must be a non-negative number
+IWA-39,B,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,nan,rejected,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: 'nan'"
+IWA-39,B,permission.timeout_s,permission.timeout_s=inf,,,rejected,,Config error: permission.timeout_s must be a non-negative number
+IWA-39,B,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,inf,rejected,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: 'inf'"
+IWA-39,B,permission.timeout_s,permission.timeout_s=-inf,,,rejected,,Config error: permission.timeout_s must be a non-negative number
+IWA-39,B,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,-inf,rejected,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: '-inf'"
+IWA-39,B,permission.timeout_s,permission.timeout_s=-1,,,rejected,,Config error: permission.timeout_s must be a non-negative number
+IWA-39,B,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,-1,rejected,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be >= 0, got: '-1'"
+IWA-39,B,permission.timeout_s,permission.timeout_s=0,,,accepted,0.0,
+IWA-39,B,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,0,accepted,0.0,
+IWA-39,B,permission.timeout_s,permission.timeout_s=0.25,,,accepted,0.25,
+IWA-39,B,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,0.25,accepted,0.25,
+IWA-39,B,permission.timeout_s,permission.timeout_s=true,,,rejected,,Config error: permission.timeout_s must be a non-negative number
+IWA-39,B,permission.timeout_s,permission.timeout_s=5,IWAN_PERMISSION_TIMEOUT_S,true,rejected,,"Config error: IWAN_PERMISSION_TIMEOUT_S must be a number, got: 'true'"
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=nan,,,rejected,,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,nan,rejected,,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: 'nan'"
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=inf,,,rejected,,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,inf,rejected,,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: 'inf'"
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=-inf,,,rejected,,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,-inf,rejected,,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: '-inf'"
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=-1,,,rejected,,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,-1,rejected,,"Config error: IWAN_TRUST_TIMEOUT_S must be >= 0, got: '-1'"
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=0,,,accepted,0.0,
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,0,accepted,0.0,
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=0.25,,,accepted,0.25,
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,0.25,accepted,0.25,
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=true,,,rejected,,Config error: permission.trust_timeout_s must be a non-negative number
+IWA-39,B,permission.trust_timeout_s,permission.trust_timeout_s=5,IWAN_TRUST_TIMEOUT_S,true,rejected,,"Config error: IWAN_TRUST_TIMEOUT_S must be a number, got: 'true'"
+IWA-39,B,llm.timeout_s,llm.timeout_s=inf,,,rejected,,Config error: llm.timeout_s must be a positive number
+IWA-39,B,llm.embedding_timeout_s,llm.embedding_timeout_s=inf,,,rejected,,Config error: llm.embedding_timeout_s must be a positive number
+IWA-39,B,tools.invocation_timeout_s,tools.invocation_timeout_s=inf,,,rejected,,Config error: tools.invocation_timeout_s must be positive
+IWA-39,B,tools.invocation_retry_base_s,tools.invocation_retry_base_s=inf,,,rejected,,Config error: tools.invocation_retry_base_s must be positive
+IWA-39,B,mcp.servers[0].timeout_sec,"[[mcp.servers]]
+name='fixture'
+timeout_sec=nan",,,rejected,,Config error: mcp.servers[0].timeout_sec must be a positive number
+IWA-40,B,agent.checkpoint_backend,"agent.checkpoint_backend=""unknown""",,,rejected,,"Config error: agent.checkpoint_backend must be 'none', 'memory', or 'sqlite'"
+IWA-40,B,agent.checkpoint_backend,"agent.checkpoint_backend=""sqlite""",IWAN_AGENT_CHECKPOINT_BACKEND,unknown,rejected,,"Config error: IWAN_AGENT_CHECKPOINT_BACKEND must be 'none', 'memory', or 'sqlite'"
+IWA-40,B,agent.checkpoint_backend,"agent.checkpoint_backend=""none""",,,accepted,none,
+IWA-40,B,agent.checkpoint_backend,"agent.checkpoint_backend=""sqlite""",IWAN_AGENT_CHECKPOINT_BACKEND,none,accepted,none,
+IWA-40,B,agent.checkpoint_backend,"agent.checkpoint_backend=""memory""",,,accepted,memory,
+IWA-40,B,agent.checkpoint_backend,"agent.checkpoint_backend=""sqlite""",IWAN_AGENT_CHECKPOINT_BACKEND,memory,accepted,memory,
+IWA-40,B,agent.checkpoint_backend,"agent.checkpoint_backend=""sqlite""",,,accepted,sqlite,
+IWA-40,B,agent.checkpoint_backend,"agent.checkpoint_backend=""sqlite""",IWAN_AGENT_CHECKPOINT_BACKEND,sqlite,accepted,sqlite,
