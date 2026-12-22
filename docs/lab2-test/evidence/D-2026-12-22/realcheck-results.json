@@ -1,0 +1,45 @@
+[
+  {
+    "cmd": "iwan core start",
+    "rc": 0,
+    "elapsed_s": 7.25,
+    "stdout": "started  pid=14700  (127.0.0.1:53198)\n  cwd: D:\\IwanClaude-test",
+    "stderr": ""
+  },
+  {
+    "cmd": "iwan core status",
+    "rc": 0,
+    "elapsed_s": 1.407,
+    "stdout": "running  (127.0.0.1:53198)  pid=14700",
+    "stderr": ""
+  },
+  {
+    "cmd": "iwan ping",
+    "rc": 0,
+    "elapsed_s": 1.359,
+    "stdout": "pong server=0.0.1 uptime=5514ms latency=0ms",
+    "stderr": ""
+  },
+  {
+    "cmd": "iwan core stop",
+    "rc": 0,
+    "elapsed_s": 1.437,
+    "stdout": "stopped  pid=14700",
+    "stderr": ""
+  },
+  {
+    "cmd": "iwan core status",
+    "rc": 0,
+    "elapsed_s": 4.36,
+    "stdout": "not running",
+    "stderr": ""
+  },
+  {
+    "cmd": "iwan ping",
+    "rc": 1,
+    "elapsed_s": 11.25,
+    "stdout": "",
+    "stderr": "error: no response from daemon within 10s (TCP connected: 127.0.0.1:52064)",
+    "listener_received_bytes": 92
+  }
+]

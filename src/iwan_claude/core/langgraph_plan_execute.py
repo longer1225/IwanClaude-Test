@@ -229,7 +229,7 @@ class LangGraphPlanExecuteLoop:
     # 节点：规划
     # ==================================================================
 
-    async def _plan_node(self, state: PlanExecuteState, config: Any | None = None) -> dict[str, Any]:
+    async def _plan_node(self, state: PlanExecuteState) -> dict[str, Any]:
         """
         规划节点：LLM 生成完整执行计划
 
@@ -343,7 +343,7 @@ class LangGraphPlanExecuteLoop:
     # 节点：执行
     # ==================================================================
 
-    async def _execute_node(self, state: PlanExecuteState, config: Any | None = None) -> dict[str, Any]:
+    async def _execute_node(self, state: PlanExecuteState) -> dict[str, Any]:
         """
         执行节点：执行当前步骤
 
@@ -449,7 +449,7 @@ class LangGraphPlanExecuteLoop:
     # 节点：反思
     # ==================================================================
 
-    async def _reflect_node(self, state: PlanExecuteState, config: Any | None = None) -> dict[str, Any]:
+    async def _reflect_node(self, state: PlanExecuteState) -> dict[str, Any]:
         """
         反思节点：评估执行结果，决定是否需要重新规划
 
@@ -563,7 +563,7 @@ class LangGraphPlanExecuteLoop:
     # 节点：结束
     # ==================================================================
 
-    async def _end_node(self, state: PlanExecuteState, config: Any | None = None) -> dict[str, Any]:
+    async def _end_node(self, state: PlanExecuteState) -> dict[str, Any]:
         """
         结束节点：整理最终结果
 
