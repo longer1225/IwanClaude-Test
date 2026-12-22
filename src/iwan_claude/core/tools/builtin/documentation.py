@@ -18,12 +18,15 @@
 """
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from iwan_claude.core.sandbox import check_write_quota
 from iwan_claude.core.tools.base import BaseTool, ToolResult
+
+log = logging.getLogger(__name__)
 
 # 最大输出字节数：64 KB，防止返回过多内容
 _MAX_OUTPUT_BYTES = 64 * 1024
@@ -165,6 +168,8 @@ class GenerateDocsTool(BaseTool):
 
         # 递归查找所有 Python 文件并排序
         py_files = sorted(source_path.rglob("*.py"))
+        # IWA-44：读失败的文件要明示（不能静默漏掉还报生成成功）
+        skipped: list[tuple[str, str]] = []
         for py_file in py_files:
             # 计算相对路径和模块名
             rel_path = py_file.relative_to(source_path)
@@ -173,8 +178,10 @@ class GenerateDocsTool(BaseTool):
 
             try:
                 content = py_file.read_text(encoding="utf-8")
-            except Exception:
-                # 跳过无法读取的文件
+            except Exception as exc:
+                # 记录跳过原因并写 warning；最终在文档开头明示
+                skipped.append((str(rel_path), f"{type(exc).__name__}: {exc}"))
+                log.warning("generate_docs: skipped unreadable file %s (%s)", py_file, exc)
                 continue
 
             # 添加模块章节
@@ -207,6 +214,12 @@ class GenerateDocsTool(BaseTool):
             # 添加分隔线
             lines.append("---")
             lines.append("")
+
+        if skipped:
+            # 插在标题之后：返回内容只预览前 2000 字符，放末尾会被截掉
+            note = [f"> **Skipped {len(skipped)} unreadable file(s)**: " + "; ".join(
+                f"`{rel}` ({reason})" for rel, reason in skipped), ""]
+            lines[2:2] = note
 
         return "\n".join(lines)
 

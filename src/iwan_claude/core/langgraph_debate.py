@@ -238,7 +238,7 @@ class LangGraphDebateLoop:
     # 节点：worker（回答问题，可调用工具）
     # ==================================================================
 
-    async def _worker_node(self, state: DebateState, config: Any | None = None) -> dict[str, Any]:
+    async def _worker_node(self, state: DebateState) -> dict[str, Any]:
         """
         worker 节点：回答用户问题
 
@@ -321,7 +321,7 @@ class LangGraphDebateLoop:
     # 节点：critic（独立评判，不调用工具）
     # ==================================================================
 
-    async def _critic_node(self, state: DebateState, config: Any | None = None) -> dict[str, Any]:
+    async def _critic_node(self, state: DebateState) -> dict[str, Any]:
         """
         critic 节点：独立评判 worker 的回答
 
@@ -452,7 +452,7 @@ class LangGraphDebateLoop:
     # 节点：结束
     # ==================================================================
 
-    async def _end_node(self, state: DebateState, config: Any | None = None) -> dict[str, Any]:
+    async def _end_node(self, state: DebateState) -> dict[str, Any]:
         """
         结束节点：整理最终结果
 

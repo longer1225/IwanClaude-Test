@@ -277,16 +277,20 @@ powerful.context_window = 200000                          # 覆盖成 deepseek-c
 | IWA-38 | TOML 的 10 个整数字段接受布尔 `true` | 一般 | A T5 白盒补测 | PR #29 | Done（A 12-21 验收） |
 | IWA-39 | 审批/信任超时配置接受 `NaN` | 一般 | A T5 白盒补测 | PR #29 | Done（A 12-21 验收） |
 | IWA-40 | 未知检查点后端：TOML 拒绝但环境变量可覆盖 | 一般 | A T5 白盒补测 | PR #29 | Done（A 12-21 验收） |
-| IWA-44 | B112：`security_scan` / `generate_docs` 静默跳过读失败文件（计数误导、无提示） | 一般 | D T6 复核（IWA-41） | —（待定级排期） | **Todo** |
+| IWA-44 | B112：`security_scan` / `generate_docs` 静默跳过读失败文件（计数误导、无提示） | 一般 | D T6 复核（IWA-41） | PR #33 | **Todo（待复测）** |
+| IWA-45 | `core start` 返回成功后立即 `status` 显示 not running | 一般 | A T7 全量回归 | PR #33 | **Todo（待复测）** |
+| IWA-46 | langgraph 运行中转向命令已入队但下一次模型请求未携带 | 一般 | A T7 全量回归 | PR #33 | **Todo（待复测）** |
+| IWA-47 | `ping` 把已连接后的响应超时误报为后台未启动 | 一般 | A T7 全量回归 | PR #33 | **Todo（待复测）** |
+| IWA-48 | langgraph 任务显示完成但桌面对话不显示回复正文 | 一般 | A T7 全量回归 | PR #33 | **Todo（待复测）** |
 
-### 9.1　当前仍开放的缺陷（截至 2026-12-21）
+### 9.1　当前仍开放的缺陷（截至 2026-12-22）
 
-- **IWA-38 / IWA-39 / IWA-40**（A 的 T5 第二轮白盒配置解析补测，12-20 建单，受测 `efa833b`）：
-  已由 D 在 PR #29（`2fd2a71`）修复并打 `待复测`、指派验证人 A。
-  根因与修复要点见 `evidence/D-2026-12-20/IWA-38至40_修复记录.md`：
-  - IWA-38：10 个 TOML 整数字段补 `isinstance(val, bool)` 排除；
-  - IWA-39：`permission.timeout_s` / `trust_timeout_s`（TOML + 环境变量）改用 `math.isfinite` 拒绝 NaN；
-  - IWA-40：`IWAN_AGENT_CHECKPOINT_BACKEND` 走与 TOML 相同的 `none/memory/sqlite` 校验。
+- **IWA-44—48**（5 条，均于 2026-12-22 修复，待 A 在 T8 独立复测；详见 `evidence/D-2026-12-22/IWA-44至48_修复记录.md`）：
+  - **IWA-44**（B112 静默跳过；D 在 T6/IWA-41 复核发现）：两工具改为成功读取计数 + `Skipped N` 提示 + warning 日志；
+  - **IWA-45**（`core start` 后立即 `status` 报 not running）：`start` 等协议就绪（默认 ≤20s）再报成功；`status` 增 `starting` 态；重复 `start` 不重复 spawn；
+  - **IWA-46/48**（langgraph 转向丢失、GUI 回复不显示）：根因同为节点 `config` 注解不符合 LangGraph 注入约定 → `run_id=""`；已改 `RunnableConfig` 并补测试；
+  - **IWA-47**（`ping` 超时误报未运行）：区分拒连 / 协议异常 / 响应超时三种提示。
+- 修复提交 PR #33；自动化 unit 1364 / integration 85 全绿。
 
 ### 9.2　已关闭的两条 P0 的二轮修复留痕（IWA-21 / IWA-22，2026-12-20 A 复测通过）
 

@@ -262,7 +262,7 @@ class LangGraphPipelineLoop:
     # 节点：planner（制定计划，不调用工具）
     # ==================================================================
 
-    async def _planner_node(self, state: PipelineState, config: Any | None = None) -> dict[str, Any]:
+    async def _planner_node(self, state: PipelineState) -> dict[str, Any]:
         """
         planner 节点：分析任务，制定执行计划
 
@@ -343,7 +343,7 @@ class LangGraphPipelineLoop:
     # 节点：executor（执行计划，可调用工具）
     # ==================================================================
 
-    async def _executor_node(self, state: PipelineState, config: Any | None = None) -> dict[str, Any]:
+    async def _executor_node(self, state: PipelineState) -> dict[str, Any]:
         """
         executor 节点：按计划调用工具执行
 
@@ -430,7 +430,7 @@ class LangGraphPipelineLoop:
     # 节点：reviewer（独立审查，不调用工具）
     # ==================================================================
 
-    async def _reviewer_node(self, state: PipelineState, config: Any | None = None) -> dict[str, Any]:
+    async def _reviewer_node(self, state: PipelineState) -> dict[str, Any]:
         """
         reviewer 节点：独立审查 executor 的执行结果
 
@@ -561,7 +561,7 @@ class LangGraphPipelineLoop:
     # 节点：结束
     # ==================================================================
 
-    async def _end_node(self, state: PipelineState, config: Any | None = None) -> dict[str, Any]:
+    async def _end_node(self, state: PipelineState) -> dict[str, Any]:
         """
         结束节点：整理最终结果
 
