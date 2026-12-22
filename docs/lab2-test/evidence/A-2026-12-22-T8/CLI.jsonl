@@ -1,0 +1,52 @@
+{"group": "A", "when": "2026-12-22T13:09:59.646399+08:00", "tc": "03-02", "port": "7438", "cmd": ["ping"], "rc": 1, "seconds": 9.391, "text": "error: core not running (connection refused) (127.0.0.1:7438)", "pid": null}
+{"group": "A", "when": "2026-12-22T13:10:01.147558+08:00", "tc": "03-01", "accepted": true, "request_bytes": 94}
+{"group": "A", "when": "2026-12-22T13:10:01.227220+08:00", "tc": "03-01", "port": "7438", "cmd": ["core", "start"], "rc": 2, "seconds": 1.578, "text": "error: port 7438 is occupied by another program (not iwan-core).\n       free that port, or start on a different one: IWAN_PORT=<free-port> iwan core start", "pid": null}
+{"group": "A", "when": "2026-12-22T13:10:02.684727+08:00", "tc": "03-01", "accepted": true, "request_bytes": 92}
+{"group": "A", "when": "2026-12-22T13:10:02.768426+08:00", "tc": "03-01", "port": "7438", "cmd": ["ping"], "rc": 1, "seconds": 1.547, "text": "error: protocol error — port 7438 is occupied by another program (not iwan-core).\n       free that port, or point IWAN_PORT at the daemon's port", "pid": null}
+{"group": "A", "when": "2026-12-22T13:10:04.788783+08:00", "tc": "03-02", "accepted": true, "request_bytes": 92}
+{"group": "A", "when": "2026-12-22T13:10:14.869630+08:00", "tc": "03-02", "port": "7438", "cmd": ["ping"], "rc": 1, "seconds": 11.5, "text": "error: no response from daemon within 10s (TCP connected: 127.0.0.1:7438)", "pid": null}
+{"group": "A", "when": "2026-12-22T13:10:23.410950+08:00", "tc": "01-01", "port": "7438", "cmd": ["core", "start"], "rc": 0, "seconds": 7.937, "text": "started  pid=46484  (127.0.0.1:7438)", "pid": 46484}
+{"group": "A", "when": "2026-12-22T13:10:25.098544+08:00", "tc": "01-01", "port": "7438", "cmd": ["core", "status"], "rc": 0, "seconds": 1.688, "text": "running  (127.0.0.1:7438)  pid=46484", "pid": 46484}
+{"group": "A", "when": "2026-12-22T13:10:26.572683+08:00", "tc": "03-02", "port": "7438", "cmd": ["ping"], "rc": 0, "seconds": 1.469, "text": "pong server=0.0.1 uptime=6139ms latency=0ms", "pid": 46484}
+{"group": "A", "when": "2026-12-22T13:10:28.193561+08:00", "tc": "01-01", "port": "7438", "cmd": ["core", "status"], "rc": 0, "seconds": 1.625, "text": "running  (127.0.0.1:7438)  pid=46484", "pid": 46484}
+{"group": "A", "when": "2026-12-22T13:10:36.111293+08:00", "tc": "01-01", "port": "7439", "cmd": ["core", "start"], "rc": 0, "seconds": 7.906, "text": "started  pid=42956  (127.0.0.1:7439)", "pid": 42956}
+{"group": "A", "when": "2026-12-22T13:10:37.781265+08:00", "tc": "01-01", "port": "7439", "cmd": ["core", "status"], "rc": 0, "seconds": 1.671, "text": "running  (127.0.0.1:7439)  pid=42956", "pid": 42956}
+{"group": "A", "when": "2026-12-22T13:10:39.279690+08:00", "tc": "03-02", "port": "7439", "cmd": ["ping"], "rc": 0, "seconds": 1.5, "text": "pong server=0.0.1 uptime=6125ms latency=0ms", "pid": 42956}
+{"group": "A", "when": "2026-12-22T13:10:40.946136+08:00", "tc": "01-01", "port": "7439", "cmd": ["core", "status"], "rc": 0, "seconds": 1.657, "text": "running  (127.0.0.1:7439)  pid=42956", "pid": 42956}
+{"group": "A", "when": "2026-12-22T13:10:42.850440+08:00", "tc": "01-02", "port": "7438", "cmd": ["core", "start"], "rc": 0, "seconds": 1.906, "text": "already running  (127.0.0.1:7438)", "pid": 46484}
+{"group": "A", "when": "2026-12-22T13:10:44.858441+08:00", "tc": "01-02", "port": "7438", "cmd": ["core", "status"], "rc": 0, "seconds": 2.016, "text": "running  (127.0.0.1:7438)  pid=46484", "pid": 46484}
+{"group": "A", "when": "2026-12-22T13:10:47.051300+08:00", "tc": "01-03", "port": "7439", "cmd": ["core", "stop"], "rc": 0, "seconds": 2.187, "text": "stopped  pid=42956", "pid": null}
+{"group": "A", "when": "2026-12-22T13:10:51.041800+08:00", "tc": "01-03", "port": "7439", "cmd": ["core", "status"], "rc": 0, "seconds": 3.984, "text": "not running", "pid": null}
+{"group": "A", "when": "2026-12-22T13:10:52.959573+08:00", "tc": "01-02", "port": "7439", "cmd": ["core", "stop"], "rc": 0, "seconds": 1.922, "text": "not running", "pid": null}
+{"group": "A", "when": "2026-12-22T13:10:54.835538+08:00", "tc": "01-03", "port": "7438", "cmd": ["core", "status"], "rc": 0, "seconds": 1.875, "text": "running  (127.0.0.1:7438)  pid=46484", "pid": 46484}
+{"group": "A", "when": "2026-12-22T13:10:56.607386+08:00", "tc": "01-03", "port": "7438", "cmd": ["ping"], "rc": 0, "seconds": 1.782, "text": "pong server=0.0.1 uptime=36139ms latency=0ms", "pid": 46484}
+{"group": "A", "when": "2026-12-22T13:10:58.812818+08:00", "tc": "01-01", "port": "7438", "cmd": ["core", "stop"], "rc": 0, "seconds": 2.203, "text": "stopped  pid=46484", "pid": null}
+{"group": "A", "when": "2026-12-22T13:11:02.672822+08:00", "tc": "01-01", "port": "7438", "cmd": ["core", "status"], "rc": 0, "seconds": 3.859, "text": "not running", "pid": null}
+{"group": "A", "when": "2026-12-22T13:11:02.674120+08:00", "tc": "cleanup", "port": "7438", "released": true}
+{"group": "A", "when": "2026-12-22T13:11:02.674120+08:00", "tc": "cleanup", "port": "7439", "released": true}
+{"group": "B", "when": "2026-12-22T13:11:06.593867+08:00", "tc": "03-02", "port": "7438", "cmd": ["ping"], "rc": 1, "seconds": 3.766, "text": "error: core not running (connection refused) (127.0.0.1:7438)", "pid": null}
+{"group": "B", "when": "2026-12-22T13:11:08.263896+08:00", "tc": "03-01", "accepted": true, "request_bytes": 94}
+{"group": "B", "when": "2026-12-22T13:11:08.336326+08:00", "tc": "03-01", "port": "7438", "cmd": ["core", "start"], "rc": 2, "seconds": 1.734, "text": "error: port 7438 is occupied by another program (not iwan-core).\n       free that port, or start on a different one: IWAN_PORT=<free-port> iwan core start", "pid": null}
+{"group": "B", "when": "2026-12-22T13:11:10.040694+08:00", "tc": "03-01", "accepted": true, "request_bytes": 92}
+{"group": "B", "when": "2026-12-22T13:11:10.119287+08:00", "tc": "03-01", "port": "7438", "cmd": ["ping"], "rc": 1, "seconds": 1.782, "text": "error: protocol error — port 7438 is occupied by another program (not iwan-core).\n       free that port, or point IWAN_PORT at the daemon's port", "pid": null}
+{"group": "B", "when": "2026-12-22T13:11:12.496302+08:00", "tc": "03-02", "accepted": true, "request_bytes": 92}
+{"group": "B", "when": "2026-12-22T13:11:22.573113+08:00", "tc": "03-02", "port": "7438", "cmd": ["ping"], "rc": 1, "seconds": 11.844, "text": "error: no response from daemon within 10s (TCP connected: 127.0.0.1:7438)", "pid": null}
+{"group": "B", "when": "2026-12-22T13:11:31.352254+08:00", "tc": "01-01", "port": "7438", "cmd": ["core", "start"], "rc": 0, "seconds": 8.172, "text": "started  pid=46092  (127.0.0.1:7438)", "pid": 46092}
+{"group": "B", "when": "2026-12-22T13:11:33.442412+08:00", "tc": "01-01", "port": "7438", "cmd": ["core", "status"], "rc": 0, "seconds": 2.094, "text": "running  (127.0.0.1:7438)  pid=46092", "pid": 46092}
+{"group": "B", "when": "2026-12-22T13:11:35.325547+08:00", "tc": "03-02", "port": "7438", "cmd": ["ping"], "rc": 0, "seconds": 1.875, "text": "pong server=0.0.1 uptime=6640ms latency=0ms", "pid": 46092}
+{"group": "B", "when": "2026-12-22T13:11:37.348942+08:00", "tc": "01-01", "port": "7438", "cmd": ["core", "status"], "rc": 0, "seconds": 2.016, "text": "running  (127.0.0.1:7438)  pid=46092", "pid": 46092}
+{"group": "B", "when": "2026-12-22T13:11:45.712813+08:00", "tc": "01-01", "port": "7439", "cmd": ["core", "start"], "rc": 0, "seconds": 8.359, "text": "started  pid=44016  (127.0.0.1:7439)", "pid": 44016}
+{"group": "B", "when": "2026-12-22T13:11:47.522801+08:00", "tc": "01-01", "port": "7439", "cmd": ["core", "status"], "rc": 0, "seconds": 1.813, "text": "running  (127.0.0.1:7439)  pid=44016", "pid": 44016}
+{"group": "B", "when": "2026-12-22T13:11:49.249792+08:00", "tc": "03-02", "port": "7439", "cmd": ["ping"], "rc": 0, "seconds": 1.734, "text": "pong server=0.0.1 uptime=6063ms latency=0ms", "pid": 44016}
+{"group": "B", "when": "2026-12-22T13:11:51.209045+08:00", "tc": "01-01", "port": "7439", "cmd": ["core", "status"], "rc": 0, "seconds": 1.953, "text": "running  (127.0.0.1:7439)  pid=44016", "pid": 44016}
+{"group": "B", "when": "2026-12-22T13:11:52.848548+08:00", "tc": "01-02", "port": "7438", "cmd": ["core", "start"], "rc": 0, "seconds": 1.641, "text": "already running  (127.0.0.1:7438)", "pid": 46092}
+{"group": "B", "when": "2026-12-22T13:11:54.915656+08:00", "tc": "01-02", "port": "7438", "cmd": ["core", "status"], "rc": 0, "seconds": 2.062, "text": "running  (127.0.0.1:7438)  pid=46092", "pid": 46092}
+{"group": "B", "when": "2026-12-22T13:11:57.102895+08:00", "tc": "01-03", "port": "7439", "cmd": ["core", "stop"], "rc": 0, "seconds": 2.188, "text": "stopped  pid=44016", "pid": null}
+{"group": "B", "when": "2026-12-22T13:12:00.972980+08:00", "tc": "01-03", "port": "7439", "cmd": ["core", "status"], "rc": 0, "seconds": 3.875, "text": "not running", "pid": null}
+{"group": "B", "when": "2026-12-22T13:12:02.698101+08:00", "tc": "01-02", "port": "7439", "cmd": ["core", "stop"], "rc": 0, "seconds": 1.719, "text": "not running", "pid": null}
+{"group": "B", "when": "2026-12-22T13:12:04.548205+08:00", "tc": "01-03", "port": "7438", "cmd": ["core", "status"], "rc": 0, "seconds": 1.859, "text": "running  (127.0.0.1:7438)  pid=46092", "pid": 46092}
+{"group": "B", "when": "2026-12-22T13:12:06.175671+08:00", "tc": "01-03", "port": "7438", "cmd": ["ping"], "rc": 0, "seconds": 1.625, "text": "pong server=0.0.1 uptime=37515ms latency=0ms", "pid": 46092}
+{"group": "B", "when": "2026-12-22T13:12:08.123197+08:00", "tc": "01-01", "port": "7438", "cmd": ["core", "stop"], "rc": 0, "seconds": 1.953, "text": "stopped  pid=46092", "pid": null}
+{"group": "B", "when": "2026-12-22T13:12:11.747256+08:00", "tc": "01-01", "port": "7438", "cmd": ["core", "status"], "rc": 0, "seconds": 3.625, "text": "not running", "pid": null}
+{"group": "B", "when": "2026-12-22T13:12:11.751320+08:00", "tc": "cleanup", "port": "7438", "released": true}
+{"group": "B", "when": "2026-12-22T13:12:11.751320+08:00", "tc": "cleanup", "port": "7439", "released": true}

@@ -1,0 +1,38 @@
+﻿核对日期,编号,来源,台账严重度,Linear优先级,状态,待复测标签,完成时间UTC,修复依据,工单链接
+2026-12-22,IWA-5,预置对照,一般,Medium,Done,无,2026-12-13T16:54:28.017Z,deca731,https://linear.app/iwanclaude-test/issue/IWA-5
+2026-12-22,IWA-6,预置对照,严重,High,Done,无,2026-12-13T16:54:30.222Z,e713b1d,https://linear.app/iwanclaude-test/issue/IWA-6
+2026-12-22,IWA-7,预置对照,一般,Medium,Done,无,2026-12-13T16:54:32.705Z,f5c98d3,https://linear.app/iwanclaude-test/issue/IWA-7
+2026-12-22,IWA-8,预置对照,严重,High,Done,无,2026-12-13T16:54:34.979Z,deca731,https://linear.app/iwanclaude-test/issue/IWA-8
+2026-12-22,IWA-9,预置对照,轻微,Low,Done,无,2026-12-13T16:54:37.132Z,cec2966,https://linear.app/iwanclaude-test/issue/IWA-9
+2026-12-22,IWA-14,执行期,一般,Medium,Done,无,2026-12-13T16:53:22.586Z,d92bf50,https://linear.app/iwanclaude-test/issue/IWA-14
+2026-12-22,IWA-15,执行期,一般,Medium,Done,无,2026-12-13T16:53:25.191Z,d92bf50,https://linear.app/iwanclaude-test/issue/IWA-15
+2026-12-22,IWA-16,执行期,一般,Medium,Done,无,2026-12-13T16:53:27.704Z,ad386da,https://linear.app/iwanclaude-test/issue/IWA-16
+2026-12-22,IWA-17,执行期,一般,Low,Done,无,2026-12-13T16:53:29.915Z,ad386da,https://linear.app/iwanclaude-test/issue/IWA-17
+2026-12-22,IWA-18,执行期,一般,Medium,Done,无,2026-12-13T16:53:32.416Z,d92bf50,https://linear.app/iwanclaude-test/issue/IWA-18
+2026-12-22,IWA-19,执行期,轻微,Low,Done,无,2026-12-13T16:53:34.564Z,ad386da,https://linear.app/iwanclaude-test/issue/IWA-19
+2026-12-22,IWA-20,执行期,一般,Medium,Done,无,2026-12-13T16:53:36.890Z,2f58a9c,https://linear.app/iwanclaude-test/issue/IWA-20
+2026-12-22,IWA-21,执行期,严重,High,Done,无,2026-12-20T08:35:48.684Z,1818bdf / 38dadda,https://linear.app/iwanclaude-test/issue/IWA-21
+2026-12-22,IWA-22,执行期,严重,High,Done,无,2026-12-20T08:35:52.507Z,a12cec6 / 38dadda,https://linear.app/iwanclaude-test/issue/IWA-22
+2026-12-22,IWA-23,执行期,一般,Medium,Done,无,2026-12-16T13:55:37.897Z,a8a4a88,https://linear.app/iwanclaude-test/issue/IWA-23
+2026-12-22,IWA-24,执行期,轻微,Low,Done,无,2026-12-16T13:55:28.918Z,a01a786,https://linear.app/iwanclaude-test/issue/IWA-24
+2026-12-22,IWA-25,执行期,轻微,Low,Done,无,2026-12-13T16:52:34.456Z,PR #11,https://linear.app/iwanclaude-test/issue/IWA-25
+2026-12-22,IWA-26,执行期,轻微,Low,Done,无,2026-12-13T16:52:37.170Z,PR #11,https://linear.app/iwanclaude-test/issue/IWA-26
+2026-12-22,IWA-27,执行期,轻微,Low,Done,无,2026-12-13T16:52:39.976Z,PR #11,https://linear.app/iwanclaude-test/issue/IWA-27
+2026-12-22,IWA-28,执行期,轻微,Low,Done,无,2026-12-13T16:52:43.048Z,PR #11,https://linear.app/iwanclaude-test/issue/IWA-28
+2026-12-22,IWA-29,执行期,轻微,Low,Done,无,2026-12-13T16:52:46.027Z,PR #11,https://linear.app/iwanclaude-test/issue/IWA-29
+2026-12-22,IWA-30,执行期,轻微,Low,Done,无,2026-12-13T16:52:49.223Z,PR #11,https://linear.app/iwanclaude-test/issue/IWA-30
+2026-12-22,IWA-31,执行期,一般,Medium,Done,无,2026-12-13T16:54:16.990Z,PR #13 / f03eb56,https://linear.app/iwanclaude-test/issue/IWA-31
+2026-12-22,IWA-32,执行期,一般,Medium,Done,无,2026-12-13T16:54:19.246Z,PR #13 / f03eb56,https://linear.app/iwanclaude-test/issue/IWA-32
+2026-12-22,IWA-33,执行期,轻微,Low,Done,无,2026-12-13T16:52:51.719Z,PR #13 / f03eb56,https://linear.app/iwanclaude-test/issue/IWA-33
+2026-12-22,IWA-34,执行期,严重,High,Done,无,2026-12-13T16:54:21.348Z,PR #14 / 34337d5,https://linear.app/iwanclaude-test/issue/IWA-34
+2026-12-22,IWA-35,执行期,轻微,Low,Done,无,2026-12-13T16:54:23.536Z,PR #16 / 7755262,https://linear.app/iwanclaude-test/issue/IWA-35
+2026-12-22,IWA-36,执行期,一般,High,Done,无,2026-12-13T16:54:25.866Z,PR #17 / 3070f82,https://linear.app/iwanclaude-test/issue/IWA-36
+2026-12-22,IWA-37,执行期,一般,Medium,Done,无,2026-12-20T08:35:42.450Z,PR #27 / 98fd49f,https://linear.app/iwanclaude-test/issue/IWA-37
+2026-12-22,IWA-38,执行期,一般,Medium,Done,无,2026-12-21T07:21:13.850Z,PR #29 / 2fd2a71,https://linear.app/iwanclaude-test/issue/IWA-38
+2026-12-22,IWA-39,执行期,一般,High,Done,无,2026-12-21T07:21:19.196Z,PR #29 / 2fd2a71,https://linear.app/iwanclaude-test/issue/IWA-39
+2026-12-22,IWA-40,执行期,一般,Medium,Done,无,2026-12-21T07:21:23.242Z,PR #29 / 2fd2a71,https://linear.app/iwanclaude-test/issue/IWA-40
+2026-12-22,IWA-44,专项复核,一般,Medium,Done,无,2026-12-22T05:19:53.103Z,PR #33 / cd786bc,https://linear.app/iwanclaude-test/issue/IWA-44
+2026-12-22,IWA-45,T7 功能回归,一般,Medium,Done,无,2026-12-22T05:20:05.449Z,PR #33 / cd786bc,https://linear.app/iwanclaude-test/issue/IWA-45
+2026-12-22,IWA-46,T7 功能回归,一般,High,Done,无,2026-12-22T05:20:08.564Z,PR #33 / cd786bc,https://linear.app/iwanclaude-test/issue/IWA-46
+2026-12-22,IWA-47,T7 功能回归,一般,Medium,Done,无,2026-12-22T05:20:11.693Z,PR #33 / cd786bc,https://linear.app/iwanclaude-test/issue/IWA-47
+2026-12-22,IWA-48,T7 功能回归,一般,High,Done,无,2026-12-22T05:20:15.342Z,PR #33 / cd786bc,https://linear.app/iwanclaude-test/issue/IWA-48
