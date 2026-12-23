@@ -1,0 +1,29 @@
+{
+  "tested": "2f56da9ce069da1c77147a0153a20cb549f5fc2a",
+  "synced_main": "99b5e8517ac6d0505b4a2c0f6c3806d3a6b7eda5",
+  "checked_at": "2026-12-22T18:20:26.088264+08:00",
+  "diff_excluding_docs_lab2_test": [],
+  "changed_count": 46,
+  "tree_or_blob": {
+    "2f56da9ce069da1c77147a0153a20cb549f5fc2a": {
+      "src": "f05a6bda3f41231fbb1be5062c9ffadc454f1585",
+      "tests": "ffdd734dacd0a791b0d6f12d6417d243f214bbe1",
+      "gui": "83d289b78df6731808b28c97926c7b94af24c91a",
+      "pyproject.toml": "1351b59be9d49caae1a99c10c7de8831ac1b5331",
+      "uv.lock": "213bd9d049c531b5d19ee067e10ee9bf46fa1613",
+      "docs/lab2-test/02_测试方案_team2.md": "64cb3c3a4bfb1562ea28a987d375cba74fc72bbd",
+      "docs/lab2-test/requirements-baseline.md": "38b3db6430bfd2714a36a7db97708f4c486e1190"
+    },
+    "99b5e8517ac6d0505b4a2c0f6c3806d3a6b7eda5": {
+      "src": "f05a6bda3f41231fbb1be5062c9ffadc454f1585",
+      "tests": "ffdd734dacd0a791b0d6f12d6417d243f214bbe1",
+      "gui": "83d289b78df6731808b28c97926c7b94af24c91a",
+      "pyproject.toml": "1351b59be9d49caae1a99c10c7de8831ac1b5331",
+      "uv.lock": "213bd9d049c531b5d19ee067e10ee9bf46fa1613",
+      "docs/lab2-test/02_测试方案_team2.md": "64cb3c3a4bfb1562ea28a987d375cba74fc72bbd",
+      "docs/lab2-test/requirements-baseline.md": "38b3db6430bfd2714a36a7db97708f4c486e1190"
+    }
+  },
+  "verified_files_in_archive": 387,
+  "archive_sha256": "0f2f99647dfdc35d4db6edbe151ac34442d32ef006531a9e5ee500a25136525c"
+}
