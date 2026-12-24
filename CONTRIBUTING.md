@@ -11,7 +11,7 @@
 
 ```powershell
 uv sync
-uv run pytest tests/unit -q          # 应全绿（2026-12-22 基线：1364 passed / 2 skipped；数量随版本变化，统计口径见 README 的测试统计）
+uv run pytest tests/unit -q          # 应全绿（2026-12-24 基线：1396 passed / 2 skipped；数量随版本变化，统计口径见 README 的测试统计）
 uv run iwan-tui                      # 或 cd gui; npm install; npm run dev
 ```
 

@@ -15,12 +15,12 @@ def test_contributing_stats_match_readme_baseline() -> None:
     contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert "1364 passed / 2 skipped" in contributing
-    assert "2026-12-22" in contributing
+    assert "1396 passed / 2 skipped" in contributing
+    assert "2026-12-24" in contributing
     assert "数量随版本变化" in contributing
     # 与 README 的同一统计口径
-    assert "1364 通过 / 2 跳过" in readme
-    assert "2026-12-22" in readme
+    assert "1396 通过 / 2 跳过" in readme
+    assert "2026-12-24" in readme
 
 
 def test_team_setup_troubleshooting_distinguishes_causes() -> None:
