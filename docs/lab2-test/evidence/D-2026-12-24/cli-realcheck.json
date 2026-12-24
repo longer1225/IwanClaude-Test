@@ -1,0 +1,146 @@
+[
+  {
+    "scenario": "token",
+    "port": 64871,
+    "steps": [
+      {
+        "cmd": "iwan core start",
+        "rc": 0,
+        "elapsed_s": 10.906,
+        "stdout": "started  pid=9456  (127.0.0.1:64871)\n  cwd: D:\\IwanClaude-test",
+        "stderr": ""
+      },
+      {
+        "cmd": "iwan ping",
+        "rc": 0,
+        "elapsed_s": 1.812,
+        "stdout": "pong server=0.0.1 uptime=6500ms latency=0ms",
+        "stderr": ""
+      },
+      {
+        "cmd": "iwan cancel test-finished",
+        "rc": 2,
+        "elapsed_s": 2.079,
+        "stdout": "",
+        "stderr": "run test-finished 不在运行中（已结束或不存在）"
+      },
+      {
+        "cmd": "iwan steer test-finished 汇总目录",
+        "rc": 2,
+        "elapsed_s": 1.656,
+        "stdout": "",
+        "stderr": "run test-finished 不在运行中，修正未送达——请改用普通消息发送"
+      },
+      {
+        "cmd": "iwan trust list",
+        "rc": 0,
+        "elapsed_s": 1.437,
+        "stdout": "(no trust entries - every folder is undecided/ask)",
+        "stderr": ""
+      },
+      {
+        "cmd": "iwan core stop",
+        "rc": 0,
+        "elapsed_s": 2.157,
+        "stdout": "stopped  pid=9456",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "scenario": "no-token",
+    "port": 63851,
+    "steps": [
+      {
+        "cmd": "iwan core start",
+        "rc": 0,
+        "elapsed_s": 7.562,
+        "stdout": "started  pid=13812  (127.0.0.1:63851)\n  cwd: D:\\IwanClaude-test",
+        "stderr": ""
+      },
+      {
+        "cmd": "iwan ping",
+        "rc": 0,
+        "elapsed_s": 1.563,
+        "stdout": "pong server=0.0.1 uptime=3969ms latency=0ms",
+        "stderr": ""
+      },
+      {
+        "cmd": "iwan cancel test-finished",
+        "rc": 2,
+        "elapsed_s": 1.515,
+        "stdout": "",
+        "stderr": "run test-finished 不在运行中（已结束或不存在）"
+      },
+      {
+        "cmd": "iwan steer test-finished 汇总目录",
+        "rc": 2,
+        "elapsed_s": 1.953,
+        "stdout": "",
+        "stderr": "run test-finished 不在运行中，修正未送达——请改用普通消息发送"
+      },
+      {
+        "cmd": "iwan trust list",
+        "rc": 0,
+        "elapsed_s": 1.86,
+        "stdout": "(no trust entries - every folder is undecided/ask)",
+        "stderr": ""
+      },
+      {
+        "cmd": "iwan core stop",
+        "rc": 0,
+        "elapsed_s": 1.781,
+        "stdout": "stopped  pid=13812",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "scenario": "http",
+    "port": 53747,
+    "steps": [
+      {
+        "cmd": "iwan ping",
+        "rc": 1,
+        "elapsed_s": 1.406,
+        "stdout": "",
+        "stderr": "error: protocol error — port 53747 is occupied by another program (not iwan-core).\n       free that port, or point IWAN_PORT at the daemon's port"
+      },
+      {
+        "cmd": "iwan cancel test-finished",
+        "rc": 1,
+        "elapsed_s": 1.453,
+        "stdout": "",
+        "stderr": "error: protocol error — port 53747 is occupied by another program (not iwan-core).\n       free that port, or point IWAN_PORT at the daemon's port"
+      },
+      {
+        "cmd": "iwan steer test-finished 汇总目录",
+        "rc": 1,
+        "elapsed_s": 1.422,
+        "stdout": "",
+        "stderr": "error: protocol error — port 53747 is occupied by another program (not iwan-core).\n       free that port, or point IWAN_PORT at the daemon's port"
+      },
+      {
+        "cmd": "iwan trust list",
+        "rc": 1,
+        "elapsed_s": 1.5,
+        "stdout": "",
+        "stderr": "error: protocol error — port 53747 is occupied by another program (not iwan-core).\n       free that port, or point IWAN_PORT at the daemon's port"
+      }
+    ]
+  },
+  {
+    "scenario": "silent",
+    "port": 53320,
+    "steps": [
+      {
+        "cmd": "iwan cancel test-finished",
+        "rc": 1,
+        "elapsed_s": 11.516,
+        "stdout": "",
+        "stderr": "error: no response from daemon within 10s (TCP connected: 127.0.0.1:53320)",
+        "received_bytes": 128
+      }
+    ]
+  }
+]

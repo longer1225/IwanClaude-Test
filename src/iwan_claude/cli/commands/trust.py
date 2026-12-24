@@ -57,5 +57,8 @@ def cmd_trust(verb: str, target_dir: str, config: IwanConfig) -> None:
             sys.exit(2)
         print(f"{verb}: {target_dir} ok")
     except (ConnectionRefusedError, OSError):
-        print(f"error: core not running ({config.host}:{config.port})", file=sys.stderr)
+        print(
+            f"error: core not running (connection refused) ({config.host}:{config.port})",
+            file=sys.stderr,
+        )
         sys.exit(1)

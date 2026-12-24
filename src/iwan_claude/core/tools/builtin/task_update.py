@@ -35,6 +35,7 @@ import json
 from iwan_claude.core.task.manager import TaskManager
 from iwan_claude.core.task.model import TaskStatus
 from iwan_claude.core.tools.base import BaseTool, ToolResult
+from iwan_claude.core.tools.builtin.task_args import parse_task_id_list
 
 
 class TaskUpdateTool(BaseTool):
@@ -156,15 +157,14 @@ class TaskUpdateTool(BaseTool):
         # 2. 解析可选参数 status
         status: TaskStatus | None = params.get("status")  # type: ignore[assignment]
 
-        # 3. 解析可选参数 add_blocked_by（默认为空列表）
-        # 需要将每个元素转换为整数
-        raw_add: list[object] = list(params.get("add_blocked_by") or [])  # type: ignore[call-overload]
-        add_blocked = [int(str(x)) for x in raw_add]
-
-        # 4. 解析可选参数 remove_blocked_by（默认为空列表）
-        # 需要将每个元素转换为整数
-        raw_rem: list[object] = list(params.get("remove_blocked_by") or [])  # type: ignore[call-overload]
-        remove_blocked = [int(str(x)) for x in raw_rem]
+        # 3/4. 解析可选依赖字段（IWA-49：只接受整数数组；缺省为空，null/字符串/布尔等拒绝）
+        try:
+            add_blocked = parse_task_id_list(params.get("add_blocked_by", []), "add_blocked_by")
+            remove_blocked = parse_task_id_list(
+                params.get("remove_blocked_by", []), "remove_blocked_by"
+            )
+        except ValueError as exc:
+            return ToolResult(content=str(exc), is_error=True, error_type="runtime_error")
 
         try:
             # 5. 调用任务管理器更新任务

@@ -27,6 +27,7 @@ import json
 
 from iwan_claude.core.task.manager import TaskManager
 from iwan_claude.core.tools.base import BaseTool, ToolResult
+from iwan_claude.core.tools.builtin.task_args import parse_task_id_list
 
 
 class TaskCreateTool(BaseTool):
@@ -139,10 +140,11 @@ class TaskCreateTool(BaseTool):
         # 2. 解析可选参数 description（默认为空）
         description = str(params.get("description") or "")
 
-        # 3. 解析可选参数 blocked_by（默认为空列表）
-        # 需要将每个元素转换为整数
-        raw_blocked: list[object] = list(params.get("blocked_by") or [])  # type: ignore[call-overload]
-        blocked_by = [int(str(x)) for x in raw_blocked]
+        # 3. 解析可选参数 blocked_by（IWA-49：只接受整数数组；缺省为空，null/字符串/布尔等拒绝）
+        try:
+            blocked_by = parse_task_id_list(params.get("blocked_by", []), "blocked_by")
+        except ValueError as exc:
+            return ToolResult(content=str(exc), is_error=True, error_type="runtime_error")
 
         try:
             # 4. 调用任务管理器创建任务
