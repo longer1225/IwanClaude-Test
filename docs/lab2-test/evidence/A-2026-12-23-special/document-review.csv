@@ -1,0 +1,16 @@
+﻿方案编号,版本,文档与位置,预期,方法或命令,实际,判定,修订复走或关联,IWA-42 旧表条目与结果（单独编号）
+TC-DOC-01,8850836,README 10–35、138–147,对照引擎入口、接口与工具数,枚举 builtin 下 BaseTool 子类，对照 runner._build_registry 和 ping,六种模式和终端、桌面、命令行入口可定位。65 个实现类中有四类未检出直接实例化，不能据此认定固定注册 64 个。停服时 ping 拒连，符合部分命令懒启动的修订。,待澄清,IWA-25 通过，数量口径另核,1 启停与端口 · 两轮启停通过，默认值与课程分配已分列 / 5 协议与地址 · README 356–370 有配对和错误症状，核对配置与请求实现，未连接外网
+TC-DOC-02,8850836,README 59–67,目录与归档一致,核对源码、桌面、测试、脚本、示例、插件及图集,列出的源目录存在。samples 明示不含，runs 为运行时产物。,通过,IWA-26 通过,15 插件 · README 列插件路径，README 与 TEAM_SETUP 未检出 IWAN_PLUGINS_DIR 或 plugin. 操作说明，建议补充
+TC-DOC-03,8850836,README 7、393–395,统计有版本、时间及范围,枚举 test_*.py，pytest tests/unit -q，pytest tests/integration --collect-only -q,114+23=137 文件。单测 1364 通过、2 跳过，集成收集 86 项。85+1 是 cd786bc 历史执行数，本次仅核总数。,通过,IWA-27 通过,
+TC-DOC-04,8850836,README 197、317–335,三档可定位且键位有效,model_presets.py 149–187，终端 run_test 发送 shift+tab,覆盖项优先，随后使用默认值、内置档。终端从 default 切到 acceptEdits。未核物理键盘兼容性。,通过,IWA-32 关联,3 三档预设 · 解析顺序吻合，私有配置未核 / 4 上下文 · README 347–352 与 context_window.py 36、51 及档位解析吻合，兜底 128000 / 6 权限五态 · manager.py 72、272 与文档一致，本轮动态只测一次切换 / 10 终端快捷键 · 检查 Shift+Tab 与 /model 说明，未穷举全部快捷键
+TC-DOC-05,8850836,README 16、快速开始、425,平台、安装、许可齐备,对照 pyproject.toml、LICENSE，uv sync --frozen --offline,Windows 主平台，3.12.15 满足小版本范围，安装成功，有许可文件。,通过,scan-code/sync,
+TC-DOC-06,8850836,RUNBOOK 48–55,默认与分工端口分列,分层加载四次配置，核对方案 2.2,默认 7437，样例与默认相同。7438 为 A 的课程设置，B 至 D 为 7439 至 7441。隔离副本不含私有 .env。,通过,IWA-28 通过,2 多端端口 · 终端实连，桌面只核 rpc-transport.ts 84–87 的进程变量和文件读取，未重跑桌面
+TC-DOC-07,8850836,RUNBOOK 20–37,启停状态可复现,解析四段 PowerShell，执行 core start、core status、ping、core stop、core status,四段解析错误均为 0。两轮普通模式均在线、返回 pong、停止，端口关闭且 PID 文件消失。,通过,IWA-29 通过,
+TC-DOC-08,8850836,RUNBOOK 20、87–92、125–128,路径可追查，故障可区分,对照实际 PID 文件、日志及拒连、异协议 ping,普通运行有日志及进程文件，停止后清除进程文件。手册区分端口冲突和已运行。跨文档差异见第 15 项。,通过,commands.jsonl,11 故障排查 · RUNBOOK 有故障说明，TEAM_SETUP 188 归因过宽，见 DOC-02
+TC-DOC-09,8850836,RUNBOOK 89–95,七个路径开关有读取点,核对 config、app、daemon_guard、策略与密钥模块,会话、记忆、轨迹、PID、策略、信任及密钥路径均列出。按功能分散读取，未以单个配置模块代替全量检索。,通过,IWA-30 通过,7 变量全量性 · 按直接字面量 getenv、environ.get、下标读取去重得 56 个，其中 33 个在样例与 README 均未出现。旧表 57 个口径不明，不能声称全列出 / 8 隔离 · RUNBOOK 89–95 已补齐七项 / 14 会话恢复 · RUNBOOK 有会话路径，缺检查点还原示例，建议补充
+TC-DOC-10,8850836,TEAM_SETUP 64–69、114、169、227,安装后能连接终端,离线锁定安装，iwan --version，启动、ping、终端 run_test、停止,版本 0.0.1，隔离端口 51222 返回 pong，终端建立会话。仅核对首次连接，未发在线任务。,通过,doc-run.jsonl,9 桌面安装 · TEAM_SETUP 173–174 与 gui/package.json 的 dev 入口一致。未复装或测下载体积
+TC-DOC-11,8850836,TEAM_SETUP 64–124、.env.example,示例不含实际凭据并说明用法,审阅样例占位、用户文件说明及优先级,未见可识别的真实密钥。只使用临时合成值，未验证外部凭据。,通过,静态核对,
+TC-DOC-12,8850836,TEAM_SETUP 124–137,高优先级覆盖低优先级,无配置、加 TOML、再加 .env、再加进程变量，各起新进程,分别为 7437、7422、7421、7423，普通设置与密钥说明分列。,通过,IWA-33 通过,
+TC-DOC-13,8850836,WIRE_PROTOCOL Commands、Events,字段、类型与必填项匹配,解析 JSON 与对应 model_json_schema() 比较,心跳、创建会话、发送、取消、审批各一对，加运行开始及审批请求事件共 12/12 完全相等。,通过,doc-run.jsonl,
+TC-DOC-14,8850836,CONTRIBUTING 14、开发检查命令,命令可执行且预期可核对,按文中入口运行单测、Ruff、Mypy,命令可执行，文中约 1189 通过、5 跳过无对应版本，与实测 1364、2 不符。,不通过,DOC-01,
+TC-DOC-15,8850836,TEAM_SETUP 188、RUNBOOK 125–128、README 395,跨文档故障解释和统计一致,同端口分别连接普通服务与后台，核对安装故障行,安装说明将占用或连接失败都归因为已有后台。受控 HTTP 端已连接却不是后台，ping 能区分。贡献指南统计差异只计一次。,不通过,DOC-02、DOC-01,12 五项台账 · BUG-TASKS 40、58、86、105、133 均在，属历史问题，状态以工单为准 / 13 握手 · README 与 RUNBOOK 未检出 IWAN_TOKEN 或 auth.hello，建议补充操作说明，实测另见 CLI-01

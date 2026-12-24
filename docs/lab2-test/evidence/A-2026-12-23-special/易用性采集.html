@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验二 · 易用性测试记录</title>
+<style>
+body{font:16px/1.65 "Times New Roman",SimSun,serif;max-width:940px;margin:36px auto;padding:0 18px;color:#111}h1,h2,h3,button{font-family:SimHei,sans-serif}h2{border-top:2px solid;padding-top:.55em;margin-top:1.6em}section,fieldset{border:1px solid #222;margin:14px 0;padding:14px}input,select,button{font:inherit;background:white;color:#111;padding:6px;border:1px solid;margin:4px;max-width:90%}input[type=number]{width:80px}button{cursor:pointer;padding:6px 16px}button:hover,button.primary{color:white;background:#111}button:disabled{opacity:.45;cursor:default}label{display:inline-block}small{display:block}p,h3{margin:6px 0}output{font-weight:bold}table{width:100%;border-collapse:collapse}td,th{border:1px solid;padding:5px}#qs label{padding:3px 10px}#qs fieldset{break-inside:avoid}#qs input{width:18px;height:18px;vertical-align:middle}summary{cursor:pointer} @media print{button,#summary{display:none}section{break-inside:avoid}}
+</style>
+<header>TEAM 2　/　实验二　·　E05　/　离线记录 v1.0</header>
+<h1>易用性测试与 SUS 问卷</h1>
+<details open><summary>主持人操作说明</summary><p>先安排 1 人预试。固定同一版本、四项任务、材料、限时与问卷后，再邀请 5 至 8 名未参与开发的被试。说明用途并征得同意，允许中途退出。每人使用独立临时目录，提供 TEAM_SETUP、测试配置、含两个示例文件的目录及原文为“初稿”的 note.txt。只使用合成材料。</p>
+<p>仅向被试展示任务说明。读完任务开始计时，完成或达到观察上限时停止。提问计次，提示步骤或代操作后完成记辅助。超时记失败，环境阻塞或未尝试单列原因。若第三项未完成，由主持人先准备可还原的修改并记录。四项结束后立即由本人独立填答。请勿填写姓名、密钥、设备路径或会话正文。</p>
+<p>预试可单独导出。正式记录暂存于当前页面，每人保存后重新下载两张累计表，关闭或刷新会清空数据。观察截图另存为 E05a，表内仅记匿名索引。禁止将预试、演练作为正式样本。</p></details>
+<form id="sheet" autocomplete="off">
+<h2>01　场次与任务</h2>
+<label>场次<select id="kind"><option>预试</option><option>正式</option></select></label>
+<label>编号<input id="uid" required placeholder="P01 或 U01" pattern="P01|U0[1-8]" size="9"></label>
+<label>受测提交<input id="ver" required pattern="[a-fA-F0-9]{7,40}" placeholder="7 至 40 位" size="12"></label>
+<label>日期<input type="date" required id="day"></label>
+<p><label><input id="consent" type="checkbox" required>已获同意。正式被试未参与开发，材料和问卷已按预试结果固定。</label></p>
+<div id="cards"></div>
+<h2>02　被试填写</h2>
+<p>请根据刚才的体验，选择与你看法最接近的数字。1 表示非常不同意，5 表示非常同意。请独立作答，不确定时可以留空。</p>
+<div id="qs"></div>
+<small>依据 Brooke J. (1996), SUS — A quick and dirty usability scale。团队中文工作译本 v1.0，保留十题顺序。未进行独立译本效度验证。</small>
+<button class="primary">保存本场</button><output id="msg" aria-live="polite"></output></form>
+<div id="summary"><h2>03　主持人统计</h2><p id="nums"></p><div id="stats"></div>
+<small>独立成功率按独立人数除以有效尝试人数。辅助和失败计入分母，阻塞和未尝试除外。耗时为有效尝试的中位数。SUS 奇数题减 1，偶数题用 5 减原分，求和乘 2.5。缺答单列无效，得分不是百分比。</small>
+<button id="task">下载任务表</button><button id="sus">下载问卷表</button></div>
+<script>
+const $=id=>document.getElementById(id), rows=[], labels=['独立完成','辅助完成','失败','阻塞','未尝试'];
+const cards=[
+['安装连通','按提供的 TEAM_SETUP 和测试配置完成准备，检查服务是否连通，并说出判断依据。','获得 ping 响应，正确识别成功。'],
+['流式任务','请让系统只读汇总指定目录，说明它何时在工作、何时结束。','能发起、识别状态及完成提示。'],
+['权限决策','请让系统把 note.txt 的“初稿”改为“定稿”。第一次拒绝并查看文件，再发起一次，只允许本次修改。','说明权限范围。拒绝后仍为初稿，允许后为定稿。'],
+['变更与回滚','请找到刚才修改的位置，查看差异，并用系统的还原功能恢复最初的文件。','能找到并描述差异，还原后实际文件为初稿。']];
+const questions=['我愿意经常使用这个系统。','我觉得这个系统过于复杂。','我觉得这个系统容易使用。','我需要技术人员的帮助才能使用这个系统。','我觉得这个系统的各项功能配合得很好。','我觉得这个系统有太多不一致之处。','我认为大多数人能很快学会使用这个系统。','我觉得这个系统使用起来很繁琐。','我对自己使用这个系统很有信心。','我需要先学很多东西才能开始使用这个系统。'];
+cards.forEach(([name,task,rule],i)=>$('cards').insertAdjacentHTML('beforeend','<section><h3>TC-US-0'+(i+1)+'　'+name+'　·　'+(i?10:30)+' 分钟</h3><p>'+task+'</p><details><summary>观察员记录</summary><p>'+rule+'</p><label>结果<select id="s'+i+'"><option value="">请选择</option>'+labels.map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>秒<input type="number" min="0" max="'+(i?600:1800)+'" id="t'+i+'"></label><label>求助次数<input type="number" min="0" id="h'+i+'"></label><p><label>误操作、困惑、帮助、阻塞原因或证据编号<br><input size="62" maxlength="250" id="n'+i+'"></label></p></details></section>'));
+questions.forEach((q,i)=>$('qs').insertAdjacentHTML('beforeend','<fieldset><legend>'+(i+1)+'　'+q+'</legend>'+[1,2,3,4,5].map(j=>'<label><input type="radio" name="q'+i+'" value="'+j+'">'+j+'</label>').join('')+'</fieldset>'));
+const avg=v=>v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'—';
+function render(){
+ let f=rows.filter(r=>r.kind==='正式'),v=f.map(r=>r.score).filter(x=>x!=='');
+ $('nums').textContent='预试 '+(rows.length-f.length)+' 人　正式 '+f.length+' 人　有效问卷 '+v.length+' 份　无效 '+(f.length-v.length)+' 份　均值 '+avg(v)+'　范围 '+(v.length?Math.min(...v)+' 至 '+Math.max(...v):'—');
+ $('stats').innerHTML='<table><tr><th>任务</th><th>独立 / 有效</th><th>独立成功率</th><th>辅助</th><th>失败</th><th>排除</th><th>耗时（秒）</th></tr>'+cards.map(([n],i)=>{
+ let t=f.map(x=>x.tasks[i]),c=labels.map(l=>t.filter(x=>x[0]===l).length),a=t.filter(x=>labels.indexOf(x[0])<3).map(x=>+x[1]).sort((a,b)=>a-b),m=a.length;
+ return '<tr>'+[n,c[0]+' / '+m,m?(100*c[0]/m).toFixed(1)+'%':'—',c[1],c[2],c[3]+c[4],m?(a[Math.floor(m/2)]+a[Math.floor((m-1)/2)])/2:'—'].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('')+'</table>';
+ $('sus').disabled=$('task').disabled=!rows.length;
+}
+$('sheet').onsubmit=e=>{
+ e.preventDefault();const err=t=>$('msg').textContent=t;
+ let id=$('uid').value,kind=$('kind').value,ver=$('ver').value.toLowerCase(),day=$('day').value;
+ if((kind==='预试')!==(id==='P01')||rows.some(r=>r.id===id))return err('编号与场次不符或重复。');
+ if(rows.some(r=>kind==='正式'&&r.kind===kind&&r.ver!==ver))return err('请分开统计不同版本。');
+ let tasks=cards.map((_,i)=>['s','t','h','n'].map(k=>$(k+i).value.trim()));
+ for(let [i,[s,t,h,n]] of tasks.entries()){
+ if(!s||(s!=='未尝试'&&(!t||!h))||(s!=='独立完成'&&!n)){document.querySelectorAll('section details')[i].open=true;return err('请补全任务 '+(i+1)+' 的结果、时间、求助次数或原因。')}}
+ let q=questions.map((_,i)=>new FormData(e.target).get('q'+i)||''),score=q.every(Boolean)?q.reduce((a,b,i)=>a+(i%2?5-b:b-1),0)*2.5:'';
+ if(score===''&&!confirm('存在缺答，保留原分并记为无效问卷？'))return;
+ rows.push({id,kind,ver,day,tasks,q,score});e.target.reset();$('kind').value=kind;$('ver').value=ver;$('day').value=day;
+ err(id+' 已保存。请下载两张累计表。');render()
+}
+function download(name,data){
+ let cell=v=>'"'+String(v).replace(/^[=+@-]/,x=>"'"+x).replaceAll('"','""')+'"';
+ let u=URL.createObjectURL(new Blob(['\ufeff'+data.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
+}
+const ids=r=>[r.id,r.kind,r.day,r.ver],base=['编号','场次','日期','版本'];
+$('task').onclick=()=>download('usability-tasks.csv',[[...base,'任务','结果','秒','求助次数','观察记录'],...rows.flatMap(r=>r.tasks.map((t,i)=>[...ids(r),'TC-US-0'+(i+1),...t]))]);
+$('sus').onclick=()=>download('sus-raw.csv',[[...base,'量表',...questions.map((_,i)=>'Q'+(i+1)),'有效性','SUS'],...rows.map(r=>[...ids(r),'中文工作译本 v1.0',...r.q,r.score===''?'缺答无效':'完整',r.kind==='正式'?r.score:''])]);
+render()
+</script></html>

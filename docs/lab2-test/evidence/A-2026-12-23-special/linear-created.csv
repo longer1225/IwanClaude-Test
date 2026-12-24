@@ -1,0 +1,8 @@
+﻿本地编号,工单,建单时间UTC,登记状态,负责人,账号,标签,初评严重度,优先级,链接,受测提交,证据提交,同目录证据,记录位置
+DEP-01,IWA-49,2026-12-23T09:58:05.691Z,Todo,龙嘉璟,Iwanna,Bug,一般,High,https://linear.app/iwanclaude-test/issue/IWA-49,8850836,7f064d1890eda4543f399946576f84e80ceaec63,dependencies.jsonl,第 6、17、28 行与第 39、50、61 行含两轮输入、前后状态及返回值。
+DEP-02,IWA-50,2026-12-23T09:58:14.320Z,Todo,龙嘉璟,Iwanna,Bug,一般,Medium,https://linear.app/iwanclaude-test/issue/IWA-50,8850836,7f064d1890eda4543f399946576f84e80ceaec63,dependencies.jsonl,第 11、22、33 行及第 44、55、66 行，包含创建、追加和移除对照。
+CLI-01,IWA-51,2026-12-23T09:58:53.576Z,Todo,龙嘉璟,Iwanna,Bug,一般,High,https://linear.app/iwanclaude-test/issue/IWA-51,8850836,7f064d1890eda4543f399946576f84e80ceaec63,commands.jsonl,两轮临时端口为 63779、65474。第 24、60 行为探活，第 26、27、29 和 62、63、65 行为异常。
+CLI-02,IWA-52,2026-12-23T09:58:57.210Z,Todo,龙嘉璟,Iwanna,Bug,一般,Medium,https://linear.app/iwanclaude-test/issue/IWA-52,8850836,7f064d1890eda4543f399946576f84e80ceaec63,commands.jsonl,端口 56638、60018。第 3、39 行为探活。第 6、8、10 和 42、44、46 行保留 traceback 标记及异常末行。
+CLI-03,IWA-53,2026-12-23T09:59:01.712Z,Todo,龙嘉璟,Iwanna,Bug,一般,Medium,https://linear.app/iwanclaude-test/issue/IWA-53,8850836,7f064d1890eda4543f399946576f84e80ceaec63,commands.jsonl,端口 56637、60017。第 11、47 行为探活。第 14、22、33 和 50、59、69 行为收包，第 20、30、36 和 56、67、72 行为误报。
+DOC-01,IWA-54,2026-12-23T09:59:22.016Z,Todo,龙嘉璟,Iwanna,Bug,轻微,Low,https://linear.app/iwanclaude-test/issue/IWA-54,8850836,7f064d1890eda4543f399946576f84e80ceaec63,document-review.csv,第 4 行记录 114 个单测文件与单测数据，第 15 行记录指南差异。
+DOC-02,IWA-55,2026-12-23T09:59:27.079Z,Todo,龙嘉璟,Iwanna,Bug,轻微,Low,https://linear.app/iwanclaude-test/issue/IWA-55,8850836,7f064d1890eda4543f399946576f84e80ceaec63,document-review.csv,第 16 行记录文档差异。普通服务端口为 56638、60018，同目录的 `commands.jsonl` 第 3、39 行记录两轮实测。

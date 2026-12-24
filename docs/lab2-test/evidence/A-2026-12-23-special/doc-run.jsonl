@@ -1,0 +1,10 @@
+{"when": "2026-12-23T17:14:11.006453+08:00", "tc": "layer0", "rc": 0, "out": "7437", "err": ""}
+{"when": "2026-12-23T17:14:11.191175+08:00", "tc": "layer1", "rc": 0, "out": "7422", "err": ""}
+{"when": "2026-12-23T17:14:11.370266+08:00", "tc": "layer2", "rc": 0, "out": "7421", "err": ""}
+{"when": "2026-12-23T17:14:11.545334+08:00", "tc": "layer3", "rc": 0, "out": "7423", "err": ""}
+{"when": "2026-12-23T17:14:14.054255+08:00", "tc": "version", "rc": 0, "out": "0.0.1", "err": ""}
+{"when": "2026-12-23T17:14:15.035562+08:00", "tc": "schemas", "rc": 0, "out": "PingCommand True\nPongResult True\nSessionCreateCommand True\nSessionCreateResult True\nSessionSendMessageCommand True\nSessionSendMessageResult True\nRunCancelCommand True\nRunCancelResult True\nPermissionRespondCommand True\nPermissionRespondResult True\nRunStartedEvent True\nPermissionRequestedEvent True", "err": ""}
+{"when": "2026-12-23T17:14:24.278595+08:00", "tc": "start", "rc": 0, "out": "started  pid=47984  (127.0.0.1:51222)\n  cwd: $case\\work", "err": ""}
+{"when": "2026-12-23T17:14:26.522615+08:00", "tc": "ping", "rc": 0, "out": "pong server=0.0.1 uptime=4953ms latency=0ms", "err": ""}
+{"when": "2026-12-23T17:14:32.987380+08:00", "tc": "tui", "rc": 0, "out": "connected True mode default\nmode acceptEdits", "err": ""}
+{"when": "2026-12-23T17:14:37.157725+08:00", "tc": "stop", "rc": 0, "out": "stopped  pid=47984", "err": ""}
