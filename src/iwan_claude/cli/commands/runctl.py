@@ -21,19 +21,66 @@ from typing import Any
 from iwan_claude.core.bus.envelope import JsonRpcError, JsonRpcSuccess
 from iwan_claude.core.config import IwanConfig
 
+# 连接建立后等响应的时限（秒）
+_RESPONSE_TIMEOUT_S = 10.0
+
+
+async def _read_reply(reader: asyncio.StreamReader, config: IwanConfig) -> bytes:
+    """读一行响应；连接已建立后的等待超时单独报（IWA-53，不再被当成 not running）。"""
+    try:
+        return await asyncio.wait_for(reader.readline(), timeout=_RESPONSE_TIMEOUT_S)
+    except TimeoutError:
+        print(
+            f"error: no response from daemon within {_RESPONSE_TIMEOUT_S:g}s "
+            f"(TCP connected: {config.host}:{config.port})",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
 
 # 向 daemon 发送一条 JSON-RPC 命令并返回 result 字典（错误/连接失败直接退出）
 async def _send_rpc(config: IwanConfig, method: str, params: dict) -> dict:  # type: ignore[type-arg]
     reader, writer = await asyncio.open_connection(config.host, config.port)
-    req = {"jsonrpc": "2.0", "id": f"cli-{method}", "method": method, "params": params}
-    writer.write((json.dumps(req) + "\n").encode())
-    await writer.drain()
-    # 10 秒超时：cancel/steer 都是立即返回的操作，超时说明 daemon 卡死
-    line = await asyncio.wait_for(reader.readline(), timeout=10.0)
-    writer.close()
-    await writer.wait_closed()
+    try:
+        # IWA-51：与 ping 一致——配了令牌就先 auth.hello 握手（runctl/trust 都走这里）
+        if config.token:
+            hello = {
+                "jsonrpc": "2.0",
+                "id": "cli-auth",
+                "method": "auth.hello",
+                "params": {"token": config.token},
+            }
+            writer.write((json.dumps(hello) + "\n").encode())
+            await writer.drain()
+            first = await _read_reply(reader, config)
+            if not first or b'"error"' in first:
+                print(
+                    "error: 鉴权失败，daemon 拒绝了 auth.hello："
+                    f"{first.decode(errors='replace').strip()}",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+        req = {"jsonrpc": "2.0", "id": f"cli-{method}", "method": method, "params": params}
+        writer.write((json.dumps(req) + "\n").encode())
+        await writer.drain()
+        line = await _read_reply(reader, config)
+    finally:
+        writer.close()
+        try:
+            await writer.wait_closed()
+        except OSError:
+            pass
 
-    raw = json.loads(line)
+    try:
+        raw = json.loads(line)
+    except (ValueError, UnicodeDecodeError):
+        # IWA-52：对端不是 iwan-core（如普通 HTTP 服务）——简明提示，不打印堆栈
+        print(
+            f"error: protocol error — port {config.port} is occupied by another program (not iwan-core).\n"
+            f"       free that port, or point IWAN_PORT at the daemon's port",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     if "error" in raw:
         err = JsonRpcError.model_validate(raw)
         print(f"error: {err.error.code} {err.error.message}", file=sys.stderr)
@@ -50,7 +97,10 @@ def cmd_cancel(run_id: str, config: IwanConfig) -> None:
             _send_rpc(config, "run.cancel", {"type": "run.cancel", "run_id": run_id}),
         )
     except (ConnectionRefusedError, OSError):
-        print(f"error: core not running ({config.host}:{config.port})", file=sys.stderr)
+        print(
+            f"error: core not running (connection refused) ({config.host}:{config.port})",
+            file=sys.stderr,
+        )
         sys.exit(1)
     if result.get("accepted"):
         print(f"cancelling run {run_id}（运行将优雅收尾：轨迹入库 + run.finished(cancelled)）")
@@ -66,7 +116,10 @@ def cmd_steer(run_id: str, message: str, config: IwanConfig) -> None:
             config, "run.steer", {"type": "run.steer", "run_id": run_id, "message": message},
         ))
     except (ConnectionRefusedError, OSError):
-        print(f"error: core not running ({config.host}:{config.port})", file=sys.stderr)
+        print(
+            f"error: core not running (connection refused) ({config.host}:{config.port})",
+            file=sys.stderr,
+        )
         sys.exit(1)
     if result.get("accepted"):
         print(f"已入队（该 run 累计 {result.get('queued', 0)} 条修正），下一次模型调用前生效")

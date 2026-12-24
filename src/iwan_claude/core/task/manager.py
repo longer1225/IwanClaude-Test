@@ -164,6 +164,13 @@ class TaskManager:
         path = self._dir / f"task_{task.id}.json"
         path.write_text(json.dumps(task.to_dict(), indent=2, ensure_ascii=False))
 
+    # IWA-50：创建与更新统一口径——依赖必须是已存在的任务（本工具集不支持前向引用）
+    def _ensure_dependencies_exist(self, blocked_by: list[int] | None) -> None:
+        """依赖任务不存在则抛 ValueError（field 级消息 blocked_by task N not found）。"""
+        for dep_id in (blocked_by or []):
+            if not (self._dir / f"task_{dep_id}.json").exists():
+                raise ValueError(f"blocked_by task {dep_id} not found")
+
     def create(
         self,
         subject: str,
@@ -197,9 +204,7 @@ class TaskManager:
             >>> task = tm.create("完成项目文档", "编写 README 和 API 文档")
             >>> task2 = tm.create("部署项目", blocked_by=[task.id])
         """
-        for dep_id in (blocked_by or []):
-            if not (self._dir / f"task_{dep_id}.json").exists():
-                raise ValueError(f"blocked_by task {dep_id} not found")
+        self._ensure_dependencies_exist(blocked_by)
         now = _now()
         task = Task(
             id=self._next_id,
@@ -278,6 +283,8 @@ class TaskManager:
             >>> task = tm.update(1, status="completed")
         """
         task = self._load(task_id)
+        # IWA-50：追加依赖前先校验存在性，且在任何状态修改/落盘之前（失败不留副作用）
+        self._ensure_dependencies_exist(add_blocked_by)
         if status is not None:
             if status not in ("pending", "in_progress", "completed"):
                 raise ValueError(f"invalid status: {status!r}")

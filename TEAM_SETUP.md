@@ -185,7 +185,7 @@ npm run dev      # electron-vite 开发模式，窗口自动弹出
 | `401` / `Invalid API key` | Key 抄错、被删除、或粘多了字符 | 到平台重新生成一个，整串复制 |
 | `402 Insufficient Balance` | 账户余额不足 | 充值后再试 |
 | `404`，报错里带 model 名 | `IWAN_LLM_DEFAULT_MODEL` 写错 | 只能填 `deepseek-chat` 或 `deepseek-reasoner` |
-| 提示端口已被占用 / 连不上 daemon | 这个端口已经有 daemon 在跑 | `uv run iwan core status`；或临时换端口 `$env:IWAN_PORT=8437` 后再起 |
+| 提示端口已被占用 / 连不上 daemon | 可能是已有后台、别的程序占用，或拒绝连接 / 响应超时 | 先核对地址与端口（`IWAN_PORT`），再 `uv run iwan core status` 与 `uv run iwan ping` 看具体提示：`running`=本机已有 daemon（`uv run iwan core stop` 后再起，或直接复用）；`port occupied by another program`=别的程序占用（停掉它，或 `$env:IWAN_PORT=8437` 换空闲端口）；`core not running (connection refused)`=没有监听（`uv run iwan core start`）；`no response from daemon`=已连接但超时（查后台是否卡死/繁忙）。细节见 RUNBOOK 常见错误表 |
 | 终端里中文显示成乱码（`է`、`？` 之类） | Windows 控制台默认 GBK 代码页 | 先执行 `chcp 65001`；或设 `$env:PYTHONIOENCODING='utf-8'` |
 | 完全没头绪 | — | 看日志 `%USERPROFILE%\.iwan\logs\core.log` |
 
