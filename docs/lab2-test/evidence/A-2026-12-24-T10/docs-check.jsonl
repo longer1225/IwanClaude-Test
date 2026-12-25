@@ -1,0 +1,4 @@
+{"at": "2026-12-24T21:58:53.218730+08:00", "round": 1, "ref": "IWA-54", "file": "CONTRIBUTING.md:14", "line": "uv run pytest tests/unit -q          # 应全绿（2026-12-24 基线：1396 passed / 2 skipped；数量随版本变化，统计口径见 README 的测试统计）", "readme_synced": true, "links_ok": true, "passed": true}
+{"at": "2026-12-24T21:58:53.218730+08:00", "round": 1, "ref": "IWA-55", "file": "TEAM_SETUP.md:188", "missing_phrases": [], "runbook_exists": true, "passed": true}
+{"at": "2026-12-24T21:58:53.218730+08:00", "round": 2, "ref": "IWA-54", "file": "CONTRIBUTING.md:14", "line": "uv run pytest tests/unit -q          # 应全绿（2026-12-24 基线：1396 passed / 2 skipped；数量随版本变化，统计口径见 README 的测试统计）", "readme_synced": true, "links_ok": true, "passed": true}
+{"at": "2026-12-24T21:58:53.218730+08:00", "round": 2, "ref": "IWA-55", "file": "TEAM_SETUP.md:188", "missing_phrases": [], "runbook_exists": true, "passed": true}

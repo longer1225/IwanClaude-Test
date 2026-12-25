@@ -1,0 +1,147 @@
+﻿工具,规则,文件,行,列,诊断,三版重数
+mypy,abstract,scripts/dev/_test_tools.py,365,,"Cannot instantiate abstract class ""VectorStore"" with abstract attributes ""add"", ""delete"", ... and ""size"" (6 methods suppressed)",1
+mypy,arg-type,file-36ed6a6496ed,64,,诊断指纹 510997f656a2323e,1
+mypy,arg-type,file-36ed6a6496ed,83,,诊断指纹 4a9d7565ac03b26f,1
+mypy,assignment,scripts/bench_perf.py,217,,"Incompatible types in assignment (expression has type ""ndarray[tuple[int], dtype[float64]]"", variable has type ""ndarray[tuple[int], dtype[floating[_32Bit]]]"")",1
+mypy,assignment,scripts/gen_ts_types.py,89,,"Incompatible types in assignment (expression has type ""tuple[Any, ...]"", variable has type ""list[Any]"")",1
+mypy,attr-defined,scripts/dev/_test_tools.py,50,,诊断指纹 5da887044c58d59b,1
+mypy,attr-defined,scripts/dev/_test_tools.py,366,,"""VectorStore"" has no attribute ""add_document""",1
+mypy,attr-defined,scripts/dev/_test_tools.py,369,,"""VectorStore"" has no attribute ""get_document""",1
+mypy,attr-defined,scripts/dev/_test_tools.py,375,,"""VectorStore"" has no attribute ""delete_document""",1
+mypy,attr-defined,scripts/dev/_test_tools.py,376,,"""VectorStore"" has no attribute ""get_document""",1
+mypy,attr-defined,scripts/dev/_test_tools.py,379,,"""VectorStore"" has no attribute ""add_document""",1
+mypy,attr-defined,scripts/dev/_test_tools.py,380,,"""VectorStore"" has no attribute ""add_document""",1
+mypy,attr-defined,scripts/dev/_test_tools.py,381,,"""VectorStore"" has no attribute ""stats""",1
+mypy,attr-defined,scripts/dev/_test_tools.py,384,,"""VectorStore"" has no attribute ""clear""",1
+mypy,attr-defined,scripts/dev/_test_tools.py,385,,"""VectorStore"" has no attribute ""stats""",1
+mypy,call-arg,scripts/dev/_test_tools.py,311,,"Missing positional arguments ""store"", ""session_id"", ""run_id"" in call to ""NoteSaveTool""",1
+mypy,call-arg,scripts/dev/_test_tools.py,389,,"Missing positional argument ""index_manager"" in call to ""SearchKnowledgeTool""",1
+mypy,call-arg,scripts/dev/_test_tools.py,392,,"Missing positional argument ""index_manager"" in call to ""IndexKnowledgeTool""",1
+mypy,call-arg,scripts/dev/_test_tools.py,395,,"Missing positional argument ""index_manager"" in call to ""ForgetKnowledgeTool""",1
+mypy,index,file-36ed6a6496ed,68,,"Value of type ""object"" is not indexable",1
+mypy,index,file-36ed6a6496ed,85,,"Value of type ""object"" is not indexable",1
+mypy,index,file-36ed6a6496ed,86,,"Value of type ""object"" is not indexable",1
+mypy,index,scripts/verify_env_priority.py,16,,"Value of type ""str | None"" is not indexable",1
+mypy,no-untyped-call,scripts/bench_perf.py,173,,Call to untyped function (unknown) in typed context,1
+mypy,no-untyped-call,scripts/bench_perf.py,174,,Call to untyped function (unknown) in typed context,1
+mypy,no-untyped-call,scripts/bench_perf.py,175,,Call to untyped function (unknown) in typed context,1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,85,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,86,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,87,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,88,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,89,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,90,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,91,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,92,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,93,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,94,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,104,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,105,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,108,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,109,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,112,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,115,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,121,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,124,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,127,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,130,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,136,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,142,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,145,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,148,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,151,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,168,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,171,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,174,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,177,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,181,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,186,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,191,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,196,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,201,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,206,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,239,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,240,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,243,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,246,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,250,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,251,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,252,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,265,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,268,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,271,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,274,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,277,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,281,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,284,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,287,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,290,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,300,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,303,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,304,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,308,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,311,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,316,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,389,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,392,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,395,,"Call to untyped function ""test_tool"" in typed context",1
+mypy,no-untyped-call,scripts/dev/_test_tools.py,482,,"Call to untyped function ""main"" in typed context",1
+mypy,no-untyped-call,scripts/dev/test_checkpoint_ipc.py,20,,"Call to untyped function ""send_cmd"" in typed context",1
+mypy,no-untyped-call,scripts/dev/test_checkpoint_ipc.py,25,,"Call to untyped function ""send_cmd"" in typed context",1
+mypy,no-untyped-call,scripts/dev/test_checkpoint_ipc.py,33,,"Call to untyped function ""send_cmd"" in typed context",1
+mypy,no-untyped-call,scripts/dev/test_checkpoint_ipc.py,42,,"Call to untyped function ""send_cmd"" in typed context",1
+mypy,no-untyped-call,scripts/dev/test_llm.py,19,,"Call to untyped function ""send_cmd"" in typed context",1
+mypy,no-untyped-call,scripts/dev/test_llm.py,23,,"Call to untyped function ""send_cmd"" in typed context",1
+mypy,no-untyped-call,scripts/dev/test_llm.py,32,,"Call to untyped function ""send_cmd"" in typed context",1
+mypy,no-untyped-def,scripts/dev/_test_tools.py,58,,Function is missing a type annotation,1
+mypy,no-untyped-def,scripts/dev/_test_tools.py,74,,Function is missing a return type annotation,1
+mypy,no-untyped-def,scripts/dev/test_checkpoint_ipc.py,5,,Function is missing a type annotation,1
+mypy,no-untyped-def,scripts/dev/test_llm.py,5,,Function is missing a type annotation,1
+mypy,type-arg,scripts/dev/e2e_verify.py,61,,"Missing type arguments for generic type ""dict""",1
+mypy,type-arg,scripts/dev/e2e_verify.py,63,,"Missing type arguments for generic type ""dict""",1
+mypy,type-arg,scripts/gen_protocol_doc.py,40,,"Missing type arguments for generic type ""dict""",1
+mypy,var-annotated,scripts/dev/_test_tools.py,56,,"Need type annotation for ""results"" (hint: ""results: list[<type>] = ..."")",1
+ruff,E402,scripts/verify_env_priority.py,13,1,Module level import not at top of file,1
+ruff,E402,scripts/verify_env_priority.py,29,1,Module level import not at top of file,1
+ruff,F401,scripts/dev/_test_tools.py,33,49,诊断指纹 3bc86d62ce94b0ae,1
+ruff,F401,scripts/dev/_test_tools.py,34,56,诊断指纹 cbb41077e8f07f48,1
+ruff,F401,scripts/dev/_test_tools.py,35,55,诊断指纹 4b73a2166baa0802,1
+ruff,F401,scripts/dev/_test_tools.py,37,5,诊断指纹 3a2307ad43dfeeb7,1
+ruff,F401,scripts/dev/_test_tools.py,37,20,诊断指纹 376d84e725fee3f6,1
+ruff,F401,scripts/dev/_test_tools.py,37,35,诊断指纹 be2a02329a7466d4,1
+ruff,F401,scripts/dev/_test_tools.py,37,52,诊断指纹 63193a3e62ec5421,1
+ruff,F401,scripts/dev/_test_tools.py,37,70,诊断指纹 330f92a6bd2f7027,1
+ruff,F401,scripts/dev/_test_tools.py,39,56,诊断指纹 0026bd19f0726ca7,1
+ruff,F401,scripts/dev/_test_tools.py,40,54,诊断指纹 b5e092cfbfb23db3,1
+ruff,F401,scripts/dev/_test_tools.py,41,53,诊断指纹 390e49b30a8db346,1
+ruff,F401,scripts/dev/_test_tools.py,42,56,诊断指纹 68ed40b17f81ae27,1
+ruff,F401,scripts/dev/_test_tools.py,43,55,诊断指纹 e49a367b8cf3d725,1
+ruff,F401,scripts/dev/_test_tools.py,43,76,诊断指纹 0e1fb4f6819cb6c9,1
+ruff,F401,scripts/dev/_test_tools.py,44,55,诊断指纹 a92cac81d357529f,1
+ruff,F401,scripts/dev/_test_tools.py,44,76,诊断指纹 3ea3aa3d9eeec38a,1
+ruff,F401,scripts/dev/_test_tools.py,45,58,诊断指纹 d3104d49ce6c78f0,1
+ruff,F401,scripts/dev/_test_tools.py,45,76,诊断指纹 9a398d4852977589,1
+ruff,F401,scripts/dev/_test_tools.py,45,94,诊断指纹 80a5814d6c77c54f,1
+ruff,F401,scripts/dev/_test_tools.py,46,48,诊断指纹 4e4b1b07c0d957b6,1
+ruff,F401,scripts/dev/_test_tools.py,46,63,诊断指纹 545b416c8eae4f61,1
+ruff,F401,scripts/dev/_test_tools.py,46,75,诊断指纹 722aee84c86af5dd,1
+ruff,F401,scripts/dev/_test_tools.py,46,88,诊断指纹 edcef7e190f09368,1
+ruff,F401,scripts/dev/_test_tools.py,46,103,诊断指纹 fc8251b96d3e9085,1
+ruff,F401,scripts/dev/_test_tools.py,47,52,诊断指纹 add0959a79add065,1
+ruff,F401,scripts/dev/_test_tools.py,47,71,诊断指纹 fdb102b465cc36e9,1
+ruff,F401,scripts/dev/_test_tools.py,47,85,诊断指纹 cf29137bd7ade683,1
+ruff,F401,file-36ed6a6496ed,24,38,诊断指纹 9195ab647403b3a9,1
+ruff,F401,file-36ed6a6496ed,33,9,诊断指纹 2a6b76368a8fd020,1
+ruff,F541,scripts/dev/_test_tools.py,367,20,f-string without any placeholders,1
+ruff,F541,scripts/dev/_test_tools.py,373,24,f-string without any placeholders,1
+ruff,F541,scripts/dev/_test_tools.py,455,11,f-string without any placeholders,1
+ruff,F541,scripts/dev/test_checkpoint_ipc.py,34,11,f-string without any placeholders,1
+ruff,F541,scripts/dev/test_checkpoint_ipc.py,46,15,f-string without any placeholders,1
+ruff,F541,scripts/dev/trace_permission_flow.py,78,27,f-string without any placeholders,1
+ruff,I001,scripts/dev/_test_tools.py,2,1,Import block is un-sorted or un-formatted,1
+ruff,I001,scripts/dev/_test_tools.py,12,1,Import block is un-sorted or un-formatted,1
+ruff,I001,scripts/dev/test_checkpoint_ipc.py,1,1,Import block is un-sorted or un-formatted,1
+ruff,I001,scripts/dev/test_connect.py,1,1,Import block is un-sorted or un-formatted,1
+ruff,I001,scripts/dev/test_llm.py,1,1,Import block is un-sorted or un-formatted,1
+ruff,I001,file-36ed6a6496ed,2,1,Import block is un-sorted or un-formatted,1
+ruff,UP041,scripts/dev/e2e_verify.py,88,20,Replace aliased errors with `TimeoutError`,1
