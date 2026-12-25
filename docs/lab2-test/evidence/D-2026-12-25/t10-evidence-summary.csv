@@ -1,0 +1,9 @@
+项目,数量,核验结果,说明
+dependencies.jsonl,68 行,全部 passed=true；34/轮；字段 22+22+22+2（atomicity）,与 A 记录 66/66（3 字段×11×2）加 2 条原子性=68 一致；含 update_atomicity 2 条
+commands.jsonl（命令行记录）,62 条,passed=62；traceback=0,轮次 41+41；tc：normal 16/token 16/refused 8/http 8/silent 8/token-wrong 6
+commands.jsonl（监听端观测）,20 条,http/silent 收到字节数记录（每轮 10 条）,合计 82 行（=62 命令 + 20 观测）
+tests.csv focused-1224,32 Pass,新增专项单测 32,与 D 自测一致
+tests.csv unit-full,1396 Pass / 2 Skipped,全量单测,与 CONTRIBUTING/README 基线 1396/2 一致
+tests.csv integration-core,37 Pass,9 个集成文件,与 T10 记录 37/37 一致（与 T9 的 25/25 为不同组）
+smoke.jsonl,6/6 Pass,6 项固定冒烟,全部 result=Pass
+基线一致性,20a6962,当前 main src/tests 与 20a6962 差异文件数 0,证据与受测提交一致
